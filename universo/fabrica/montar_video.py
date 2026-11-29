@@ -27,12 +27,30 @@ if os.environ.get('VOZ', 'remy') == 'remy':   # Remy (sem cota): voz + tempo das
     subprocess.run(['python3', str(NAT / 'voz_remy.py'), str(P)], env=ENV, check=True)
 else:
     # 1) voz (repete até completar) e corte do estalo
-    subprocess.run(['sh', str(NAT / 'gerar_voz.sh'), str(P)], env=ENV, check=True)
+    if os.environ.get('SEM_R2'):   # 29/11: Charon do prédio direto no runner (GEMINI_API_KEY do workflow), sem R2
+        RAIZ = NAT.parent; ok = lambda c: (P / 'cenas' / f'{c}.wav').exists()
+        cenas = [f'f{i:02d}' for i in range(len(F))]
+        for rodada in range(6):
+            falta = [c for c in cenas if not ok(c)]
+            if not falta: break
+            print(f'voz rodada {rodada + 1}: faltam {len(falta)}', flush=True)
+            for c in falta:
+                for tent in range(3):
+                    r = subprocess.run(['python3', str(RAIZ / 'vozes_gemini.py'), '--textos', str(P / 'molde/narracao-gemini.json'), '--voz', 'Charon', '--saida', str(P / 'gem'), '--so', c], cwd=RAIZ, capture_output=True, text=True)
+                    w = P / 'gem' / f'{c}.wav'
+                    if w.exists(): w.rename(P / 'cenas' / f'{c}.wav'); print(c, 'ok', flush=True); break
+                    print(c, 'falhou:', re.sub(r'AIza[A-Za-z0-9_-]+', '[chave]', (r.stdout + r.stderr))[-200:].replace(chr(10), ' '), flush=True); time.sleep(45)
+                time.sleep(22)
+            if any(not ok(c) for c in cenas): time.sleep(90)
+    else: subprocess.run(['sh', str(NAT / 'gerar_voz.sh'), str(P)], env=ENV, check=True)
     if len(list((P / 'cenas').glob('f*.wav'))) < len(F): raise SystemExit('voz incompleta (cota do Gemini)')
     subprocess.run(['python3', str(NAT / 'limpar_voz.py'), str(P)], env=ENV, check=True)
     # 2) tempo das palavras, alinhado ao roteiro
-    r2('put', P / 'audio/voz.wav', f'{J}/audio/voz.wav'); rid = disparar('palavras.yml', projeto=J, pasta='audio')
-    r2('get', f'saida/{rid}/palavras.json', P / 'palavras.json')
+    if os.environ.get('SEM_R2'):
+        (P / 'palavras.json').write_text(subprocess.run(['python3', str(NAT.parent / 'palavras.py'), str(P / 'audio')], check=True, capture_output=True, text=True).stdout)
+    else:
+        r2('put', P / 'audio/voz.wav', f'{J}/audio/voz.wav'); rid = disparar('palavras.yml', projeto=J, pasta='audio')
+        r2('get', f'saida/{rid}/palavras.json', P / 'palavras.json')
     n = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
     PW = json.load(open(P / 'palavras.json'))['voz']; W = ' '.join(F).split()
     a, b = [n(p['w']) for p in PW], [n(w) for w in W]; sm = difflib.SequenceMatcher(None, a, b, autojunk=False); m = {}

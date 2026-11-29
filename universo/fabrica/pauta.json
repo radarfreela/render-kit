@@ -298,5 +298,28 @@
    "Então, para resumir: mudar a chave só com o chuveiro desligado, fio terra ligado e disjuntor diferencial no quadro.",
    "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
   ]
+ },
+ {
+  "id": "poco",
+  "titulo": "Como construir um poço",
+  "legenda": "De onde vem a água do poço? E por que ele precisa ficar longe da fossa.",
+  "falas": [
+   "Se você quer água e não tem encanamento, cava um buraco até achar água. Já tem um poço.",
+   "Essa água vem do lençol freático: é a chuva que entrou na terra e ficou presa entre a areia e as pedras, lá embaixo.",
+   "Mas a parede de terra vai se desfazendo, e o buraco desaba lá dentro.",
+   "Então você desce anéis de concreto, um em cima do outro, forrando o buraco. Esses são os anéis do poço.",
+   "Eles seguram a terra, mas têm furinhos no fundo, pra água continuar entrando.",
+   "Mas a água no fundo vem com areia e barro, e fica turva.",
+   "Então você cobre o chão do poço com pedra e areia grossa. Esse é o filtro de fundo: a água passa, a sujeira fica.",
+   "Mas a chuva escorre pelo chão, cai pela boca do poço e leva sujeira junto.",
+   "Então você levanta uma mureta em volta da boca, faz um piso de concreto caindo pra fora e fecha com uma tampa. Essa é a proteção sanitária.",
+   "Mas se a fossa da casa fica perto, o esgoto atravessa a terra e chega na água do poço.",
+   "Então o poço fica longe da fossa, no mínimo quinze metros, e no lado mais alto do terreno.",
+   "Mas puxar balde lá do fundo, todo dia, cansa demais.",
+   "Então você desce um motor à prova d'água até o fundo, ligado a um cano que sobe até a caixa d'água. Essa é a bomba submersa.",
+   "Ela só pode funcionar coberta de água. Por isso tem uma boia: se o nível baixa, a boia cai e desliga a bomba antes dela queimar.",
+   "E pronto! Você construiu um poço.",
+   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+  ]
  }
 ]

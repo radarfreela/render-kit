@@ -11,7 +11,7 @@ NAT = AQUI.parent
 ID, SAIDA = sys.argv[1], pathlib.Path(sys.argv[2]).resolve()
 PAUTA = next(p for p in json.load(open(AQUI / 'pauta.json')) if p['id'] == ID)
 MOLDE = SAIDA / 'molde'; MOLDE.mkdir(parents=True, exist_ok=True)
-CLI = anthropic.Anthropic()
+CLI = anthropic.Anthropic() if os.environ.get('ANTHROPIC_API_KEY') else None
 CUSTO = [0.0]
 MODELO = 'claude-opus-5-5'
 
@@ -193,6 +193,15 @@ def conferir():   # grava 1 quadro no meio de cada fala + erros do console; devo
     return [], arq
 
 def roteiro_txt(): return '\n'.join(f'{i}: {f}' for i, f in enumerate(PAUTA['falas']))
+
+# 0) cena escrita à mão (29/11: "pode fazer aqui mesmo, a API está quase esgotada"): universo/fabrica/manual/<id>/{meio.js,logica.js,extra.json}
+MAN = AQUI / 'manual' / ID
+if MAN.exists():
+    meio, logica, extra = (MAN / 'meio.js').read_text(), (MAN / 'logica.js').read_text(), json.load(open(MAN / 'extra.json'))
+    montar(meio, logica, extra); erros, folha = conferir()
+    if erros: raise SystemExit('cena com erro: ' + ' | '.join(erros))
+    json.dump(extra.get('sons', []), open(SAIDA / 'plano-sons.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'custo_usd': 0}, open(SAIDA / 'custo.json', 'w')); print('cena manual pronta · sem API', flush=True); sys.exit(0)
 
 # 1) primeira versão
 for tent in range(2):

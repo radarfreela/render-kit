@@ -4,8 +4,9 @@ function legenda(t) { let k = -1; for (let j = 0; j < PAL.length; j++) if (PAL[j
   let w = w0.replace(/[.,!?;:]+$/g, ''); if (!w) return; w = w.charAt(0).toUpperCase() + w.slice(1); const rev = REV.has(k), a = eo((t - s) / .08);
   O.save(); O.globalAlpha = a; O.translate(W / 2, 1560); if (rev) { const sc = .6 + .55 * ebk((t - s) / .35); O.scale(sc * 1.45, sc * 1.45); }
   O.font = '900 92px Int'; O.textAlign = 'center'; O.textBaseline = 'middle'; O.lineJoin = 'round'; O.lineWidth = 16; O.strokeStyle = '#000'; O.strokeText(w, 0, 0); O.fillStyle = rev ? '#ffd21f' : '#fff'; O.fillText(w, 0, 0); O.restore(); }
-function rotulo(t) { for (const j of REV) { const s = PAL[j][1], e = PAL[j][2] + 1.6; if (t < s || t > e) continue;
-  const w = PAL[j][0].replace(/[.,!?;:]+$/g, '').toUpperCase(), a = Math.min(eo((t - s) / .15), eo((e - t) / .25)), sc = .7 + .3 * ebk((t - s) / .3);
+function rotulo(t) { for (const j of REV) { if (REV.has(j - 1)) continue; let k = j; while (REV.has(k + 1)) k++;   // nomes de várias palavras viram um rótulo só
+  const s = PAL[j][1], e = PAL[k][2] + 1.6; if (t < s || t > e) continue;
+  const w = PAL.slice(j, k + 1).map(p => p[0].replace(/[.,!?;:]+$/g, '')).join(' ').toUpperCase(), a = Math.min(eo((t - s) / .15), eo((e - t) / .25)), sc = .7 + .3 * ebk((t - s) / .3);
   O.save(); O.globalAlpha = a; O.translate(W / 2, 330); O.rotate(-.035); O.scale(sc, sc); O.font = '900 74px Int'; O.textAlign = 'center'; O.textBaseline = 'middle'; O.lineJoin = 'round';
   O.lineWidth = 14; O.strokeStyle = '#000'; O.strokeText(w, 0, 0); O.fillStyle = '#ffd21f'; O.fillText(w, 0, 0); O.restore(); } }
 window.render = t => {

@@ -1,12 +1,13 @@
 name: universo
-run-name: universo ${{ inputs.id }} ${{ inputs.escritor }}
+run-name: universo ${{ inputs.id }} ${{ inputs.escritor }} ${{ inputs.voz }}
 # Fábrica do Universo Detalhado, sem R2: a API escreve a cena do roteiro aprovado (universo/fabrica/pauta.json), voz Remy,
 # 8 máquinas gravam um pedaço cada, uma junta e mixa. O vídeo fica como artefato do próprio run (baixar com gh run download).
 on:
   workflow_dispatch:
     inputs:
       id: { description: 'id da pauta', required: true }
-      escritor: { description: 'quem escreve a cena: claude ou gemini', default: 'claude' }
+      escritor: { description: 'quem escreve a cena: claude ou gemini (cena em universo/fabrica/manual/<id> dispensa a API)', default: 'claude' }
+      voz: { description: 'remy ou charon (voz do prédio, Gemini)', default: 'remy' }
 permissions:
   contents: read
 jobs:
@@ -23,7 +24,7 @@ jobs:
         with: { python-version: '3.12' }
       - name: Preparar
         run: |
-          for t in 1 2 3; do timeout 300 pip install -q --timeout 60 anthropic playwright pillow edge-tts && break; echo "pip travou, tentativa $t"; done
+          for t in 1 2 3; do timeout 300 pip install -q --timeout 60 anthropic playwright pillow edge-tts faster-whisper && break; echo "pip travou, tentativa $t"; done
           timeout 600 python -m playwright install --with-deps chromium > /dev/null
           for t in 1 2 3; do timeout 300 sh -c 'sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null' && break; done
       - name: Cena (API)
@@ -34,7 +35,7 @@ jobs:
           ID: ${{ inputs.id }}
         run: python3 universo/fabrica/gerar_cena.py "$ID" "$RUNNER_TEMP/u"
       - name: Voz e sons
-        env: { ID: "${{ inputs.id }}", SEM_R2: '1' }
+        env: { ID: "${{ inputs.id }}", SEM_R2: '1', VOZ: "${{ inputs.voz }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python3 universo/fabrica/montar_video.py "$ID" "$RUNNER_TEMP/u"
       - uses: actions/upload-artifact@v4
         if: always()
