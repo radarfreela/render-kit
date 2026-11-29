@@ -265,5 +265,38 @@
    "Chave só com o chuveiro desligado, fio terra ligado e disjuntor diferencial no quadro. Agora você sabe como ele funciona.",
    "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
   ]
+ },
+ {
+  "id": "chuveiro-aula",
+  "titulo": "Como funciona o chuveiro elétrico",
+  "legenda": "Por que a água esquenta em dois segundos sem fogo nenhum? E o que pode dar errado.",
+  "direcao": "Vídeo AULA de COMO FUNCIONA (não é construção). Objeto único: um chuveiro elétrico branco GRANDE na parede de um banheiro simples (azulejo claro, registro abaixo, cano entrando por cima, fio saindo da parede). Nada de céu, grama, árvores ou nuvens (NUVENS = []). Fala 0: chuveiro grande ligando e a carcaça se abrindo ao meio (corte), revelando o interior. Falas 1 a 16: chuveiro em CORTE, grande na tela, peças coloridas e bem separadas: cano de entrada, câmara com água azul, diafragma de borracha preto, dois contatos de metal dourados, resistência em espiral, chave verão/inverno na lateral, saída embaixo. Cada peça apresentada (falas 1, 2, 3, 5, 7, 10) acende e recebe uma seta. Fala 4: registro gira, água desce e o diafragma desce. Fala 5: diafragma aperta os contatos, faísca pequena azul e a espiral começa a esquentar. Fala 6: registro fecha, diafragma sobe, espiral apaga; depois abre de novo. Falas 8 e 9: espiral laranja e vermelha, gotas azuis entrando e gotas laranja saindo embaixo. Falas 11 e 12: a chave gira, só a metade de baixo da espiral fica acesa e mais brilhante. Fala 13: registro fecha um pouco, menos gotas, gotas mais vermelhas. Falas 14 a 16 (falha MOSTRADA): a água para, a espiral fica branca, estica e arrebenta com estalo; depois a chave gira e solta faísca. Falas 17 a 20: plano um pouco mais aberto que mostra INTEIROS o chuveiro e um boneco simples (cápsula + esfera, sem rosto) em pé embaixo dele, boneco ocupando metade da altura do quadro. Fala 18: um fio vermelho se solta e encosta na carcaça, que pisca amarelo. Fala 19: cena dessaturada (cinza), um raio amarelo GROSSO e brilhante desce da carcaça pela água e pelo boneco até o chão. Fala 20: um fio verde liga a carcaça à parede, o raio passa a ir pelo fio verde, a cena volta à cor. Falas 21 e 22: a câmera vai para o quadro de luz na parede do corredor; o disjuntor diferencial (com botão de teste) acende; setas mostram energia indo e voltando; uma seta some e a alavanca do disjuntor cai; o chuveiro apaga. Fala 23: chuveiro funcionando normal, grande, com fio verde ligado. Fala 24 (chamada): chuveiro funcionando, câmera girando devagar, chuveiro grande.",
+  "falas": [
+   "Você já se perguntou como o chuveiro esquenta a água em dois segundos, sem fogo nenhum? Vamos abrir ele por dentro.",
+   "Esse cano aqui em cima é por onde entra a água fria que vem da caixa d'água.",
+   "Ela cai dentro dessa parte, que é a câmara. É aqui que a água espera para ser aquecida.",
+   "Embaixo da câmara tem essa borrachinha. Esse é o diafragma.",
+   "Quando você abre o registro, a força da água empurra o diafragma para baixo.",
+   "E ele aperta esses dois contatos de metal, que funcionam como um interruptor. Fechou o contato, a energia passa.",
+   "Por isso o chuveiro só liga com a água correndo. Fechou o registro, o diafragma sobe e desliga tudo.",
+   "A energia, então, vai para esse fio enrolado em espiral. Essa é a resistência.",
+   "Ela é feita de um metal que dificulta a passagem da energia, e essa dificuldade vira calor. Ela chega a ficar vermelha.",
+   "A água desce encostando na resistência, rouba esse calor e sai quente aqui embaixo.",
+   "E essa chave aqui do lado? Ela escolhe quanto da resistência vai ser usado.",
+   "No verão, a energia passa pela resistência inteira. No inverno, só por um pedaço dela.",
+   "Pedaço menor deixa passar mais corrente, e mais corrente é mais calor. Por isso o inverno esquenta mais.",
+   "E tem um truque: se você fecha um pouco o registro, passa menos água pelo mesmo calor, e ela sai mais quente.",
+   "Mas e se a água parar de passar e a energia continuar?",
+   "A resistência esquenta sem nada para levar o calor embora, estica e arrebenta. É isso que a gente chama de queimar o chuveiro.",
+   "E mudar a chave com o chuveiro ligado solta uma faísca aqui dentro, que vai gastando a resistência aos poucos.",
+   "Agora, o perigo de verdade: a água conduz eletricidade.",
+   "Se um fio se solta e encosta aqui na carcaça, a carcaça inteira fica com energia.",
+   "A corrente sempre procura um caminho até o chão. E esse caminho pode passar pela água e por você.",
+   "Por isso existe esse fio verde. Esse é o fio terra. Ele leva a corrente direto para o chão antes dela chegar em você.",
+   "E lá no quadro de luz tem esse disjuntor com um botãozinho de teste. Esse é o disjuntor diferencial.",
+   "Ele compara a energia que vai com a que volta. Se sumiu um pouquinho no caminho, é porque está fugindo, e ele desliga tudo em menos de um segundo.",
+   "Então, para resumir: mudar a chave só com o chuveiro desligado, fio terra ligado e disjuntor diferencial no quadro.",
+   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+  ]
  }
 ]

@@ -34,6 +34,9 @@ REGRAS DO DONO (todas obrigatórias):
    CÂMERA PERTO (referências com 300 mil a 1,2 milhão de curtidas, 29/11): a peça de que a fala trata ocupa pelo menos METADE da altura do quadro. Nada de plano aberto
    com a peça pequena no meio; plano aberto só na primeira e na última fala. Cada fala tem enquadramento PRÓPRIO (ângulo e distância diferentes da fala anterior).
    Quando a fala é sobre o que acontece DENTRO (água, fio, mecanismo), mostre em CORTE: a carcaça aberta ao meio ou transparente, com o interior visível e colorido.
+   AULA (dono 29/11): quando a fala APRESENTA uma peça ("Esse é o X", "essa parte", "esse fio"), a câmera vai nela, ela ACENDE (contorno/brilho pulsando ou cor mais forte)
+   e uma seta() aponta para ela, enquanto o resto fica um pouco mais escuro; a peça segue reconhecível nas falas seguintes. A primeira fala NUNCA é plano aberto com o objeto pequeno:
+   começa com o objeto grande, já fazendo a coisa (ligando, enchendo, subindo).
 4. Estilo low-poly colorido e claro (céu azul, grama, árvores ao fundo FORA do caminho da câmera), tamanhos reais e proporcionais, cores naturais. Nada de texto, letreiro, emoji, rosto de pessoa.
    Boneco só como figura simples (cápsula + esfera), sem rosto. Nada de som ou efeito de ruído contínuo.
 5. Sempre algo se mexendo; nada parado por mais de 1 segundo.
