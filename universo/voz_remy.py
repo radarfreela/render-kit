@@ -10,7 +10,12 @@ async def uma(i, txt):
             if ch['type'] == 'audio': f.write(ch['data'])
             elif ch['type'] == 'WordBoundary': ws.append([ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7])
     return ws
-async def main(): return [await uma(i, t) for i, t in enumerate(F)]
+async def tenta(i, txt):   # 29/11: o edge-tts às vezes devolve "NoAudioReceived" numa frase; tenta de novo antes de desistir
+    for k in range(5):
+        try: return await uma(i, txt)
+        except Exception as e: print(f'voz f{i:02d} tentativa {k + 1}: {e}', flush=True); await asyncio.sleep(3 + 4 * k)
+    raise SystemExit(f'voz f{i:02d} falhou 5 vezes')
+async def main(): return [await tenta(i, t) for i, t in enumerate(F)]
 W = asyncio.run(main())
 dur = lambda f: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 t, PW, partes = INICIO, [], []
