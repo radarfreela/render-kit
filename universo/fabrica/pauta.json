@@ -240,5 +240,30 @@
    "E pronto! Você construiu uma eclusa.",
    "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
   ]
+ },
+ {
+  "id": "chuveiro",
+  "titulo": "Como funciona o chuveiro elétrico",
+  "legenda": "Por que a água esquenta em dois segundos sem fogo nenhum? E o que pode dar errado.",
+  "direcao": "Este vídeo explica COMO FUNCIONA (não é construção). O objeto único é um chuveiro elétrico branco preso na parede de um banheiro simples (azulejo claro, registro, fio saindo da parede, quadro de disjuntores na parede do corredor ao lado, visível quando a câmera vira). Nada de céu, grama, árvores ou nuvens (NUVENS = []). Falas 1 a 10: o chuveiro em CORTE, aberto ao meio, grande na tela: câmara de água azul, diafragma de borracha preto empurrando o contato, resistência em espiral que fica laranja e vermelha, água saindo embaixo de azul para laranja. Fala 6: a chave verão/inverno gira e a espiral ativa fica mais curta e mais brilhante. Fala 7: o registro fecha um pouco, menos água, a água de saída fica mais vermelha. Falas 8 a 10 (falha MOSTRADA): a água para, a espiral brilha branca, estica e arrebenta com estalo; depois a chave gira com o chuveiro ligado e solta faísca. Falas 11 e 12: boneco simples (cápsula + esfera, sem rosto) embaixo do chuveiro; um fio solto encosta na carcaça e um raio amarelo desce pela carcaça, pela água e pelo boneco até o chão, com a cena inteira dessaturada (cena do 'e se'). Fala 13: um fio verde (fio terra) aparece da carcaça até a parede e o raio passa a ir por ele, o boneco volta à cor normal. Fala 14: câmera vira para o quadro de disjuntores; um disjuntor desarma (alavanca cai) e o chuveiro apaga. Fala 15: as três situações rapidamente de novo, chuveiro funcionando normal. Fala 16 (chamada): chuveiro funcionando, câmera girando devagar.",
+  "falas": [
+   "Você liga o chuveiro e em dois segundos a água sai quente. Mas lá dentro não tem fogo nenhum.",
+   "A água fria entra por cima e enche uma câmara.",
+   "O peso da água empurra uma borrachinha, o diafragma, e ela fecha o contato elétrico.",
+   "Por isso o chuveiro só liga quando a água está correndo.",
+   "A energia passa por um fio enrolado em espiral, a resistência, que fica vermelha de tão quente.",
+   "A água passa encostando nela e sai quente lá embaixo.",
+   "No inverno, a chave usa um pedaço menor da resistência. Passa mais corrente, e ela esquenta mais.",
+   "Por isso, se você fecha um pouco o registro, a água sai mais quente: é menos água para o mesmo calor.",
+   "Mas e se a água parar e a energia continuar?",
+   "A resistência esquenta sem nada para resfriar, estica e arrebenta. É o famoso queimou.",
+   "E mudar a chave com o chuveiro ligado solta uma faísca que vai gastando a resistência.",
+   "Agora, o perigo de verdade: a água conduz eletricidade.",
+   "Se um fio encosta na carcaça, a corrente procura um caminho até o chão. E esse caminho pode ser você.",
+   "Por isso existe o fio terra: ele leva essa corrente para o chão antes dela chegar em você.",
+   "E o disjuntor diferencial, lá no quadro, desliga tudo em menos de um segundo quando sente corrente fugindo.",
+   "Chave só com o chuveiro desligado, fio terra ligado e disjuntor diferencial no quadro. Agora você sabe como ele funciona.",
+   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+  ]
  }
 ]

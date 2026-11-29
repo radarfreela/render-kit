@@ -31,6 +31,9 @@ REGRAS DO DONO (todas obrigatórias):
    "Então você ..." = o conserto entra por cima, peça por peça, com movimento (cai de cima e assenta, cresce, desliza). O nome é revelado na legenda automaticamente (não escreva texto 3D).
 3. Câmera contínua, sem corte e sem zoom arrastado: uma chave por fala em CAMK [distância, altura, alvo y, giro em radianos; 0 = de frente para +z], enquadrando a AÇÃO daquela fala.
    O que importa precisa estar inteiro no quadro vertical (o campo horizontal é estreito: ~20°). Para coisa larga, gire a câmera para ver em diagonal.
+   CÂMERA PERTO (referências com 300 mil a 1,2 milhão de curtidas, 29/11): a peça de que a fala trata ocupa pelo menos METADE da altura do quadro. Nada de plano aberto
+   com a peça pequena no meio; plano aberto só na primeira e na última fala. Cada fala tem enquadramento PRÓPRIO (ângulo e distância diferentes da fala anterior).
+   Quando a fala é sobre o que acontece DENTRO (água, fio, mecanismo), mostre em CORTE: a carcaça aberta ao meio ou transparente, com o interior visível e colorido.
 4. Estilo low-poly colorido e claro (céu azul, grama, árvores ao fundo FORA do caminho da câmera), tamanhos reais e proporcionais, cores naturais. Nada de texto, letreiro, emoji, rosto de pessoa.
    Boneco só como figura simples (cápsula + esfera), sem rosto. Nada de som ou efeito de ruído contínuo.
 5. Sempre algo se mexendo; nada parado por mais de 1 segundo.
@@ -123,7 +126,7 @@ def conferir_claude(img_b64):   # só o veredito, sem código: barato
         messages=[{'role': 'user', 'content': [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': img_b64}},
             {'type': 'text', 'text': f'Folha de quadros de um vídeo 3D (2 quadros por fala: começo e fim; a legenda mostra a palavra falada). ROTEIRO:\n{roteiro_txt()}\n\n'
              'Confira fala por fala: o que a voz diz está acontecendo na tela? O objeto está inteiro no quadro, sem corte e sem coisa na frente? A falha do "Mas" aparece? '
-             'O conserto do "Então" entra com movimento? Algo parado, preto, gigante, minúsculo, flutuando ou atravessando outra peça? '
+             'A peça da fala ocupa pelo menos metade da altura do quadro (peça pequena num plano aberto = reprovado)? O conserto do "Então" entra com movimento? Algo parado, preto, gigante, minúsculo, flutuando ou atravessando outra peça? '
              'Se estiver tudo certo, responda só APROVADO. Se não, liste os problemas, um por linha, citando a fala e o que mudar. Sem código.'}]}])
     u = r.usage; CUSTO[0] += (u.input_tokens * 4 + u.output_tokens * 20) / 1e6
     return ''.join(b.text for b in r.content if b.type == 'text')
@@ -190,7 +193,7 @@ def roteiro_txt(): return '\n'.join(f'{i}: {f}' for i, f in enumerate(PAUTA['fal
 
 # 1) primeira versão
 for tent in range(2):
-    txt, stop = escrever(esforco=('low', 'low')[tent], texto=f'ROTEIRO APROVADO ("{PAUTA["titulo"]}"):\n{roteiro_txt()}\n\nEscreva a cena completa seguindo as regras e o padrão dos exemplos. '
+    txt, stop = escrever(esforco=('low', 'low')[tent], texto=f'ROTEIRO APROVADO ("{PAUTA["titulo"]}"):\n{roteiro_txt()}\n\nEscreva a cena completa seguindo as regras e o padrão dos exemplos. ' + (('\nDIREÇÃO DESTE VÍDEO (vale acima das regras gerais quando contradizer):\n' + PAUTA['direcao'] + '\n') if PAUTA.get('direcao') else '') + ''
                        'Responda SÓ com os três blocos (```js meio, ```js logica, ```json extra), sem explicação, e seja econômico no texto para caber.')
     try: meio, logica, extra = separar(txt); break
     except ValueError as e: print(f'tentativa {tent}: {e} (fim: {stop}, {len(txt)} letras) início:', txt[:200].replace(chr(10), ' '), flush=True)
@@ -208,7 +211,7 @@ for volta in range(5 if ESCRITOR == 'gemini' else 2):
         conteudo = [] if ESCRITOR == 'gemini' else [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': img}},
                     {'type': 'text', 'text': f'Esta é a folha de quadros da sua cena (2 quadros por fala: começo e fim; a legenda mostra a palavra falada). ROTEIRO:\n{roteiro_txt()}\n\n'
                      'Confira fala por fala, como o dono confere: o que a voz diz está acontecendo na tela? O objeto está inteiro no quadro, sem corte e sem coisa na frente? '
-                     'A falha do "Mas" aparece? O conserto do "Então" entra com movimento? Algo parado, preto, gigante, minúsculo, flutuando ou atravessando outra peça? '
+                     'A falha do "Mas" aparece ACONTECENDO? A peça da fala ocupa pelo menos metade da altura do quadro (peça pequena num plano aberto = reprovado)? O conserto entra com movimento? Algo parado, preto, gigante, minúsculo, flutuando ou atravessando outra peça? '
                      'Se estiver tudo certo, responda só com a palavra APROVADO. Se não, diga em uma linha o que corrige e devolva os três blocos completos corrigidos.\n\n'
                      f'CÓDIGO ATUAL:\n```js meio\n{meio}\n```\n```js logica\n{logica}\n```\n```json extra\n{json.dumps(extra, ensure_ascii=False)}\n```'}]
     if ESCRITOR == 'gemini':
