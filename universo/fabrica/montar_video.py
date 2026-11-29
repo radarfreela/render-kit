@@ -47,7 +47,9 @@ else:
     subprocess.run(['python3', str(NAT / 'limpar_voz.py'), str(P)], env=ENV, check=True)
     # 2) tempo das palavras, alinhado ao roteiro
     if os.environ.get('SEM_R2'):
-        (P / 'palavras.json').write_text(subprocess.run(['python3', str(NAT.parent / 'palavras.py'), str(P / 'audio')], check=True, capture_output=True, text=True).stdout)
+        r = subprocess.run(['python3', str(NAT.parent / 'palavras.py'), str(P / 'audio')], capture_output=True, text=True)
+        if r.returncode: print(r.stderr[-3000:], flush=True); raise SystemExit('palavras.py falhou')
+        (P / 'palavras.json').write_text(r.stdout)
     else:
         r2('put', P / 'audio/voz.wav', f'{J}/audio/voz.wav'); rid = disparar('palavras.yml', projeto=J, pasta='audio')
         r2('get', f'saida/{rid}/palavras.json', P / 'palavras.json')
