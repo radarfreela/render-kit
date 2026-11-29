@@ -321,5 +321,28 @@
    "E pronto! Você construiu um poço.",
    "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
   ]
+ },
+ {
+  "id": "vaso",
+  "titulo": "Como construir um vaso sanitário",
+  "legenda": "Por que sempre tem água no fundo do vaso? E como a descarga puxa tudo sozinha.",
+  "falas": [
+   "Se você quer se livrar do xixi e do cocô, joga água num buraco ligado ao cano do esgoto. Já tem um vaso.",
+   "Mas o cheiro do esgoto sobe pelo cano e volta pra dentro do banheiro.",
+   "Então você faz o cano dar uma curva pra cima, que sempre guarda um pouco de água parada. Esse é o sifão.",
+   "Essa água tampa o cano: o gás do esgoto bate nela e não passa. Por isso sempre tem água no fundo do vaso.",
+   "Mas carregar balde toda vez que usa o banheiro cansa demais.",
+   "Então você põe a água guardada em cima do vaso, uns seis litros. Essa é a caixa acoplada.",
+   "Quando você aperta o botão, levanta uma tampa de borracha no fundo da caixa. Esse é o obturador.",
+   "A água desce de uma vez, enche a curva até transbordar pro outro lado, e puxa tudo junto pro esgoto. Esse é o efeito sifão.",
+   "Mas aí a caixa fica vazia, e alguém tem que encher de novo.",
+   "Então você liga a caixa no cano de água, com uma peça que flutua lá dentro. Essa é a boia: a água baixa, ela desce e abre a entrada; a água sobe, ela sobe e fecha.",
+   "Mas se a boia emperra aberta, a água não para de entrar e a caixa transborda.",
+   "Então tem um cano em pé dentro da caixa, mais alto que a água. Esse é o ladrão: o que passa da altura cai direto no vaso.",
+   "Mas quando a descarga desce rápido no cano, ela pode puxar junto a água do sifão, e o cheiro volta.",
+   "Então um cano sobe do esgoto até o telhado e deixa o ar entrar. Esse é o tubo de ventilação.",
+   "E pronto! Você construiu um vaso sanitário.",
+   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+  ]
  }
 ]

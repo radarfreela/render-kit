@@ -1,3 +1,4 @@
+import shutil
 # Fábrica do Universo Detalhado, parte 2: voz do prédio (Gemini Charon travado) → corte do estalo → tempo das palavras →
 # sons de ação → gravação na nuvem (render-kit) → fila de aprovação no R2 (universo/fila/<id>/).
 #   python3 montar_video.py <id da pauta> <pasta de saída (a mesma do gerar_cena.py)>
@@ -23,6 +24,9 @@ J = 'jobs/u' + datetime.datetime.utcnow().strftime('%y%m%d%H%M') + ID; (P / 'job
 F = PAUTA['falas']; json.dump(F, open(P / 'falas.json', 'w'), ensure_ascii=False)
 json.dump({'estilo': ' ', 'cenas': [{'cena': f'f{i:02d}', 'texto': t} for i, t in enumerate(F)]}, open(P / 'molde/narracao-gemini.json', 'w'), ensure_ascii=False)
 (P / 'cenas').mkdir(exist_ok=True)
+CTA = 'Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse.'
+if os.environ.get('VOZ', 'remy') != 'remy' and F[-1] == CTA and (AQUI_CTA := AQUI / 'cta-charon.wav').exists() and not (P / 'cenas' / f'f{len(F) - 1:02d}.wav').exists():
+    shutil.copy(AQUI_CTA, P / 'cenas' / f'f{len(F) - 1:02d}.wav'); print('chamada final reaproveitada (cta-charon.wav)', flush=True)   # poupa 1 pedido da cota do Gemini
 if os.environ.get('VOZ', 'remy') == 'remy':   # Remy (sem cota): voz + tempo das palavras numa passada
     subprocess.run(['python3', str(NAT / 'voz_remy.py'), str(P)], env=ENV, check=True)
 else:
