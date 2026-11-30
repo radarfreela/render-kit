@@ -1,7 +1,7 @@
 # Corta o estalo de ruído que o Gemini TTS deixa no fim de cada frase e junta a narração.
 #   python3 limpar_voz.py <pasta_do_projeto> [atempo]   (lê cenas/fNN.wav, grava cenas/limpo/ e audio/voz.wav)
 import subprocess, re, sys, pathlib
-P = pathlib.Path(sys.argv[1]); AT = sys.argv[2] if len(sys.argv) > 2 else '1.08'
+P = pathlib.Path(sys.argv[1]); AT = sys.argv[2] if len(sys.argv) > 2 else '1.03'
 (P / 'cenas/limpo').mkdir(parents=True, exist_ok=True); (P / 'audio').mkdir(exist_ok=True)
 def rms(f):
     o = subprocess.run(['ffmpeg', '-i', str(f), '-af', 'highpass=f=8000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level', '-f', 'null', '-'], capture_output=True, text=True).stderr
