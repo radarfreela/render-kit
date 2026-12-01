@@ -12,7 +12,7 @@ on:
       reaproveitar: { description: 'id de um run anterior: reaproveita as frases de voz já geradas (poupa a cota do Gemini)', default: '' }
 permissions:
   contents: read
-  actions: read
+  actions: write
 jobs:
   cena:
     runs-on: ubuntu-latest
@@ -95,3 +95,11 @@ jobs:
           ls -la final
       - uses: actions/upload-artifact@v4
         with: { name: video, path: final/, retention-days: 14 }
+  proximo:   # 01/12: encadeia a fila (workflow_run não dispara em run criado pelo GITHUB_TOKEN; workflow_dispatch sim)
+    needs: juntar
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Próximo da fila
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: sleep 20 && gh workflow run universo-fila.yml
