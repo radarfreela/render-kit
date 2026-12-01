@@ -5,7 +5,7 @@
  "falas": [
   "Se você quer ir pro espaço, pensa num avião. Mas lá em cima não tem ar, e sem ar a asa não segura e o motor apaga.",
   "Então você leva o combustível e também o oxigênio pra queimar ele, em dois tanques gigantes. Esses são os tanques.",
-  "Os dois se misturam e queimam numa câmara, e o gás quente sai por um bocal embaixo, com força enorme. Esse é o motor.",
+  "Os dois se misturam e queimam numa câmara, e o gás quente sai por um bocal embaixo, com força enorme. Esse é o motor. Siga a página pra ver todas as peças do foguete.",
   "O gás é empurrado pra baixo, e o foguete é empurrado pra cima. Igual o balão de festa que escapa da mão.",
   "Mas o foguete leva tanto combustível que fica pesado demais.",
   "Então você divide ele em partes, uma em cima da outra. Esses são os estágios.",
@@ -19,5 +19,6 @@
   "E lá no topo vai o que ele levou pro espaço: um satélite ou os astronautas. Essa é a carga.",
   "E pronto! Você construiu um foguete.",
   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
- ]
+ ],
+ "gancho": "Por que o foguete solta pedaços no caminho?"
 }

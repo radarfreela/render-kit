@@ -6,7 +6,7 @@
   "Se você quer andar no fundo do mar, fecha um barco inteiro de metal. Já tem um submarino.",
   "Mas ele fica boiando, porque está cheio de ar.",
   "Então você faz tanques entre os dois cascos, que podem encher de água do mar. Esses são os tanques de lastro.",
-  "Abre as válvulas, a água entra, o submarino fica mais pesado e afunda.",
+  "Abre as válvulas, a água entra, o submarino fica mais pesado e afunda. Siga a página pra ver todas as peças do submarino.",
   "Mas como voltar pra cima?",
   "Então você guarda ar bem apertado em garrafas de aço. Esse é o ar comprimido.",
   "Ele é soprado nos tanques, empurra a água pra fora, o submarino fica leve e sobe.",
@@ -19,5 +19,6 @@
   "E pra ver o que tem lá em cima sem subir, ele levanta um tubo com espelhos até fora da água. Esse é o periscópio.",
   "E pronto! Você construiu um submarino.",
   "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
- ]
+ ],
+ "gancho": "Como o submarino afunda e volta pra cima?"
 }

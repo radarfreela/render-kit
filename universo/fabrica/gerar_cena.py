@@ -144,7 +144,7 @@ def separar(txt):
 def montar(meio, logica, extra, pal_falso=True):
     (MOLDE / '_meio.js').write_text(meio); (MOLDE / '_logica.js').write_text(logica)
     F = PAUTA['falas']
-    (MOLDE / 'falas.js').write_text('window.FALAS_TXT=' + json.dumps(F, ensure_ascii=False) + ';window.NOMES_FALA=' + json.dumps(extra.get('nomes', {}), ensure_ascii=False) + ';')
+    (MOLDE / 'falas.js').write_text('window.FALAS_TXT=' + json.dumps(F, ensure_ascii=False) + ';window.NOMES_FALA=' + json.dumps(extra.get('nomes', {}), ensure_ascii=False) + ';window.GANCHO=' + json.dumps(PAUTA.get('gancho', ''), ensure_ascii=False) + ';')
     if pal_falso:   # tempo provisório (2,9 palavras/s) só para conferir; o vídeo usa o tempo real da voz
         pal, t = [], .2
         for f in F:
