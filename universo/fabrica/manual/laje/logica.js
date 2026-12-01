@@ -80,7 +80,8 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[15, 5.8, 2.2, .4], [8.5, 5.6, 2.8, .25], [13, 6.2, 2.6, .3], [11, 3.2, 2.6, .05], [10, 2.4, 1.8, .15], [6, 3.1, 2.95, .03], [6.6, 3.5, 2.95, .12], [6, 3.1, 2.95, -.05],
   [16, 3.4, 1.9, 0], [10, 6.4, 2.8, .45], [9, 7.6, 2.9, .3], [10.5, 6.6, 2.8, -.3], [10, 2.6, 2.3, .05], [12, 3.6, 2.3, .25], [16, 6, 2, .45], [17, 6.5, 2, .3]];
-const CEU0 = CEU.clone(), NOITE = new THREE.Color(0x0d1838), QUENTE = new THREE.Color(0xffc27a);
+const CEU0 = new THREE.Color(0xf3a45f), NOITE = new THREE.Color(0x0d1838), QUENTE = new THREE.Color(0xffd27a);
+sol.color.setHex(0xffc08a); sol.position.set(-9, 6, 7); hemi.color.setHex(0xffd9b8);
 function fx(t, A) { const E = A.E; S.background.copy(CEU0).lerp(QUENTE, E.sol * .45).lerp(NOITE, E.noite); S.fog.color.copy(S.background);
   sol.intensity = (2.6 + E.sol * 1.2 + .5 * E.fim) * (1 - .8 * E.noite); hemi.intensity = 1.1 * (1 - .6 * E.noite); chuva(t, 0);
   const i = E.i, ciclo = i === 11 || (i === 13 && E.L > .15 && E.L < .75);

@@ -3,7 +3,11 @@ R.toneMappingExposure = 1.06;
 const MUNDO = new THREE.Group(); S.add(MUNDO);
 const add = m => { MUNDO.add(m); return m; };
 const HW = 2.8, WX = 2.2, WZ = 1.8, EL = .26, ZF = 1.95;      // altura da parede, meia largura, meia profundidade, espessura da laje, face da frente da laje
-const MAT_REBOCO = M(0xefe6d6, { roughness: .9 }), MAT_CORTE = M(0xb35c3a);
+const tijC = document.createElement('canvas'); tijC.width = tijC.height = 256; { const x = tijC.getContext('2d'); x.fillStyle = '#a9a39a'; x.fillRect(0, 0, 256, 256);
+  for (let r = 0; r < 8; r++) for (let c = -1; c < 5; c++) { const ox = (r % 2) * 32, X = c * 64 + ox + 3, Y = r * 32 + 3; const g = x.createLinearGradient(X, Y, X, Y + 26); const h = hs(r * 9 + c);
+    g.addColorStop(0, h > .6 ? '#d0703a' : h > .3 ? '#c2622f' : '#b85a2c'); g.addColorStop(1, '#9c4a24'); x.fillStyle = g; x.fillRect(X, Y, 58, 26); x.fillStyle = 'rgba(60,25,10,.35)'; x.fillRect(X + 4, Y + 20, 50, 3); } }
+const tijTex = (rx, ry) => { const t = new THREE.CanvasTexture(tijC); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+const MAT_REBOCO = new THREE.MeshStandardMaterial({ map: tijTex(3, 2.8), roughness: .95 }), MAT_CORTE = M(0xb35c3a);
 const caixa = (x0, x1, y0, y1, z0, z1, mat, g = MUNDO) => { const m = sombra(new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); g.add(m); return m; };
 caixa(-WX - .2, WX + .2, -.06, .06, -WZ - .2, WZ + .4, M(0xb8b4ac));
 const PAREDES = [caixa(-WX, -WX + .16, 0, HW, -WZ, WZ, [MAT_REBOCO, MAT_REBOCO, MAT_CORTE, MAT_REBOCO, MAT_CORTE, MAT_REBOCO]), caixa(WX - .16, WX, 0, HW, -WZ, WZ, [MAT_REBOCO, MAT_REBOCO, MAT_CORTE, MAT_REBOCO, MAT_CORTE, MAT_REBOCO])];
@@ -57,17 +61,26 @@ const BLOCOS = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { con
 const MAT_CAPA = new THREE.MeshStandardMaterial({ color: 0xa9aaa6, roughness: .95, flatShading: true });
 const CAPA = curva(sombra(new THREE.Mesh(new THREE.BoxGeometry(2 * WX, .07, 2 * WZ + .15, 40, 1, 1), MAT_CAPA))); CAPA.position.y = HW + .175; PRE.add(CAPA);
 RACHAS_TOPO.forEach(m => { MUNDO.remove(m); PRE.add(m); m.position.y = HW + .214; });
-// ---- lá fora ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  if (k % 4 === 0) { [0, 1, 2].forEach(q => { const c = sombra(new THREE.Mesh(new THREE.ConeGeometry(1.1 - q * .25, 1.4, 8), M(0x2f7a3a))); c.position.y = 1.5 + q * .7; g.add(c); }); }
-  else { [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); }); }
-  g.scale.setScalar(e * (1.3 + hs(k + 5) * .8)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 24; k++) arvore((hs(k) - .5) * 44, -9 - hs(k + 9) * 18, k);
-for (let k = 0; k < 4; k++) arvore(-8 - hs(k) * 6, -3 - hs(k + 3) * 4, k + 30, .9);
-for (let k = 0; k < 4; k++) arvore(8 + hs(k + 11) * 6, -3 - hs(k + 13) * 4, k + 40, .9);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 62 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(9 + hs(k) * 7, 10 + hs(k + 1) * 9, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 4, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
+// ---- lá fora: bairro, rua, calçada, muro, casas vizinhas com caixa d'água, poste, betoneira, areia, tijolos ----
+chao.material.color.setHex(0x9b8468);
+const plano = (x0, x1, z0, z1, y, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.receiveShadow = true; return add(m); };
+plano(-40, 40, 2.9, 4.4, .02, M(0xb9b4aa)); plano(-40, 40, 4.4, 10.5, .015, M(0x3b3d42)); for (let k = 0; k < 14; k++) plano(-30 + k * 4.6, -28.2 + k * 4.6, 7.35, 7.55, .02, M(0xf2f2ee));
+caixa(-40, 40, .02, .16, 2.85, 2.95, M(0x8d8a84));
+const MURO = new THREE.MeshStandardMaterial({ color: 0xb9b2a5, roughness: 1 }); caixa(-12, 12, 0, 2.1, -6.2, -6, MURO);
+const CORES = [0xe58fa0, 0x8fc1e5, 0xf1d36b, 0xa8d79a, 0xe9a46a, 0xc7b2e5, 0xf0efe6];
+const casa = (x, z, w, h, d, k) => { caixa(x - w / 2, x + w / 2, 0, h, z - d / 2, z + d / 2, M(CORES[k % CORES.length], { roughness: .9 })); caixa(x - w / 2 - .1, x + w / 2 + .1, h, h + .18, z - d / 2 - .1, z + d / 2 + .1, M(0x9a9893));
+  for (let j = 0; j < Math.floor(w / 1.6); j++) for (let a = 0; a < Math.floor(h / 2.6); a++) caixa(x - w / 2 + .6 + j * 1.6, x - w / 2 + 1.3 + j * 1.6, .9 + a * 2.6, 1.9 + a * 2.6, z + d / 2, z + d / 2 + .03, new THREE.MeshStandardMaterial({ color: 0x2c3b48, emissive: 0xffb45a, emissiveIntensity: hs(k + j + a) > .6 ? .5 : 0 }));
+  if (hs(k + 3) > .35) { const c = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.55, .5, .8, 14), M(0x2f6fb5))); c.position.set(x + w / 4, h + .58, z); add(c); } };
+[[-8, -2.2, 4, 3, 4], [-12.5, -1.5, 4.4, 5.6, 4], [8.2, -2, 4.2, 5.4, 4], [12.8, -1.2, 4, 3, 4], [-3.5, -9, 5, 5.8, 4], [3.8, -9.5, 5.4, 3.2, 4], [-10, -10, 5, 8.4, 4], [10.5, -10.5, 5.2, 6, 4], [0, -15, 7, 8.6, 4], [-17, -6, 4, 3.2, 4], [17, -6, 4, 5.8, 4]].forEach((c, k) => casa(...c, k));
+[[-6, 4.6], [6.5, 4.6]].forEach(([x, z]) => { caixa(x - .12, x + .12, 0, 6.5, z - .12, z + .12, M(0xa3a19b)); caixa(x - .8, x + .8, 6.1, 6.2, z - .05, z + .05, M(0xa3a19b)); });
+[-.08, .08].forEach(o => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 12.5, 4), M(0x1e1e1e)); l.rotation.z = Math.PI / 2; l.position.set(.25, 6.1 + o * 3, 4.6 + o); add(l); });
+const BETONEIRA = new THREE.Group(); { const tb = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.42, .3, .9, 16), M(0xe67a22))); tb.rotation.z = .9; tb.position.set(0, 1.05, 0); BETONEIRA.add(tb);
+  const bc = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.22, .3, .25, 16), M(0xe67a22))); bc.rotation.z = .9; bc.position.set(-.45, 1.38, 0); BETONEIRA.add(bc);
+  caixa(-.45, .45, .4, .5, -.35, .35, M(0x555a60), BETONEIRA); [-.35, .35].forEach(z => { const r = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .08, 14), M(0x222222))); r.rotation.x = Math.PI / 2; r.position.set(.3, .22, z); BETONEIRA.add(r); }); }
+BETONEIRA.position.set(3.3, 0, 1.6); BETONEIRA.rotation.y = -.5; add(BETONEIRA);
+{ const a = sombra(new THREE.Mesh(new THREE.ConeGeometry(.9, .8, 14), M(0xd8bf8a))); a.position.set(-3.4, .4, 2.1); add(a); const b = sombra(new THREE.Mesh(new THREE.ConeGeometry(.7, .6, 12), M(0x8f8f8a))); b.position.set(-4.4, .3, 1.2); add(b); }
+for (let k = 0; k < 18; k++) { const m = sombra(new THREE.Mesh(new THREE.BoxGeometry(.4, .2, .2), new THREE.MeshStandardMaterial({ map: tijTex(.3, .3) }))); m.position.set(3.2 + (k % 3) * .42, .1 + Math.floor(k / 6) * .2, -.6 + (Math.floor(k / 3) % 2) * .22); add(m); }
+const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffd2b0, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
   g.position.set(-25 + k * 8, 15 + hs(k) * 4, -24 - hs(k + 4) * 8); S.add(g); return g; });
 // ---- sol grande (falas 10, 11, 13) e gotas ----
 const SOL = new THREE.Mesh(new THREE.SphereGeometry(1.2, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffd23a })); S.add(SOL);
