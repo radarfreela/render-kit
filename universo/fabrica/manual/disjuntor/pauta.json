@@ -1,0 +1,22 @@
+{
+ "id": "disjuntor",
+ "titulo": "Como construir um quadro de luz",
+ "legenda": "Por que o disjuntor desarma sozinho? Ele está salvando a sua casa.",
+ "falas": [
+  "Se você quer luz em casa, puxa um fio do poste até a lâmpada. Já tem energia.",
+  "Mas quando você liga chuveiro, ferro e micro-ondas juntos, o fio esquenta, derrete a capa e pega fogo.",
+  "Então você coloca no caminho da energia uma chave que desliga sozinha quando passa energia demais. Esse é o disjuntor.",
+  "Lá dentro tem uma lâmina feita de dois metais grudados. Quando esquenta, um estica mais que o outro, e ela entorta.",
+  "Entortada, ela empurra uma trava, e a chave abre. Por isso o disjuntor desarma depois de um tempo com tudo ligado.",
+  "Mas num curto-circuito a energia dispara de uma vez, e não dá tempo de esquentar.",
+  "Então você enrola um fio em volta de um ferrinho. Com a energia forte, ele vira ímã na hora e puxa a trava. Essa é a bobina.",
+  "Mas se o disjuntor desarma, a casa inteira fica no escuro.",
+  "Então você divide a casa em partes: um disjuntor pro chuveiro, um pras tomadas, um pras lâmpadas. Esses são os circuitos.",
+  "E junta todos eles numa caixa só, na parede. Esse é o quadro de luz.",
+  "Mas um choque numa pessoa é pouca energia, e o disjuntor nem percebe.",
+  "Então você coloca uma chave que compara a energia que vai e a que volta. Se uma parte sumiu, ela está passando por alguém. Esse é o DR.",
+  "Ele desliga em frações de segundo, antes do choque matar.",
+  "E pronto! Você construiu um quadro de luz.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

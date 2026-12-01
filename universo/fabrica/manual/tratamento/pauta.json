@@ -1,0 +1,24 @@
+{
+ "id": "tratamento",
+ "titulo": "Como construir uma estação de tratamento de água",
+ "legenda": "Como a água suja do rio vira a água da sua torneira? Passo a passo.",
+ "falas": [
+  "Se você quer água em casa, pega um balde de água do rio. Já tem água.",
+  "Mas ela vem com folha, galho, peixe e lixo.",
+  "Então você puxa a água do rio passando por uma grade, que segura o lixo grande. Essa é a captação.",
+  "Mas a terra fininha continua misturada, e a água fica marrom.",
+  "Então você joga um produto que faz a sujeira fininha grudar uma na outra. Essa é a coagulação.",
+  "Depois a água gira devagar num tanque, e as sujeiras grudadas viram bolinhas maiores. Esses são os flocos.",
+  "Mas os flocos ainda estão misturados na água.",
+  "Então você deixa a água quase parada num tanque grande, e os flocos, pesados, afundam. Esse é o decantador.",
+  "Mas ainda sobra sujeira que o olho nem vê.",
+  "Então a água desce por camadas de areia e pedra, que seguram o que sobrou. Esse é o filtro.",
+  "Agora ela parece limpa, mas ainda pode ter micróbio.",
+  "Então você coloca cloro, que mata os micróbios. Essa é a desinfecção.",
+  "E um pouco de flúor, que ajuda a proteger os dentes de quem bebe. Essa é a fluoretação.",
+  "Mas a água precisa chegar em todas as casas com força.",
+  "Então ela é bombeada pra caixas gigantes no alto, e desce pelos canos até a sua torneira. Esse é o reservatório.",
+  "E pronto! Você construiu uma estação de tratamento de água.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

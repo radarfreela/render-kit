@@ -1,0 +1,23 @@
+{
+ "id": "panela",
+ "titulo": "Como construir uma panela de pressão",
+ "legenda": "Por que a panela de pressão cozinha o feijão tão rápido? E por que ela não explode.",
+ "falas": [
+  "Se você quer cozinhar feijão, põe água e feijão numa panela no fogo. Já tem uma panela.",
+  "Mas a água ferve a cem graus e não esquenta mais que isso. O feijão leva horas pra amolecer.",
+  "Então você fecha a panela com uma tampa que trava por dentro da borda. O vapor fica preso lá dentro.",
+  "Mas o vapor escapa pela fresta entre a tampa e a panela.",
+  "Então você põe um anel de borracha na tampa, que é apertado contra a borda. Essa é a borracha de vedação.",
+  "Com o vapor preso, a pressão sobe, e a água só ferve bem acima dos cem graus. O feijão cozinha em menos da metade do tempo.",
+  "Mas se a pressão não parar de subir, a panela vira uma bomba.",
+  "Então você faz um furinho no meio da tampa e põe um peso solto em cima. Essa é a válvula.",
+  "Quando a pressão chega no ponto, o vapor levanta o peso e escapa chiando. Por isso a panela apita e o pino fica dançando.",
+  "Mas se um caroço de feijão entope o furinho, o vapor não tem mais por onde sair.",
+  "Então você faz um segundo furo, tampado com uma peça de borracha que solta sozinha. Essa é a válvula de segurança.",
+  "Se a pressão passa do limite, ela é empurrada pra fora e o vapor sai por ali, antes da panela estourar.",
+  "Mas quando você desliga o fogo, ainda tem vapor apertado lá dentro, e abrir a tampa queima o rosto.",
+  "Por isso você espera o chiado parar e o vapor sair todo, e só depois gira a tampa.",
+  "E pronto! Você construiu uma panela de pressão.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

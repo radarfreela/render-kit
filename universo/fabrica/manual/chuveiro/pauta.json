@@ -1,0 +1,23 @@
+{
+ "id": "chuveiro",
+ "titulo": "Como construir um chuveiro elétrico",
+ "legenda": "Por que o chuveiro esquenta a água na hora? E o que muda quando você vira pra inverno.",
+ "falas": [
+  "Se você quer tomar banho, abre um cano de água em cima da cabeça. Já tem um chuveiro.",
+  "Mas a água sai gelada, e no inverno ninguém aguenta.",
+  "Então você coloca dentro do chuveiro um fio enrolado em mola, que esquenta quando passa energia. Essa é a resistência.",
+  "A água passa encostando nela, numa câmara pequena, e sai quente em poucos segundos.",
+  "Mas se a resistência ligar sem água, ela esquenta demais, fica vermelha e queima.",
+  "Então você coloca uma borracha que só é empurrada quando a água entra com força. Esse é o diafragma.",
+  "Ele empurra uns contatos de metal que fecham o circuito. Sem água, nada liga. Por isso, com pouca pressão, o chuveiro sai frio.",
+  "Mas no verão a água quente demais incomoda.",
+  "Então você divide a resistência em dois pedaços, e uma chave escolhe quanto dela vai ser usado. Essa é a chave verão e inverno.",
+  "No inverno a energia passa por um pedaço mais curto da resistência, e ela esquenta mais. No verão, passa pelo pedaço comprido, e esquenta menos.",
+  "Mas a água encosta perto da energia, e um choque pode matar.",
+  "Então você liga o fio verde do chuveiro numa haste enterrada no chão. Esse é o fio terra: se a energia vazar, ela vai pra terra, não pra você.",
+  "Mas o chuveiro puxa muita energia, e um fio fino esquenta e pega fogo.",
+  "Então você liga o chuveiro sozinho num fio grosso, com um disjuntor só pra ele.",
+  "E pronto! Você construiu um chuveiro elétrico.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

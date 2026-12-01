@@ -1,0 +1,24 @@
+{
+ "id": "elevador",
+ "titulo": "Como construir um elevador",
+ "legenda": "Por que o elevador não cai se o cabo arrebentar? Cada peça explicada.",
+ "falas": [
+  "Se você quer subir coisas pesadas, amarra uma caixa numa corda e puxa lá de cima. Já tem um elevador.",
+  "Mas a caixa com gente dentro pesa centenas de quilos, e nenhum braço aguenta.",
+  "Então você passa os cabos de aço por uma roda com sulcos, girada por um motor lá no alto. Essa é a máquina de tração.",
+  "Mas o motor tem que levantar todo aquele peso sozinho, e gasta energia demais.",
+  "Então do outro lado dos cabos você pendura um bloco de ferro que pesa quase o mesmo que a cabine. Esse é o contrapeso.",
+  "Quando a cabine sobe, o contrapeso desce. Um equilibra o outro, e o motor só faz a força da diferença.",
+  "Mas a cabine balança no caminho e bate na parede do poço.",
+  "Então você prende trilhos de aço de cima a baixo, e a cabine desliza encaixada neles. Essas são as guias.",
+  "Mas e se o cabo arrebentar?",
+  "Então lá em cima tem uma roda que gira junto com a cabine e mede a velocidade. Esse é o limitador de velocidade.",
+  "Se a cabine desce rápido demais, ele trava e puxa uma alavanca que aperta garras de aço contra os trilhos. Esse é o freio de segurança.",
+  "A cabine para presa nos trilhos, mesmo sem nenhum cabo. Por isso o elevador não despenca.",
+  "E no fundo do poço ficam molas grossas, pra segurar qualquer pancada. Esses são os para-choques.",
+  "Mas se a porta do andar abrir com a cabine longe, alguém cai no poço.",
+  "Então cada porta tem uma trava que só solta quando a cabine está parada naquele andar.",
+  "E pronto! Você construiu um elevador.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

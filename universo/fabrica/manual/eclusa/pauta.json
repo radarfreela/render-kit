@@ -1,0 +1,24 @@
+{
+ "id": "eclusa",
+ "titulo": "Como construir uma eclusa",
+ "legenda": "Como um navio sobe uma barragem? Ele vira um elevador de água.",
+ "falas": [
+  "Se você quer levar barcos pelo rio, é só navegar. Já tem uma hidrovia.",
+  "Mas no meio do rio tem uma barragem, e o rio de cima fica muitos metros mais alto que o de baixo.",
+  "O barco não tem como subir esse degrau.",
+  "Então, do lado da barragem, você constrói um tanque de concreto comprido, do tamanho do barco. Essa é a câmara.",
+  "Nas duas pontas da câmara, você coloca portas de aço gigantes. Essas são as comportas.",
+  "O barco entra pela comporta de baixo, e ela fecha atrás dele.",
+  "Mas agora ele está preso, e precisa subir.",
+  "Então você abre túneis no fundo, que trazem água do rio de cima pra dentro da câmara. Essas são as válvulas de enchimento.",
+  "A água entra, a câmara enche, e o barco sobe boiando junto, sem motor nenhum.",
+  "Quando a água de dentro chega na mesma altura do rio de cima, a comporta de cima abre, e o barco segue viagem.",
+  "Mas e o barco que quer descer?",
+  "Ele entra por cima, a comporta fecha, e você abre outros túneis, que soltam a água da câmara pro rio de baixo. Essas são as válvulas de esvaziamento.",
+  "A água baixa, o barco desce junto, e a comporta de baixo abre.",
+  "Mas se a comporta abrir com uma diferença de água, a onda arrasta o barco.",
+  "Então as comportas só destravam quando a água dos dois lados está na mesma altura.",
+  "E pronto! Você construiu uma eclusa.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

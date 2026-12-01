@@ -1,0 +1,24 @@
+{
+ "id": "hidreletrica",
+ "titulo": "Como construir uma hidrelétrica",
+ "legenda": "Como a água do rio vira a luz da sua casa? Cada parte da usina explicada.",
+ "falas": [
+  "Se você quer energia, coloca uma roda d'água no rio. Já tem uma usina.",
+  "Mas a correnteza é fraca, e a roda gira devagar.",
+  "Então você fecha o rio com um muro gigante de concreto. Essa é a barragem.",
+  "A água para atrás do muro e sobe, formando um lago enorme. Esse é o reservatório.",
+  "Quanto mais alta a água fica, com mais força ela desce. É isso que a usina aproveita.",
+  "Então você abre um tubo largo que leva a água lá de cima até embaixo da barragem. Esse é o conduto forçado.",
+  "Lá embaixo, a água bate nas pás e gira uma roda de metal enorme. Essa é a turbina.",
+  "Mas só girar não acende lâmpada nenhuma.",
+  "Então a turbina gira um eixo, e o eixo gira ímãs dentro de bobinas de cobre. Isso cria eletricidade. Esse é o gerador.",
+  "A água que já passou pela turbina volta pro rio, do outro lado da barragem.",
+  "Mas a energia sai do gerador fraca demais pra viajar longe.",
+  "Então você aumenta a tensão dela antes de mandar. Essa é a subestação.",
+  "E torres altas levam a energia por centenas de quilômetros até a cidade. Essas são as linhas de transmissão.",
+  "Mas na época de chuva o lago enche demais e pode passar por cima do muro.",
+  "Então você abre comportas que soltam a água que sobra. Esse é o vertedouro.",
+  "E pronto! Você construiu uma hidrelétrica.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

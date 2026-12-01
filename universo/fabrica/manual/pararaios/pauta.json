@@ -1,0 +1,21 @@
+{
+ "id": "pararaios",
+ "titulo": "Como construir um para-raios",
+ "legenda": "O para-raios atrai o raio? Não. Ele dá um caminho pro raio.",
+ "falas": [
+  "Se um raio cai num prédio, ele procura o caminho mais fácil até o chão, e esse caminho pode ser a parede, os fios ou as pessoas.",
+  "A parede racha, a fiação pega fogo e os aparelhos queimam.",
+  "Então você coloca uma haste de metal pontuda no ponto mais alto do prédio. Esse é o captor.",
+  "O captor não atrai raio de longe. Ele só oferece um caminho melhor pro raio que já ia cair ali perto.",
+  "Mas o raio precisa chegar até o chão sem passar por dentro do prédio.",
+  "Então você desce cabos grossos de cobre pelo lado de fora das paredes. Essas são as descidas.",
+  "Mas se o raio chega no chão e não tem pra onde ir, ele volta e salta pra dentro.",
+  "Então você enterra hastes de cobre bem fundo na terra, ligadas aos cabos. Esse é o aterramento.",
+  "A terra é enorme e espalha toda a energia do raio em menos de um segundo.",
+  "Mas um prédio largo tem cantos longe do captor, e o raio pode cair ali.",
+  "Então você estende uma rede de cabos por cima de todo o telhado, como uma gaiola. Essa é a malha.",
+  "Agora o raio cai em qualquer ponto, corre pela gaiola, desce pelos cabos e some na terra.",
+  "E pronto! Você construiu um para-raios.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

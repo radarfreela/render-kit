@@ -1,0 +1,24 @@
+{
+ "id": "ponte",
+ "titulo": "Como construir uma ponte estaiada",
+ "legenda": "Como uma ponte fica pendurada no ar só com cabos? Cada parte explicada.",
+ "falas": [
+  "Se você quer atravessar um rio, joga um tronco de uma margem até a outra. Já tem uma ponte.",
+  "Mas o rio é largo, e o tronco quebra no meio com o peso.",
+  "Então você finca colunas de concreto no fundo do rio, apoiadas na rocha. Esses são os pilares.",
+  "Mas cada pilar no meio do rio atrapalha a passagem dos barcos.",
+  "Então você levanta uma torre bem alta numa margem só. Esse é o mastro.",
+  "E do mastro você puxa cabos de aço esticados, que seguram a pista pendurada no ar. Esses são os estais.",
+  "O peso da pista puxa os cabos, os cabos puxam o mastro, e o mastro empurra tudo pro chão.",
+  "Mas os cabos de um lado só puxariam o mastro e derrubariam a torre.",
+  "Então você estica cabos pro outro lado também, presos num bloco pesado em terra. Um lado equilibra o outro.",
+  "Mas a pista é pesada demais pra montar de uma vez.",
+  "Então você monta pedaço por pedaço, saindo do mastro, e prende cada pedaço num cabo novo. Esses são os segmentos.",
+  "Mas no calor o aço e o concreto esticam, e a pista racharia.",
+  "Então você deixa uma folga com dentes de metal no fim da pista, que abrem e fecham. Essa é a junta de dilatação.",
+  "Mas o vento balança os cabos.",
+  "Então você prende amortecedores na ponta de cada cabo, que seguram o balanço.",
+  "E pronto! Você construiu uma ponte estaiada.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

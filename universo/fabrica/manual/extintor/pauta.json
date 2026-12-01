@@ -1,0 +1,23 @@
+{
+ "id": "extintor",
+ "titulo": "Como construir um extintor de incêndio",
+ "legenda": "O que tem dentro do extintor? E por que tem cores e letras diferentes.",
+ "falas": [
+  "Se você quer apagar um fogo, joga um balde de água nele. Já tem um extintor.",
+  "Mas o balde é pesado, a água se espalha, e não alcança o fogo de longe.",
+  "Então você coloca a água dentro de um cilindro de aço, bem fechado. Esse é o casco.",
+  "Mas a água fica parada lá dentro e não sai sozinha.",
+  "Então você enche o cilindro com gás apertado, que empurra a água pra fora com força. Esse é o gás propelente.",
+  "Mas a pressão precisa ficar presa até a hora do fogo.",
+  "Então você coloca no topo uma válvula com um gatilho de apertar. Esse é o gatilho.",
+  "E pra ninguém apertar sem querer, ele é travado por um pino com um lacre. Essa é a trava de segurança.",
+  "Mas como saber se o gás vazou e o extintor está vazio?",
+  "Então você coloca um reloginho no topo, com o ponteiro na faixa verde quando está cheio. Esse é o manômetro.",
+  "E um tubo que vai do fundo até a saída, pra puxar tudo lá de baixo. Esse é o tubo sifão.",
+  "Mas água em fogo de óleo espalha as chamas, e em fio elétrico dá choque.",
+  "Então você troca o que vai dentro. Pó químico abafa óleo e fio elétrico. Gás carbônico gela e abafa sem sujar os aparelhos.",
+  "Por isso cada extintor tem uma letra no rótulo: A pra madeira e papel, B pra líquidos que pegam fogo, C pra equipamento elétrico.",
+  "E pronto! Você construiu um extintor de incêndio.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

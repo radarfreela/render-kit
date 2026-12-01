@@ -1,0 +1,22 @@
+{
+ "id": "geladeira",
+ "titulo": "Como construir uma geladeira",
+ "legenda": "Como a geladeira gela sem gelo? Ela tira o calor de dentro e joga atrás dela.",
+ "falas": [
+  "Se você quer guardar comida gelada, coloca a comida numa caixa com gelo. Já tem uma geladeira.",
+  "Mas o gelo derrete, e todo dia você tem que comprar mais.",
+  "Então você usa um gás especial que esfria quando se espalha, igual o spray que gela na mão. Esse é o gás refrigerante.",
+  "Ele passa por canos finos que dão voltas lá dentro da geladeira, puxando o calor da comida. Esse é o evaporador.",
+  "Mas depois de puxar o calor, o gás fica quente e não gela mais.",
+  "Então você coloca uma bomba que aperta esse gás com muita força. Esse é o compressor, aquele motor que faz barulho atrás da geladeira.",
+  "Apertado, o gás fica ainda mais quente, e precisa soltar esse calor em algum lugar.",
+  "Então você passa o gás por uma grade de canos atrás da geladeira, que joga o calor no ar da cozinha. Esse é o condensador. Por isso atrás da geladeira é quente.",
+  "Mas o gás ainda está apertado e não vai gelar de novo.",
+  "Então você faz ele passar por um cano fininho, que solta a pressão aos poucos. Esse é o tubo capilar.",
+  "Ele se espalha de novo, gela, e volta lá pra dentro. O mesmo gás roda em círculo pra sempre.",
+  "Mas se o motor ficar ligado direto, a comida congela e a conta de luz explode.",
+  "Então você coloca um sensor que desliga o motor quando chega no frio certo. Esse é o termostato.",
+  "E pronto! Você construiu uma geladeira.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

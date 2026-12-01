@@ -1,0 +1,23 @@
+{
+ "id": "laje",
+ "titulo": "Como construir uma laje",
+ "legenda": "Por que a laje tem ferro dentro? E por que não pode tirar as escoras no dia seguinte.",
+ "falas": [
+  "Se você quer um teto, deita umas tábuas em cima das paredes. Já tem um teto.",
+  "Mas a madeira apodrece com a chuva, o cupim come, e não dá pra construir nada em cima.",
+  "Então você monta uma caixa de madeira lá em cima e enche de concreto. Essa é a fôrma.",
+  "Mas o concreto mole pesa toneladas, e a fôrma afunda no meio.",
+  "Então você coloca pontaletes em pé, do chão até a fôrma, segurando tudo. Essas são as escoras.",
+  "Mas o concreto é forte quando é apertado, e fraco quando é puxado. A parte de baixo da laje é puxada, e racha.",
+  "Então você coloca barras de ferro dentro, na parte de baixo, onde a laje é puxada. Essa é a armadura.",
+  "O concreto aguenta o aperto e o ferro aguenta o puxão. Juntos, eles viram concreto armado.",
+  "Mas uma laje toda maciça pesa demais pras paredes.",
+  "Então você usa vigas prontas com ferro dentro, e preenche entre elas com blocos de isopor ou cerâmica. Essa é a laje pré-moldada.",
+  "Mas se o concreto secar rápido no sol, ele racha inteiro.",
+  "Então você molha a laje várias vezes por dia durante uma semana. Essa é a cura.",
+  "Mas se você tirar as escoras cedo, a laje ainda está fraca e cede.",
+  "Então você espera o concreto ganhar força, umas três semanas, e só depois tira as escoras.",
+  "E pronto! Você construiu uma laje.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

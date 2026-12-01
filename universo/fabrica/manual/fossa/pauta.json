@@ -1,0 +1,23 @@
+{
+ "id": "fossa",
+ "titulo": "Como construir uma fossa",
+ "legenda": "Para onde vai o esgoto da casa que não tem rede? Cada parte da fossa explicada.",
+ "falas": [
+  "Se a sua rua não tem esgoto, você cava um buraco no quintal e manda o cano do banheiro pra lá. Já tem uma fossa.",
+  "Mas o buraco enche, a sujeira contamina a terra, e o cheiro toma conta do quintal.",
+  "Então você faz um tanque fechado de concreto, onde o esgoto entra e fica parado um tempo. Essa é a fossa séptica.",
+  "Parado, o pesado afunda e vira lodo no fundo. A gordura sobe e forma uma casca em cima.",
+  "E no meio sobra uma água mais limpa, que segue pra frente pelo cano de saída.",
+  "Lá dentro, bactérias que vivem sem ar comem a sujeira e soltam gás.",
+  "Mas esse gás fedido volta pelo cano e sai no ralo do banheiro.",
+  "Então você coloca um cano que leva o gás lá pro alto, acima do telhado. Esse é o respiro.",
+  "Mas a água que sai da fossa ainda está suja.",
+  "Então ela passa de baixo pra cima por um tanque cheio de pedra britada. Nas pedras vivem mais bactérias, que terminam o serviço. Esse é o filtro anaeróbio.",
+  "Mas essa água ainda precisa ir pra algum lugar.",
+  "Então você faz um poço de paredes furadas, com o fundo de pedra, e a terra absorve a água devagar. Esse é o sumidouro.",
+  "Mas com os anos, o lodo enche o fundo da fossa.",
+  "Então um caminhão vem e suga tudo pela tampa de cima. Esse é o caminhão limpa-fossa.",
+  "E pronto! Você construiu uma fossa.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}
