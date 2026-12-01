@@ -108,13 +108,20 @@ const FIO_B = fioPoly([MP(-.65, 3.45), MP(-.75, 2.6), MP(-.55, 1.55), MP(.85, 1.
 // ---- corrente, faíscas ----
 const CORR = [...Array(70)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe14a }))));
 const FAISCA = [...Array(20)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.04, 0), new THREE.MeshBasicMaterial({ color: 0xfff2a0 }))));
-// ---- lá fora ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); });
-  g.scale.setScalar(e * (1.3 + hs(k + 5) * .8)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 26; k++) arvore((hs(k) - .5) * 60 + 6, -10 - hs(k + 9) * 22, k);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 70 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(9 + hs(k) * 7, 10 + hs(k + 1) * 9, 6), M(k % 2 ? 0x9b8fb0 : 0x8f86a8)); m.position.set(Math.sin(a) * r + 6, 4, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffd8c0, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
+// ---- lá fora: rua de noite (calçada, asfalto, muros dos vizinhos, poste com luz de sódio, estrelas) ----
+chao.material.color.setHex(0x2c2a2a);
+const plano = (x0, x1, z0, z1, y, mat) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat); m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.receiveShadow = true; add(m); return m; };
+plano(-40, 40, 1.8, 3.2, .02, M(0x77736e)); plano(-40, 40, 3.2, 10, .015, M(0x1f2024)); for (let k = 0; k < 14; k++) plano(-30 + k * 4.6, -28.2 + k * 4.6, 6.5, 6.7, .02, M(0xd9c86a));
+caixa(-12, -4.3, 0, 2, -1.7, -1.5, M(0x6d6a74)); caixa(4.3, 12, 0, 2, -1.7, -1.5, M(0x6d6a74));
+[[-8, -5, 5, 3.6, 0x5c4f6e], [8.5, -5.5, 6, 4.2, 0x4f5d6e], [0, -9, 9, 5.5, 0x584a5a], [-14, -9, 6, 6, 0x4a5466], [16, -10, 7, 4.5, 0x5a5066]].forEach(([x, z, w, h, c], k) => {
+  caixa(x - w / 2, x + w / 2, 0, h, z - 2, z + 2, M(c, { roughness: .9 }));
+  for (let j = 0; j < 3; j++) if (hs(k * 5 + j) > .35) { const jan = new THREE.Mesh(new THREE.PlaneGeometry(.8, .9), new THREE.MeshBasicMaterial({ color: hs(k + j) > .5 ? 0xffcf80 : 0xffe9b0 })); jan.position.set(x - w / 3 + j * w / 3, h * .6, z + 2.02); add(jan); } });
+const POSTE_LUZ = new THREE.PointLight(0xffb060, 14, 14, 1.3); POSTE_LUZ.position.set(-6.5, 5.4, 0); add(POSTE_LUZ);
+{ const l = new THREE.Mesh(new THREE.SphereGeometry(.22, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070 })); l.position.set(-6.5, 5.35, -.3); add(l); }
+const ESTRELAS = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([...Array(400)].flatMap((_, k) => { const a = hs(k) * Math.PI - Math.PI, e = .12 + hs(k + 500) * .9, r = 90; return [Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r]; }), 3)),
+  new THREE.PointsMaterial({ color: 0xffffff, size: .5, sizeAttenuation: true })); S.add(ESTRELAS);
+const LUZ_MODELO = new THREE.SpotLight(0xffffff, 60, 30, .5, .5, 1.2); LUZ_MODELO.position.set(XM + 2, 8, 6); LUZ_MODELO.target.position.set(XM, 2.5, 0); add(LUZ_MODELO); add(LUZ_MODELO.target);
+caixa(XM - 3, XM + 3, 0, .5, -1.2, 1.2, M(0x5a3c28));      // bancada sob o disjuntor gigante
+const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0x2b3150, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
   g.position.set(-25 + k * 8, 15 + hs(k) * 4, -24 - hs(k + 4) * 8); S.add(g); return g; });
 const BRILHOS = [...Array(10)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));

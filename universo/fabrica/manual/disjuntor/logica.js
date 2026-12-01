@@ -90,5 +90,5 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[13, 4.6, 2.6, .1], [20, 4.2, 1.6, .12], [5, 2.3, 1.9, .2], [9.5, 2.8, 2.6, .05], [7, 3.3, 3.1, .1], [9.5, 2.8, 2.6, -.1], [8, 2.5, 2.3, .12],
   [20, 4.2, 1.6, .1], [20, 5, 1.6, .18], [5, 2, 1.6, .15], [9, 2.6, 1.3, .2], [4.4, 1.9, 1.5, .05], [8, 2.4, 1.3, .15], [20, 4.6, 1.6, .25], [21, 5, 1.6, .3]];
-const CEU0 = new THREE.Color(0xf0a878), CEU_T = new THREE.Color(0x6a7fb8);
-function fx(t, A) { const E = A.E; S.background.copy(CEU0).lerp(CEU_T, .45); S.fog.color.copy(S.background); sol.color.setHex(0xffc890); sol.intensity = 1.5 + .5 * E.fim; hemi.intensity = .8; chuva(t, 0); }
+const CEU0 = new THREE.Color(0x0c1230);
+function fx(t, A) { const E = A.E; S.background.copy(CEU0); S.fog.color.copy(S.background); sol.color.setHex(0x9fb0ff); sol.intensity = .45 + .3 * E.fim; hemi.color.setHex(0x6a78b0); hemi.groundColor.setHex(0x201a18); hemi.intensity = .45; chuva(t, 0); }
