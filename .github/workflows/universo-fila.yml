@@ -2,7 +2,8 @@ name: universo-fila
 # Fila do Universo Detalhado na nuvem (não depende do Mac): a cada 2 h dispara o próximo id de universo/fabrica/fila.txt
 # que ainda não tem run do universo.yml com sucesso. Um por vez; se a cota da voz acabou, o run falha e tenta na próxima rodada.
 on:
-  schedule: [{ cron: '17 */2 * * *' }]
+  schedule: [{ cron: '17 */2 * * *' }]   # o agendamento do GitHub falha às vezes; por isso também encadeia:
+  workflow_run: { workflows: [universo], types: [completed] }   # terminou um vídeo com sucesso → dispara o próximo na hora
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +20,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
         run: |
           gh run list -w universo.yml -L 300 --json displayTitle,status,conclusion > runs.json
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.conclusion }}" != "success" ]; then echo "o último falhou (cota?); espera a próxima rodada agendada"; exit 0; fi
           ativos=$(jq '[.[] | select(.status != "completed")] | length' runs.json)
           if [ "$ativos" != "0" ]; then echo "já tem $ativos run do universo rodando; espera"; exit 0; fi
           while read -r id; do
