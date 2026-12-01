@@ -1,0 +1,9 @@
+{"nomes": {"1": ["cornea"], "2": ["pupila"], "3": ["iris"], "6": ["cristalino"], "8": ["retina"], "10": ["nervo", "optico"], "11": ["ponto", "cego"]},
+ "sons": [{"som": "pop.mp3", "fala": 0, "momento": 0.15, "vol": 0.35}, {"som": "pingo.mp3", "fala": 0, "momento": 0.45, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 1, "momento": 0.65, "vol": 0.4}, {"som": "range1.mp3", "fala": 2, "momento": 0.1, "vol": 0.3}, {"som": "pop.mp3", "fala": 2, "momento": 0.65, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 3, "momento": 0.25, "vol": 0.4}, {"som": "range3.mp3", "fala": 4, "momento": 0.1, "vol": 0.3}, {"som": "range3.mp3", "fala": 4, "momento": 0.55, "vol": 0.3},
+  {"som": "pingo.mp3", "fala": 5, "momento": 0.35, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 6, "momento": 0.2, "vol": 0.45}, {"som": "pop.mp3", "fala": 6, "momento": 0.6, "vol": 0.4},
+  {"som": "range1.mp3", "fala": 7, "momento": 0.15, "vol": 0.35}, {"som": "range1.mp3", "fala": 7, "momento": 0.6, "vol": 0.35}, {"som": "pingo.mp3", "fala": 8, "momento": 0.3, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 8, "momento": 0.65, "vol": 0.4}, {"som": "pop.mp3", "fala": 9, "momento": 0.35, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 10, "momento": 0.2, "vol": 0.4},
+  {"som": "telha2.mp3", "fala": 10, "momento": 0.6, "vol": 0.35}, {"som": "baque.mp3", "fala": 11, "momento": 0.45, "vol": 0.4}, {"som": "pop.mp3", "fala": 12, "momento": 0.15, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 13, "momento": 0.1, "vol": 0.45}]}
