@@ -12,7 +12,7 @@ function estado(t) {
   const gasOn = i >= 3 ? (i === 3 ? seg(t, 3, .35, .45) : 1) : 0;
   const congela = i === 11 ? seg(t, 11, .2, .5) : i === 12 ? 1 - seg(t, 12, .6, .9) : 0;
   const conta = i === 11 ? seg(t, 11, .5, .62) : 0, barra = i === 11 ? seg(t, 11, .6, .95) : 0;
-  const iso = i <= 1 ? 1 : 0, derrete = i === 1 ? seg(t, 1, .05, .55) : 0, saco = i === 1 ? seg(t, 1, .62, .8) : 0;
+  const iso = i <= 1 ? 1 : 0, derrete = i === 1 ? seg(t, 1, .05, .55) : i === 2 ? 1 : 0, saco = i === 1 ? seg(t, 1, .62, .8) : i === 2 ? 1 : 0;
   const spray = i === 2 ? 1 : 0, borrifa = i === 2 && L > .18 && L < .6 ? 1 : 0, gela = i === 2 ? seg(t, 2, .3, .55) : 0;
   const quenteComida = i === 4 ? seg(t, 4, .3, .7) : 0;
   const fim = i >= 13 ? seg(t, 13, .15, .4) : 0;
@@ -51,9 +51,9 @@ function aplica(t) {
     if (i === 3 && L > .45 && E.gel > .9) { m.visible = true; const c = COMIDA[k % COMIDA.length].position; m.position.lerpVectors(c, V(c.x * .5, 1.45, -.62), q).add(V(Math.sin(t * 3 + k) * .02, 0, 0)).add(GEL.position); m.material.opacity = .85 * Math.sin(q * Math.PI); m.scale.setScalar(1); return; }
     if ((i === 6 && L > .4) || i === 7 || i === 10 || i === 13) { m.visible = true; const y = .45 + hs(k) * 1.15, z = -.1 - hs(k + 3) * .52; m.position.set(.46 + q * .5, y + q * .25 + Math.sin(t * 4 + k) * .03, z); m.material.opacity = .8 * (1 - q); m.scale.setScalar(1 + q * 1.5); } });
   // isopor: gelo derrete, água sobe, chega saco novo
-  ISOPOR.visible = E.iso > 0; GELOS.forEach((m, k) => { const s = Math.max(.05, 1 - E.derrete * (.7 + hs(k) * .3)); m.scale.setScalar(s); });
+  ISOPOR.visible = i <= 2; GELOS.forEach((m, k) => { const s = Math.max(.05, 1 - E.derrete * (.7 + hs(k) * .3)); m.scale.setScalar(s); });
   { const ha = .02 + .14 * E.derrete; AGUA_ISO.scale.y = ha; AGUA_ISO.position.y = .04 + ha / 2; }
-  SACO.visible = i === 1 && L > .6; SACO.position.set(0, .2 + (1 - eo(E.saco)) * 1.2, -.25); SACO.rotation.z = (1 - E.saco) * .8;
+  SACO.visible = (i === 1 && L > .6) || i === 2; SACO.position.set(0, .2 + (1 - eo(E.saco)) * 1.2, -.25); SACO.rotation.z = (1 - E.saco) * .8;
   // spray gelando a mão
   SPRAY.visible = MAO.visible = E.spray > 0; SPRAY.children[2].position.y = .15 - (E.borrifa ? .008 : 0);
   MAT_MAO.emissive.setHex(0x6ac8ff); MAT_MAO.emissiveIntensity = .7 * E.gela;
