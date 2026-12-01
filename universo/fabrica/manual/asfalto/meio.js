@@ -27,7 +27,7 @@ const MAT_IMP = new THREE.MeshStandardMaterial({ color: 0x3b2f20, roughness: .3,
 const MAT_ASF = MT(textura('#3a3b3d', ['#55575a', '#2a2b2d', '#6a6c6f'], 1800, 3, 10, 1.3));
 const MAT_ASF_F = MT(textura('#3a3b3d', ['#55575a', '#2a2b2d', '#6a6c6f', '#7a7c80'], 1800, 3, 1, 2));
 const MAT_CONC = M(0xc9c6bf, { roughness: .85 }), MAT_CONC_F = MT(textura('#b9b5ad', ['rgba(0,0,0,.12)', 'rgba(255,255,255,.2)'], 500, 2, 1, 2));
-const GRAMA = new THREE.MeshStandardMaterial({ color: 0x5fae3c, roughness: 1 });
+const GRAMA = new THREE.MeshStandardMaterial({ color: 0x8c8a86, roughness: 1 });   // terreno urbano (cimentado)
 const MAT_AGUA = new THREE.MeshStandardMaterial({ color: 0x3a9be0, transparent: true, opacity: .75, roughness: .08, metalness: .1 });
 // ---- caixas ----
 const caixa = (x0, x1, y0, y1, z0, z1, topo, frente, lado = MAT_TERRA) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), [lado, lado, topo || lado, lado, frente || lado, lado]);
@@ -81,22 +81,33 @@ const GRADE = new THREE.Group(); GRADE.position.set(MF0 + .09, Y_ASF + .08, ZBL 
 { for (let k = 0; k < 7; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .22, .05), MAT_GRADE); b.position.set(0, .05, (k - 3) * .22); GRADE.add(b); }
   const moldura = new THREE.Mesh(new THREE.BoxGeometry(.08, .04, 1.6), MAT_GRADE); moldura.position.y = .17; GRADE.add(moldura); const fundo = new THREE.Mesh(new THREE.BoxGeometry(.05, .3, 1.6), M(0x16181a)); fundo.position.set(.05, .05, 0); GRADE.add(fundo); }
 // ---- casas, árvores, montanhas, nuvens ----
-const casa = (x, z, k) => { const g = new THREE.Group(); g.position.set(x, 0, z); const c = [0xf2e3c6, 0xcfe3f0, 0xf4c9b0, 0xe7f0d2][k % 4];
-  const b = sombra(new THREE.Mesh(new THREE.BoxGeometry(4, 2.8, 4.5), M(c))); b.position.y = 1.4; g.add(b);
-  const tsh = new THREE.Shape([P2(-2.3, 0), P2(2.3, 0), P2(0, 1.5)]); const tg = new THREE.ExtrudeGeometry(tsh, { depth: 4.9, bevelEnabled: false }); const tel = sombra(new THREE.Mesh(tg, M(0xb5532e))); tel.position.set(0, 2.8, -2.45); g.add(tel);
-  const p = new THREE.Mesh(new THREE.BoxGeometry(.05, 1.6, .9), M(0x7a4a2a)); p.position.set(x > 0 ? -2.01 : 2.01, .8, 0); g.add(p);
-  const j = new THREE.Mesh(new THREE.BoxGeometry(.05, .8, 1), M(0xa9dcff, { emissive: 0x6fb8ef, emissiveIntensity: .4 })); j.position.set(x > 0 ? -2.01 : 2.01, 1.6, 1.4); g.add(j); add(g); };
-for (let k = 0; k < 6; k++) { casa(-9.5, -6 - k * 6.5, k); if (k > 0) casa(14.5, -6 - k * 6.5, k + 2); }
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); });
-  g.scale.setScalar(e * (1.2 + hs(k + 5) * .7)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 8; k++) arvore(-6.8 - hs(k) * 1.2, -4 - k * 4.8, k);
-for (let k = 0; k < 8; k++) arvore(11.6 + hs(k + 3) * 1.5, -3 - k * 4.6, k + 20);
-for (let k = 0; k < 20; k++) arvore((hs(k + 50) - .5) * 60, -44 - hs(k + 9) * 18, k + 40);
-{ const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 90), GRAMA); g.rotation.x = -Math.PI / 2; g.position.set(0, -.005, -LEN - 44); add(g); }
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 72 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(9 + hs(k) * 7, 10 + hs(k + 1) * 9, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 4, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
+// ---- bairro urbano no fim de tarde: céu em degradê, sobrados coloridos, prédios, postes acesos, ipês ----
+const ceuTex = (() => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const x = cv.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, '#2c2f6e'); g.addColorStop(.38, '#8a4f8c'); g.addColorStop(.5, '#f27a52'); g.addColorStop(.56, '#ffc07a'); g.addColorStop(1, '#ffd9a0'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const CEU_ESFERA = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: ceuTex, side: THREE.BackSide, fog: false, depthWrite: false })); S.add(CEU_ESFERA);
+S.fog.color.setHex(0xf2a070); S.fog.near = 50; S.fog.far = 170;
+sol.color.setHex(0xffc89a); sol.intensity = 2.4; sol.position.set(-9, 7, 9); hemi.color.setHex(0xffe2cc); hemi.groundColor.setHex(0x6a6070); hemi.intensity = 1.15; R.toneMappingExposure = 1.15;
+const SOL_POR = new THREE.Mesh(new THREE.CircleGeometry(9, 32), new THREE.MeshBasicMaterial({ color: 0xffe2a0, fog: false })); SOL_POR.position.set(-40, 14, -230); S.add(SOL_POR);
+const janelas = (cor, acesa) => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128; const x = cv.getContext('2d'); x.fillStyle = cor; x.fillRect(0, 0, 64, 128);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { x.fillStyle = hs(r * 3 + c + acesa) > .45 ? '#ffd98a' : '#3b4660'; x.fillRect(10 + c * 28, 10 + r * 30, 16, 18); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const CORES_CASA = ['#e8506a', '#f2b51c', '#2fb5a8', '#f07a2a', '#7a5ad8', '#3a9be0', '#e06ab0'];
+const sobrado = (x, z, k, alt) => { const g = new THREE.Group(); g.position.set(x, 0, z); const cor = CORES_CASA[k % CORES_CASA.length];
+  const mt = new THREE.MeshStandardMaterial({ map: janelas(cor, k), emissive: 0xffd98a, emissiveMap: janelas('#000000', k), emissiveIntensity: .9, roughness: .8 }), liso = M(new THREE.Color(cor).getHex());
+  const b = sombra(new THREE.Mesh(new THREE.BoxGeometry(4.6, alt, 5), [mt, mt, liso, liso, mt, mt])); b.position.y = alt / 2; g.add(b);
+  const plat = sombra(new THREE.Mesh(new THREE.BoxGeometry(4.8, .25, 5.2), M(0xeeeae2))); plat.position.y = alt + .12; g.add(plat);
+  const cx = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .7, 10), M(0x3a7bd0))); cx.position.set(1, alt + .6, 1); g.add(cx); add(g); };
+for (let k = 0; k < 6; k++) { sobrado(-9.2, -5 - k * 6.2, k, 3 + (k % 3) * 2.6); if (k > 0) sobrado(13.6, -5 - k * 6.2, k + 3, 3 + ((k + 1) % 3) * 2.6); }
+for (let k = 0; k < 16; k++) { const s = k % 2 ? 1 : -1, h = 12 + hs(k) * 22, x = s * (20 + hs(k + 4) * 25); const mt = new THREE.MeshStandardMaterial({ map: janelas(['#5a5f7a', '#6a5a7a', '#4f6a80'][k % 3], k + 9), emissive: 0xffd98a, emissiveMap: janelas('#000000', k + 9), emissiveIntensity: .8 });
+  const p = new THREE.Mesh(new THREE.BoxGeometry(7, h, 7), mt); p.position.set(x, h / 2, -20 - hs(k + 2) * 60); add(p); }
+const POSTES = [];
+for (let k = 0; k < 7; k++) [-1, 1].forEach(s => { const g = new THREE.Group(); g.position.set(s * (CAL1 - .4), CAL_TOPO, -3 - k * 6);
+  const p = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 4.6, 8), M(0x3b3f45))); p.position.y = 2.3; g.add(p);
+  const br = new THREE.Mesh(new THREE.BoxGeometry(1.2, .08, .08), M(0x3b3f45)); br.position.set(-s * .55, 4.55, 0); g.add(br);
+  const l = new THREE.Mesh(new THREE.BoxGeometry(.5, .14, .26), new THREE.MeshStandardMaterial({ color: 0xfff1c0, emissive: 0xffd27a, emissiveIntensity: 1.6 })); l.position.set(-s * 1.1, 4.45, 0); g.add(l); add(g); POSTES.push(g); });
+const ipe = (x, z, k) => { const g = new THREE.Group(); g.position.set(x, CAL_TOPO, z); const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.1, .15, 1.6, 7), M(0x5a3a2a))); tr.position.y = .8; g.add(tr);
+  [0, 1, 2, 3].forEach(q => { const c = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.55 + hs(k + q) * .3, 1), M([0xe86aa8, 0xf28cc0, 0xd8508f][(k + q) % 3]))); c.position.set((hs(k * 5 + q) - .5) * 1.1, 1.9 + hs(k + q * 3) * .5, (hs(k * 7 + q) - .5) * .9); g.add(c); }); add(g); };
+for (let k = 0; k < 5; k++) { ipe(-(CAL1 - 1.1), -6 - k * 7.4, k); ipe(CAL1 - 1.1, -9 - k * 7.4, k + 9); }
+const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffc0a8, { roughness: 1, emissive: 0xff8a6a, emissiveIntensity: .25 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
   g.position.set(-25 + k * 8, 15 + hs(k) * 4, -34 - hs(k + 4) * 8); add(g); return g; });
 // mato na terra (fala 0)
 const MATO = [...Array(46)].map((_, k) => { const m = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.28 + hs(k) * .25, 0), M([0x4f9a32, 0x67b13f, 0x3f8a2c][k % 3]))); m.position.set((hs(k + 1) - .5) * (2 * RW - .6), .1, -.6 - hs(k + 2) * (LEN - 2)); m.scale.y = .7; return add(m); });

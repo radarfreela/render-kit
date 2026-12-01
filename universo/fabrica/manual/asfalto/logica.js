@@ -110,4 +110,5 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[22, 7, 0, .12], [8, 3, .4, -.25], [9, 3, -.15, .14], [13, 4.5, .8, -.2], [8.5, 2.6, .1, .15], [8, 2.4, .6, -.3], [11, 4.2, .2, .15], [10, 3.8, .3, .12],
   [12, 4.5, .4, -.12], [12, 6.5, 0, .05], [9, 1.05, .6, 0], [9, 3.6, .5, .15], [8.5, 3.4, .4, .1], [15.5, 1.6, -.6, .3], [22, 7, .6, .22], [24, 8, .6, -.25]];
-function fx(t, A) { const E = A.E; chuva(t, E.chuva); S.background.copy(CEU).lerp(CEU_CHUVA, cl(E.chuva * 1.2)); S.fog.color.copy(S.background); sol.intensity = 2.6 - 1.4 * E.chuva; }
+const CINZA_CHUVA = new THREE.Color(0x6f7890), BRANCO_C = new THREE.Color(0xffffff), NEVOA = new THREE.Color(0xf2a070);
+function fx(t, A) { const E = A.E; chuva(t, E.chuva); const c = cl(E.chuva * 1.2); CEU_ESFERA.material.color.copy(BRANCO_C).lerp(CINZA_CHUVA, c); S.fog.color.copy(NEVOA).lerp(CINZA_CHUVA, c); sol.intensity = 2.3 - 1.3 * E.chuva; }
