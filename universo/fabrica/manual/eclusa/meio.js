@@ -76,14 +76,25 @@ const PINO = bx(XG0 - .55, XG0 + .1, YTOP + .02, YTOP + .14, -.5, -.3, MAT_LUZ, 
 const GOTAS = [...Array(40)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), new THREE.MeshStandardMaterial({ color: 0x8fd8ff, emissive: 0x3aa4ff, emissiveIntensity: .6 }))));
 const BOLHAS = [...Array(25)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshBasicMaterial({ color: 0xe8f6ff, transparent: true, opacity: .85 }))));
 const ESPUMA = [...Array(40)].map(() => add(new THREE.Mesh(new THREE.IcosahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
-// ---- margens com árvores, montanhas, nuvens ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 4.2, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  if (k % 4 === 0) { [0, 1, 2].forEach(q => { const c = sombra(new THREE.Mesh(new THREE.ConeGeometry(1.1 - q * .25, 1.4, 8), M(0x2f7a3a))); c.position.y = 1.5 + q * .7; g.add(c); }); }
-  else { [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); }); }
-  g.scale.setScalar(e * (1.6 + hs(k + 5) * 1.2)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 40; k++) arvore((hs(k) - .5) * 60, -41 - hs(k + 9) * 6, k);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 75 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(10 + hs(k) * 7, 14 + hs(k + 1) * 9, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 5, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
-  g.position.set(-25 + k * 8, 16 + hs(k) * 4, -30 - hs(k + 4) * 8); add(g); return g; });
+// ---- MUNDO DESTE VÍDEO: rio largo e barrento, céu nublado, porto com guindastes e armazéns na margem ----
+S.background = new THREE.Color(0x98a4ad); S.fog = new THREE.Fog(0x98a4ad, 28, 95);
+sol.color.setHex(0xe8ecef); sol.intensity = 1.5; sol.position.set(6, 14, 8); hemi.color.setHex(0xc9d1d6); hemi.groundColor.setHex(0x6b5a44); hemi.intensity = 1.25;
+MAT_AGUA.color.setHex(0x8b7748); MAT_AGUA.opacity = .72; MAT_AGUA2.color.setHex(0x7f6d43);
+GRAMA.color.setHex(0x8f6a46);
+const MAT_ARM = [M(0xb9c2c7), M(0xd3c7a8), M(0x8fa3b0)], MAT_GUIND = M(0xe07a1f, { roughness: .5 });
+for (let k = 0; k < 7; k++) { const x = -34 + k * 11 + hs(k) * 3, z = -43.5 - hs(k + 2) * 2.5; bx(x - 3.2, x + 3.2, 4.2, 7.2 + hs(k + 5) * 1.5, z - 2.5, z + 2.5, MAT_ARM[k % 3], MUNDO, true);
+  const tel = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 6.4, 3, 1, false, 0, Math.PI), MAT_ARM[(k + 1) % 3]); tel.rotation.set(0, 0, Math.PI / 2); tel.scale.set(1, 1, .35); tel.position.set(x, 7.2 + hs(k + 5) * 1.5, z); add(tel); }
+const guindaste = (x, z) => { const g = new THREE.Group(); g.position.set(x, 4.2, z); add(g);
+  [[-1.2, -1], [1.2, -1], [-1.2, 1], [1.2, 1]].forEach(([a, b]) => bx(a - .15, a + .15, 0, 7, b - .15, b + .15, MAT_GUIND, g, true));
+  bx(-1.4, 1.4, 6.8, 7.4, -1.2, 1.2, MAT_GUIND, g, true); bx(-.25, .25, 7.4, 7.9, -1.2, 12, MAT_GUIND, g, true); bx(-.4, .4, 7.9, 8.6, -2.5, -1.2, M(0x3d4247), g, true); return g; };
+guindaste(-16, -42.5); guindaste(-5, -42.5); guindaste(9, -42.5);
+for (let k = 0; k < 24; k++) { const x = -28 + (k % 8) * 2.6, y = 4.2 + Math.floor(k / 8) * 1.1; bx(x, x + 2.4, y, y + 1.05, -38.5 - (k % 3) * 1.1, -37.5 - (k % 3) * 1.1, M([0xc2402f, 0x2f7fd6, 0xffb21f, 0x2f9e5f, 0xe8e3d8][k % 5]), MUNDO, true); }
+for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.08, .12, 5, 5), M(0x5d646b)); m.position.set(-40 + k * 9, 6.7, -40.5); add(m); }
+// navio cargueiro grande parado no rio, lá atrás
+{ const g = new THREE.Group(); g.position.set(-14, -.5, -22); add(g); bx(-7, 7, 0, 2.2, -1.6, 1.6, M(0x2f4a6b), g, true); bx(-7, 7, 2.2, 2.35, -1.6, 1.6, M(0x8a2a22), g);
+  for (let k = 0; k < 18; k++) bx(-5.5 + (k % 9) * 1.15, -4.45 + (k % 9) * 1.15, 2.35 + Math.floor(k / 9) * .8, 3.1 + Math.floor(k / 9) * .8, -1.3, 1.3, M([0xc2402f, 0x2f7fd6, 0xffb21f, 0x2f9e5f, 0xe8e3d8][k % 5]), g, true);
+  bx(5, 6.8, 2.35, 5.2, -1.2, 1.2, M(0xf4f4f0), g, true); }
+// nuvens cinzentas baixas
+const NUVENS = [...Array(9)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 6; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2 + hs(k * 7 + q) * 1.2, 1), M(0x8d98a1, { roughness: 1 })); b.position.set(q * 2.4 - 6, hs(k + q) * .8, hs(q * 3 + k) * 1.2); g.add(b); }
+  g.position.set(-40 + k * 10, 15 + hs(k) * 4, -32 - hs(k + 4) * 10); add(g); return g; });
 const BRILHOS = [...Array(10)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.14, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
