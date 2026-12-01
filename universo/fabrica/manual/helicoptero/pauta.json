@@ -1,0 +1,23 @@
+{
+ "id": "helicoptero",
+ "titulo": "Como construir um helicóptero",
+ "legenda": "Como o helicóptero fica parado no ar?",
+ "gancho": "Como o helicóptero fica parado no ar?",
+ "falas": [
+  "Se você quer voar sem pista, precisa subir reto, sem correr no chão.",
+  "Então você coloca no teto asas compridas que giram muito rápido. Essas são as pás.",
+  "Girando, cada pá funciona igual uma asa de avião: empurra o ar pra baixo, e o ar empurra o helicóptero pra cima.",
+  "Quando essa força fica maior que o peso, ele decola. Siga a página pra ver todas as peças do helicóptero.",
+  "Mas quando o motor gira as pás pra um lado, a cabine começa a girar pro outro lado.",
+  "Então você coloca uma hélice pequena na ponta da cauda, que empurra de lado e segura a cabine parada. Esse é o rotor de cauda.",
+  "Mas pra andar pra frente, não tem asa nem turbina empurrando.",
+  "Então você inclina o giro das pás pra frente. Uma parte da força puxa o helicóptero pra frente.",
+  "Quem faz isso é uma peça embaixo das pás, que muda o ângulo de cada uma enquanto ela gira. Esse é o prato oscilante.",
+  "Mas o piloto precisa subir e descer.",
+  "Então uma alavanca do lado do banco muda o ângulo de todas as pás de uma vez. Mais ângulo, mais força, e ele sobe. Esse é o coletivo.",
+  "Mas e se o motor parar lá em cima?",
+  "Então as pás continuam girando com o vento da descida, igual um cata-vento, e seguram o helicóptero até o chão. Essa é a autorrotação.",
+  "E pronto! Você construiu um helicóptero.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "guindaste",
+ "titulo": "Como construir um guindaste de obra",
+ "legenda": "Como o guindaste levanta toneladas sem tombar?",
+ "gancho": "Por que o guindaste não tomba?",
+ "falas": [
+  "Se você quer subir material pro alto de um prédio, amarra uma corda e puxa lá de cima.",
+  "Mas um saco de cimento é pesado, e no décimo andar ninguém aguenta puxar.",
+  "Então você levanta uma torre de aço em treliça, mais alta que o prédio. Esse é o mastro.",
+  "No topo, você deita um braço comprido, que alcança a obra inteira. Essa é a lança. Siga a página pra ver todas as peças do guindaste.",
+  "Um carrinho anda pela lança levando o gancho pra frente e pra trás. Esse é o carro.",
+  "E um cabo de aço desce do carro até o gancho, enrolado num tambor com motor.",
+  "Mas o peso pendurado na ponta da lança faz a torre toda tombar pra frente.",
+  "Então do outro lado você coloca um braço curto com blocos de concreto pesadíssimos. Esse é o contrapeso.",
+  "A carga puxa pra um lado, o contrapeso puxa pro outro, e a torre fica em pé.",
+  "Mas o vento empurra, e a torre ainda pode cair.",
+  "Então a base fica presa num bloco de concreto enterrado no chão. Essa é a fundação.",
+  "Mas se alguém pendurar peso demais na ponta, nada segura.",
+  "Então um sensor mede o peso e a distância, e trava o guindaste antes de passar do limite. Esse é o limitador de carga.",
+  "E pronto! Você construiu um guindaste.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "motor",
+ "titulo": "Como funciona o motor do carro",
+ "legenda": "Como a gasolina faz o carro andar?",
+ "gancho": "Como a gasolina faz o carro andar?",
+ "falas": [
+  "Se você quer mover um carro, precisa de uma força que empurre as rodas sem parar.",
+  "Então você pega um tubo de metal fechado, com uma peça que desliza lá dentro. Esse é o cilindro, e a peça é o pistão.",
+  "Você enche o cilindro com ar e um pouco de gasolina, e aperta tudo com o pistão. Uma faísca acende a mistura. Essa é a vela.",
+  "A gasolina explode, o gás quente empurra o pistão pra baixo com força enorme. Siga a página pra ver todas as peças do motor.",
+  "Mas o pistão só sobe e desce, e a roda precisa girar.",
+  "Então você liga o pistão numa barra torta, igual o pedal da bicicleta. Esse é o virabrequim: o sobe e desce vira giro.",
+  "Mas depois da explosão, o cilindro fica cheio de fumaça.",
+  "Então você coloca duas portinhas no topo: uma deixa entrar ar novo, a outra deixa sair a fumaça. Essas são as válvulas.",
+  "E tudo isso acontece em quatro tempos: o pistão desce e puxa a mistura, sobe e aperta, explode, e sobe empurrando a fumaça pra fora.",
+  "Mas um cilindro só dá um tranco a cada duas voltas, e o carro anda dando soco.",
+  "Então você coloca quatro cilindros lado a lado, cada um explodindo numa hora diferente. Assim sempre tem um empurrando.",
+  "Mas tanta explosão esquenta o motor até derreter.",
+  "Então você passa água por dentro do bloco do motor, e ela vai soltar o calor numa grade na frente do carro. Esse é o radiador.",
+  "E pronto! Agora você sabe como funciona o motor do carro.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}
