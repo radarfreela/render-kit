@@ -24,7 +24,8 @@ window.T0 = T0; window.FIM = FIM; window.tAbs = (i, p) => T0[i] + tPal(i, p);
 const NF = window.TESTE_FALAS || FALAS.length; window.DUR = NF < FALAS.length ? T0[NF] - .05 : FIM[FIM.length - 1];
 const tPal = (i, p) => { const a = INI[i][0], b = i + 1 < INI.length ? INI[i + 1][0] : PAL.length; for (let j = a; j < b; j++) if (norm(PAL[j][0]).startsWith(norm(p))) return PAL[j][1] - T0[i]; return 0; };
 const tAbs = (i, p) => T0[i] + tPal(i, p);
-const REV = new Set(); for (const [i, ns] of Object.entries(NOMES)) { if (+i >= INI.length) continue; const a = INI[i][0], b = INI[+i + 1] ? INI[+i + 1][0] : PAL.length; for (let j = a; j < b; j++) if (ns.includes(norm(PAL[j][0]))) REV.add(j); }
+const REV = new Set(); for (const [i, ns] of Object.entries(NOMES)) { if (+i >= INI.length) continue; const a = INI[i][0], b = INI[+i + 1] ? INI[+i + 1][0] : PAL.length;   // 30/11: só a sequência inteira do nome ("de" solto não vira rótulo)
+  for (let j = a; j + ns.length <= b; j++) if (ns.every((w, q) => norm(PAL[j + q][0]) === w)) ns.forEach((_, q) => REV.add(j + q)); }
 // fala atual e progresso local
 const fala = t => { let i = 0; T0.forEach((s, k) => { if (t >= s - .05) i = k; }); return i; };
 const loc = (t, i) => cl((t - T0[i]) / (FIM[i] - T0[i]));          // 0..1 dentro da fala i (0 antes, 1 depois)
