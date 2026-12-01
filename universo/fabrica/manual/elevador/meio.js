@@ -12,9 +12,9 @@ const mats = (resto, topo, frente) => [resto, resto, topo || resto, resto, frent
 // ---- terra e grama ----
 const TCORTE = M(0x6a4528);
 bx(-7, 2.8, -3.2, YP, -3.4, ZF, mats(TERRA, TERRA, TCORTE));
-bx(-7, XL, YP, -.25, -3.4, ZF, mats(TERRA, TERRA, TCORTE)); bx(XR, 2.8, YP, 0, -3.4, ZF, mats(TERRA, M(0x5fae3c), TCORTE));
-{ const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 90), M(0x5fae3c)); g.rotation.x = -Math.PI / 2; g.position.set(0, -.01, -3.4 - 45); g.receiveShadow = true; add(g);
-  const g2 = new THREE.Mesh(new THREE.PlaneGeometry(40, 4), M(0x5fae3c)); g2.rotation.x = -Math.PI / 2; g2.position.set(2.8 + 20, -.01, -1.4); add(g2); }
+bx(-7, XL, YP, -.25, -3.4, ZF, mats(TERRA, TERRA, TCORTE)); bx(XR, 2.8, YP, 0, -3.4, ZF, mats(TERRA, M(0x5a5d63), TCORTE));
+{ 
+  const g2 = new THREE.Mesh(new THREE.PlaneGeometry(40, 4), M(0x5a5d63)); g2.rotation.x = -Math.PI / 2; g2.position.set(2.8 + 20, -.01, -1.4); add(g2); }
 // ---- poço: fundo, parede de trás, parede direita, parede esquerda com as portas dos andares ----
 bx(XL, XR, YP - .2, YP, ZB, ZF, mats(CINZA_POCO));
 bx(XL, XR, YP, YTETO, ZB - .15, ZB, mats(CINZA_POCO, null, CINZA_POCO));
@@ -29,7 +29,7 @@ FY.forEach((y, k) => { const topo = k < 3 ? FY[k + 1] - .25 : YMQ - .3, ha = Mat
   const p = new THREE.Group(); p.position.set(XW - .07, y, (ZA0 + ZA1) / 2); add(p);
   const pm = M(0xb9c0c6, { metalness: .55, roughness: .35 }); const pn = sombra(new THREE.Mesh(new THREE.BoxGeometry(.05, ha, ZA1 - ZA0), pm)); pn.position.y = ha / 2; p.add(pn);
   PORTAS.push({ g: p, m: pm, ha, y });
-  bx(-4.4, -2.6, y + .9, y + 2.2, -3.0, -2.96, new THREE.MeshStandardMaterial({ color: 0xa9dcff, emissive: 0x6fb8ef, emissiveIntensity: .5, roughness: .1 }));
+  bx(-4.4, -2.6, y + .9, y + 2.2, -3.0, -2.96, new THREE.MeshStandardMaterial({ color: 0x1b2a52, emissive: 0x24386e, emissiveIntensity: .6, roughness: .1 }));
   bx(XL - .06, XL - .01, y + 1.15, y + 1.35, ZA1 + .15, ZA1 + .27, M(0x3d4247)); });
 bx(-6, XR, YMQ - .3, YMQ, -3.2, ZF, mats(CONC, M(0xc7c9cb)));                                  // laje da casa de máquinas
 bx(-6, XL, -.25, YTETO, -3.2, -3.0, mats(BEGE, null, BEGE));                                    // parede do fundo do corredor
@@ -142,17 +142,32 @@ const GANCHO = TRAVA.getObjectByName('gancho');
 const RAMPA = bx(-.86, -.8, 1.55, 2.15, .3, .38, M(0xd8342c), CAB, true);       // came da cabine que destrava a porta
 // pessoa no corredor do andar 1 (falas 13 e 14)
 const ESPERA = boneco(0xe0a030); ESPERA.scale.setScalar(2.2); add(ESPERA);
-// ---- lá fora: árvores, montanhas, nuvens ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  if (k % 4 === 0) { [0, 1, 2].forEach(q => { const c = sombra(new THREE.Mesh(new THREE.ConeGeometry(1.1 - q * .25, 1.4, 8), M(0x2f7a3a))); c.position.y = 1.5 + q * .7; g.add(c); }); }
-  else { [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); }); }
-  g.scale.setScalar(e * (1.6 + hs(k + 5) * 1.2)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 30; k++) arvore((hs(k) - .5) * 50, -8 - hs(k + 9) * 18, k);
-for (let k = 0; k < 8; k++) arvore(4.5 + hs(k + 11) * 10, -1 - hs(k + 13) * 4, k + 40, .9);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 62 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(9 + hs(k) * 7, 10 + hs(k + 1) * 9, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 4, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(7)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k * 7 + q) * .8, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 1.3 - 2.6, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
-  g.position.set(-25 + k * 8, 20 + hs(k) * 4, -24 - hs(k + 4) * 8); add(g); return g; });
+// ---- MUNDO DESTE VÍDEO: cidade à noite, prédios com janelas acesas, lua, rua de asfalto ----
+S.background = new THREE.Color(0x0e1838); S.fog = new THREE.Fog(0x0e1838, 30, 110);
+R.toneMappingExposure = 1.15;
+sol.color.setHex(0xa9bfff); sol.intensity = .9; sol.position.set(-6, 14, 9); hemi.color.setHex(0x8ea2d8); hemi.groundColor.setHex(0x2a2630); hemi.intensity = .75;
+const FRENTE = new THREE.DirectionalLight(0xffe9cc, 1.1); FRENTE.position.set(2, 6, 14); S.add(FRENTE);
+const QUENTE = new THREE.PointLight(0xffc27a, 6, 9, 1.5); QUENTE.position.set(-3.5, 5, -1); add(QUENTE);
+const QUENTE2 = new THREE.PointLight(0xffc27a, 6, 9, 1.5); QUENTE2.position.set(-3.5, 11, -1); add(QUENTE2);
+// rua escura na frente e atrás
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(220, 120), M(0x23252b)); g.rotation.x = -Math.PI / 2; g.position.set(0, -.02, -60); g.receiveShadow = true; add(g);
+  for (let k = 0; k < 20; k++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .15), new THREE.MeshBasicMaterial({ color: 0xd9d27a })); f.rotation.x = -Math.PI / 2; f.position.set(-40 + k * 4, 0, -6.5); add(f); } }
+const janelasTex = (sem, cor) => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 128, 256);
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 6; c++) if (hs(sem * 97 + r * 13 + c) > .45) { x.fillStyle = hs(sem + r + c * 7) > .3 ? cor : '#9fd0ff'; x.fillRect(8 + c * 20, 6 + r * 16, 12, 9); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const TEXJ = [0, 1, 2, 3].map(k => janelasTex(k + 1, ['#ffd27a', '#ffe9b0', '#ffc46a', '#fff0c8'][k]));
+for (let k = 0; k < 46; k++) { const h = 6 + hs(k) * 26, w = 3 + hs(k + 1) * 4, x = (hs(k + 2) - .5) * 120, z = -14 - hs(k + 3) * 50;
+  const tex = TEXJ[k % 4].clone(); tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(Math.max(1, w / 3), Math.max(1, h / 6));
+  const mt = new THREE.MeshStandardMaterial({ color: [0x2a3348, 0x323a4f, 0x262d3f, 0x3a3346][k % 4], emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 1.1, roughness: .8 });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), mt); m.position.set(x, h / 2, z); add(m);
+  if (hs(k + 9) > .7) { const l = new THREE.Mesh(new THREE.SphereGeometry(.12, 6, 4), new THREE.MeshBasicMaterial({ color: 0xff3030 })); l.position.set(x, h + .2, z); add(l); } }
+// lua e estrelas
+{ const lua = new THREE.Mesh(new THREE.SphereGeometry(3.2, 24, 16), new THREE.MeshBasicMaterial({ color: 0xf4f1df })); lua.position.set(-38, 42, -95); add(lua);
+  for (let k = 0; k < 160; k++) { const e = new THREE.Mesh(new THREE.SphereGeometry(.12 + hs(k) * .14, 4, 3), new THREE.MeshBasicMaterial({ color: 0xffffff })); e.position.set((hs(k + 5) - .5) * 220, 26 + hs(k + 9) * 60, -100 - hs(k + 2) * 10); add(e); } }
+// postes de rua acesos
+for (let k = 0; k < 8; k++) { const x = -22 + k * 7; const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, 4, 6), M(0x4a4f57)); p.position.set(x, 2, -7.5); add(p);
+  const l = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd98a })); l.position.set(x, 4.1, -7.5); add(l); }
+const NUVENS = [];
 // ---- faíscas, brilhos ----
 const FAISCAS = [...Array(30)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffd34a }))));
 const BRILHOS = [...Array(10)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
