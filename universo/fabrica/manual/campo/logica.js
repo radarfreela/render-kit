@@ -90,4 +90,4 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[30, 6, 0, .15], [16, 4, .3, .3], [34, 3, -.3, 0], [28, 10, 0, .35], [13, 3, -.2, .25], [6, .6, -.4, .2], [12, 3.5, 0, .3], [11, 3, .4, -.25],
   [10, 1.5, .1, .05], [22, 8, .5, .3], [12, 5, .8, .2], [5, 1.8, 1.2, .15], [26, 10, 0, -.3], [9, 3, .9, .3], [44, 18, 0, .3], [48, 20, 0, -.3]];
-function fx(t, A) { const E = A.E; chuva(t, E.chuva); S.background.copy(CEU).lerp(CEU_CHUVA, cl(E.chuva)); S.fog.color.copy(S.background); sol.intensity = 2.6 - 1.4 * E.chuva + .8 * E.seco; }
+function fx(t, A) { const E = A.E; chuva(t, E.chuva); }
