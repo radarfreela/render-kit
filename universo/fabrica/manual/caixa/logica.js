@@ -39,7 +39,7 @@ function estado(t) {
   return { i, L, caixa, sobe, n, ent, entra, boia, presa, ladrao, peloLadrao, transborda, saida, reg, fecha, desce, sujo, folhas, mosq, tampa, balde, fim };
 }
 const brilha = (mat, f, t, cor = 0xff7a1a) => { mat.emissive.setHex(cor); mat.emissiveIntensity = f * (.45 + .35 * Math.sin(t * 7)); };
-const FOCO = [3.2, 4.0, 2.7, 1.0, -.3, 1.5, 1.4, .3, .55, .55, -1.0, -.6, -.45, .2, .2, .2, .2];
+const FOCO = [3.2, 4.0, 2.7, 1.0, -.3, 1.5, 1.4, .3, .55, .55, -.55, -.3, -.2, .2, .2, .2, .2];
 const AZUL = new THREE.Color(0x3a9be0), VERDE = new THREE.Color(0x6f9a3a);
 function aplica(t) {
   const E = estado(t), i = E.i, L = E.L;
@@ -114,6 +114,6 @@ function aplica(t) {
 }
 // [distância, altura, alvo y, giro]
 const CAMK = [[9.5, 2.2, 1.0, .35], [7.6, 1.6, 1.0, -.25], [7.2, 2.2, .9, .15], [14.5, 2.6, 1.4, .05], [12.5, 4.2, 2.6, .22], [12, 2.9, 2.2, -.22], [11, 3.2, 2.2, -.12],
-  [5.8, 4.8, 3.4, .12], [3.9, 4.2, 3.5, -.08], [5.2, 4.4, 3.45, .1], [6.8, 4.3, 3.3, .1], [6.4, 3.3, 2.75, -.18], [4.0, 3.6, 3.05, 0], [4.4, 5.0, 3.6, -.1], [5.6, 4.6, 3.4, .16],
+  [5.8, 4.8, 3.4, .12], [3.9, 4.2, 3.5, -.08], [5.2, 4.4, 3.45, .1], [7.8, 4.3, 3.3, .05], [7.2, 3.3, 2.75, -.12], [5.0, 3.6, 3.05, 0], [4.4, 5.0, 3.6, -.1], [5.6, 4.6, 3.4, .16],
   [16, 5.2, 2.3, .35], [17, 5.0, 2.3, -.5]];
 function fx(t, A) { }
