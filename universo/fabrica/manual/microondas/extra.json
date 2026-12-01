@@ -1,0 +1,11 @@
+{"nomes": {"1": ["microonda"], "2": ["magnetron"], "6": ["camara"], "8": ["grade", "da", "porta"], "10": ["prato", "giratorio"], "12": ["travas", "de", "seguranca"]},
+ "sons": [{"som": "pop.mp3", "fala": 0, "momento": 0.1, "vol": 0.3}, {"som": "pingo.mp3", "fala": 0, "momento": 0.55, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 1, "momento": 0.2, "vol": 0.35}, {"som": "pop.mp3", "fala": 1, "momento": 0.62, "vol": 0.4},
+  {"som": "encaixe.mp3", "fala": 2, "momento": 0.08, "vol": 0.45}, {"som": "pop.mp3", "fala": 2, "momento": 0.56, "vol": 0.4},
+  {"som": "telha2.mp3", "fala": 3, "momento": 0.1, "vol": 0.3}, {"som": "telha.mp3", "fala": 3, "momento": 0.25, "vol": 0.3},
+  {"som": "pingo.mp3", "fala": 4, "momento": 0.4, "vol": 0.35}, {"som": "range3.mp3", "fala": 5, "momento": 0.4, "vol": 0.35},
+  {"som": "encaixe.mp3", "fala": 6, "momento": 0.1, "vol": 0.5}, {"som": "encaixe.mp3", "fala": 6, "momento": 0.3, "vol": 0.5}, {"som": "pop.mp3", "fala": 6, "momento": 0.52, "vol": 0.4},
+  {"som": "range1.mp3", "fala": 7, "momento": 0.4, "vol": 0.3}, {"som": "encaixe.mp3", "fala": 8, "momento": 0.2, "vol": 0.45}, {"som": "pop.mp3", "fala": 8, "momento": 0.56, "vol": 0.4},
+  {"som": "pingo.mp3", "fala": 9, "momento": 0.5, "vol": 0.35}, {"som": "range1.mp3", "fala": 10, "momento": 0.2, "vol": 0.3}, {"som": "pop.mp3", "fala": 10, "momento": 0.52, "vol": 0.4},
+  {"som": "range3.mp3", "fala": 11, "momento": 0.25, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 12, "momento": 0.2, "vol": 0.5}, {"som": "pop.mp3", "fala": 12, "momento": 0.32, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 12, "momento": 0.85, "vol": 0.5},
+  {"som": "pingo.mp3", "fala": 13, "momento": 0.4, "vol": 0.5}, {"som": "pop.mp3", "fala": 14, "momento": 0.1, "vol": 0.4}]}
