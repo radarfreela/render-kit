@@ -55,6 +55,7 @@ else:
                         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(U), '-af', f'atrim=start={a:.3f}' + (f':end={b:.3f}' if b else ''), str(P / 'cenas' / f'f{i:02d}.wav')], check=True)
                     print('tomada única:', len(falta_i), 'frases cortadas nas pausas', [round(c, 2) for c in cortes], flush=True)
                 else: print('tomada única: pausas de menos', len(pausas), '— volta para frase a frase', flush=True)
+            else: raise SystemExit('voz: o Gemini recusou a tomada única (cota?) — não cai no frase a frase para não gastar 15 pedidos')
         for rodada in range(6):
             falta = [c for c in cenas if not ok(c)]
             if not falta: break

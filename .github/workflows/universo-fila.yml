@@ -1,0 +1,33 @@
+name: universo-fila
+# Fila do Universo Detalhado na nuvem (não depende do Mac): a cada 2 h dispara o próximo id de universo/fabrica/fila.txt
+# que ainda não tem run do universo.yml com sucesso. Um por vez; se a cota da voz acabou, o run falha e tenta na próxima rodada.
+on:
+  schedule: [{ cron: '17 */2 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency: { group: universo-fila, cancel-in-progress: false }
+jobs:
+  proximo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Disparar o próximo da fila
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          gh run list -w universo.yml -L 300 --json displayTitle,status,conclusion > runs.json
+          ativos=$(jq '[.[] | select(.status != "completed")] | length' runs.json)
+          if [ "$ativos" != "0" ]; then echo "já tem $ativos run do universo rodando; espera"; exit 0; fi
+          while read -r id; do
+            [ -z "$id" ] && continue
+            ok=$(jq --arg p "universo $id " '[.[] | select((.displayTitle | startswith($p)) and .conclusion == "success")] | length' runs.json)
+            if [ "$ok" = "0" ]; then
+              echo "disparando $id"
+              gh workflow run universo.yml -f id="$id" -f escritor=claude -f voz=charon -f tomada=unica
+              exit 0
+            fi
+          done < universo/fabrica/fila.txt
+          echo "fila vazia: todos prontos"
