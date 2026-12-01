@@ -1,0 +1,12 @@
+{"nomes": {"2": ["resistencia"], "5": ["diafragma"], "8": ["chave", "verao", "e", "inverno"], "11": ["fio", "terra"]},
+ "sons": [{"som": "pingo.mp3", "fala": 0, "momento": 0.1, "vol": 0.5}, {"som": "pingo.mp3", "fala": 0, "momento": 0.4, "vol": 0.4}, {"som": "range1.mp3", "fala": 1, "momento": 0.3, "vol": 0.3},
+  {"som": "pop.mp3", "fala": 2, "momento": 0.15, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 2, "momento": 0.5, "vol": 0.45}, {"som": "pingo.mp3", "fala": 3, "momento": 0.2, "vol": 0.45},
+  {"som": "range3.mp3", "fala": 4, "momento": 0.35, "vol": 0.4}, {"som": "telha2.mp3", "fala": 4, "momento": 0.76, "vol": 0.55},
+  {"som": "encaixe.mp3", "fala": 5, "momento": 0.28, "vol": 0.45}, {"som": "pingo.mp3", "fala": 5, "momento": 0.45, "vol": 0.45},
+  {"som": "encaixe.mp3", "fala": 6, "momento": 0.08, "vol": 0.5}, {"som": "telha.mp3", "fala": 6, "momento": 0.38, "vol": 0.4}, {"som": "pingo.mp3", "fala": 6, "momento": 0.66, "vol": 0.4},
+  {"som": "range1.mp3", "fala": 7, "momento": 0.2, "vol": 0.3}, {"som": "encaixe.mp3", "fala": 8, "momento": 0.3, "vol": 0.5}, {"som": "pop.mp3", "fala": 8, "momento": 0.45, "vol": 0.35},
+  {"som": "encaixe.mp3", "fala": 9, "momento": 0.02, "vol": 0.45}, {"som": "encaixe.mp3", "fala": 9, "momento": 0.5, "vol": 0.45},
+  {"som": "telha2.mp3", "fala": 10, "momento": 0.32, "vol": 0.55}, {"som": "telha.mp3", "fala": 10, "momento": 0.55, "vol": 0.45},
+  {"som": "pop.mp3", "fala": 11, "momento": 0.08, "vol": 0.35}, {"som": "martelo.mp3", "fala": 11, "momento": 0.35, "vol": 0.45}, {"som": "martelo.mp3", "fala": 11, "momento": 0.48, "vol": 0.45}, {"som": "telha.mp3", "fala": 11, "momento": 0.57, "vol": 0.4},
+  {"som": "range3.mp3", "fala": 12, "momento": 0.3, "vol": 0.4}, {"som": "telha2.mp3", "fala": 12, "momento": 0.52, "vol": 0.45},
+  {"som": "encaixe.mp3", "fala": 13, "momento": 0.25, "vol": 0.45}, {"som": "encaixe.mp3", "fala": 13, "momento": 0.58, "vol": 0.55}, {"som": "pop.mp3", "fala": 14, "momento": 0.2, "vol": 0.4}]}
