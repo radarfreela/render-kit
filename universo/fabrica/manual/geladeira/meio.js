@@ -9,14 +9,22 @@ const add = m => { MUNDO.add(m); return m; };
 const telaTex = (cv, rx, ry) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
 // ---- cozinha ----
 const ZW = -.95;
-const az = document.createElement('canvas'); az.width = az.height = 256; { const x = az.getContext('2d'); x.fillStyle = '#a7b8b2'; x.fillRect(0, 0, 256, 256); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = (r + c) % 2 ? '#f1eee6' : '#e8e3d8'; x.fillRect(c * 64 + 2, r * 64 + 2, 60, 60); } }
+// 30/11: cozinha à NOITE (diferente da panela): parede verde-petróleo pintada, piso de tábua, luz azulada da janela e luz fria de dentro da geladeira
+const az = document.createElement('canvas'); az.width = az.height = 256; { const x = az.getContext('2d'); x.fillStyle = '#2f5a5e'; x.fillRect(0, 0, 256, 256); for (let k = 0; k < 500; k++) { x.fillStyle = `rgba(255,255,255,${hs(k) * .04})`; x.fillRect(hs(k * 3) * 256, hs(k + 1) * 256, 3, 3); } }
+S.background = new THREE.Color(0x0d1626); S.fog = new THREE.Fog(0x0d1626, 12, 40); R.toneMappingExposure = 1.15;
+hemi.color.setHex(0x8fa8d8); hemi.groundColor.setHex(0x3a3024); hemi.intensity = .55; sol.color.setHex(0x9fb8ff); sol.intensity = 1.1;
+const LUZ_GEL = new THREE.PointLight(0xeaf6ff, 2.2, 2.4); LUZ_GEL.position.set(-.05, 1.0, -.3);
+const LUZ_QUENTE = new THREE.PointLight(0xffb56a, 1.4, 5); LUZ_QUENTE.position.set(-1.6, 2.2, .6);
 { const sw = new THREE.Mesh(new THREE.BoxGeometry(.1, 3, 5), new THREE.MeshStandardMaterial({ map: telaTex(az, 5 / .6, 3 / .6), roughness: .35 })); sw.position.set(-2.6, 1.5, 1.5); add(sw); }
-{ const p = new THREE.Mesh(new THREE.BoxGeometry(9, 3, .1), new THREE.MeshStandardMaterial({ map: telaTex(az, 9 / .6, 3 / .6), roughness: .35 })); p.position.set(0, 1.5, ZW - .05); p.receiveShadow = true; add(p); }
-const pisoC = document.createElement('canvas'); pisoC.width = pisoC.height = 256; { const x = pisoC.getContext('2d'); for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { x.fillStyle = (r + c) % 2 ? '#c9b79a' : '#bfac8e'; x.fillRect(c * 128, r * 128, 128, 128); } }
+{ const p = new THREE.Mesh(new THREE.BoxGeometry(9, 3, .1), new THREE.MeshStandardMaterial({ map: telaTex(az, 9 / 1.5, 3 / 1.5), roughness: .9 })); p.position.set(0, 1.5, ZW - .05); p.receiveShadow = true; add(p); }
+const pisoC = document.createElement('canvas'); pisoC.width = pisoC.height = 256; { const x = pisoC.getContext('2d'); for (let r = 0; r < 4; r++) { x.fillStyle = r % 2 ? '#6b4528' : '#7a5030'; x.fillRect(0, r * 64, 256, 62); x.fillStyle = '#3a2414'; x.fillRect(0, r * 64 + 62, 256, 2); x.fillRect((r * 97) % 256, r * 64, 2, 62); } }
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 4), new THREE.MeshStandardMaterial({ map: telaTex(pisoC, 9 / .8, 4 / .8), roughness: .5 })); p.rotation.x = -Math.PI / 2; p.position.set(0, 0, ZW + 2); p.receiveShadow = true; add(p); }
 // ---- geladeira: paredes grossas com espuma amarela no corte ----
 const BRANCO = M(0xf5f5f2, { roughness: .35 }), ESPUMA = M(0xf2d27a, { roughness: 1 }), INTERNO = M(0xeef3f5, { roughness: .4 });
-const GEL = new THREE.Group(); add(GEL);
+const GEL = new THREE.Group(); add(GEL); GEL.add(LUZ_GEL); add(LUZ_QUENTE);
+// janela com a noite lá fora e luar
+{ const j = new THREE.Mesh(new THREE.PlaneGeometry(.9, 1.0), new THREE.MeshBasicMaterial({ color: 0x1c3560 })); j.position.set(-1.9, 1.6, ZW + .01); add(j); [0,1,2,3,4,5].forEach(k => { const e = new THREE.Mesh(new THREE.CircleGeometry(.008, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); e.position.set(-2.3 + hs(k) * .8, 1.2 + hs(k + 4) * .8, ZW + .02); add(e); });
+  const lua = new THREE.Mesh(new THREE.CircleGeometry(.07, 20), new THREE.MeshBasicMaterial({ color: 0xfff6d0 })); lua.position.set(-1.65, 1.9, ZW + .02); add(lua); const mo = new THREE.Mesh(new THREE.BoxGeometry(.96, 1.06, .04), M(0xe8e4da)); mo.position.set(-1.9, 1.6, ZW - .01); add(mo); }
 const parede = (x0, x1, y0, y1, z0, z1, ext = BRANCO) => { const m = sombra(new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), [ext, ext, ext, ext, ESPUMA, ext])); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); GEL.add(m); return m; };
 const XP = -.36, XF = .34, YB = .08, YT = 1.75, ZF = -.7;
 parede(XP, XP + .05, YB, YT, ZF, 0); parede(XF - .05, XF, YB, YT, ZF, 0); parede(XP, XF, YT - .05, YT, ZF, 0); parede(XP, XF, YB, YB + .05, ZF, 0); parede(XP, XF, 1.3, 1.34, ZF, 0);

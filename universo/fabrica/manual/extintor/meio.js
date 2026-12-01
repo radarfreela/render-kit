@@ -2,7 +2,9 @@
 chao.visible = false;
 for (const i of Object.keys(NOMES)) { if (+i >= INI.length) continue; const a = INI[i][0], b = INI[+i + 1] ? INI[+i + 1][0] : PAL.length; const js = [...REV].filter(j => j >= a && j < b).sort((x, y) => x - y);
   let ini = js.length - 1; while (ini > 0 && js[ini - 1] === js[ini] - 1) ini--; js.slice(0, ini).forEach(j => REV.delete(j)); }
-R.toneMappingExposure = 1.05; hemi.groundColor.setHex(0xb0a898);
+// 30/11: garagem de prédio com luz fria (fluorescente), parede de bloco cinza e faixa vermelha
+R.toneMappingExposure = .98; hemi.color.setHex(0xd8e6ff); hemi.groundColor.setHex(0x7d8590); sol.color.setHex(0xe6f0ff); S.background = new THREE.Color(0x2a3038);
+{ const l = new THREE.Mesh(new THREE.BoxGeometry(1.4, .04, .12), new THREE.MeshBasicMaterial({ color: 0xf4fbff })); l.position.set(0, 2.6, -.4); S.add(l); const l2 = l.clone(); l2.position.x = -1.8; S.add(l2); }
 sol.position.set(2, 5, 3); Object.assign(sol.shadow.camera, { left: -3.5, right: 3.5, top: 3, bottom: -2, near: .5, far: 15 }); sol.shadow.camera.updateProjectionMatrix();
 const MUNDO = new THREE.Group(); S.add(MUNDO);
 const add = m => { MUNDO.add(m); return m; };
@@ -10,11 +12,11 @@ const P2 = (x, y) => new THREE.Vector2(x, y);
 const telaTex = (cv, rx, ry) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
 // ---- galpão: piso de cimento, parede de bloco pintado ----
 const ZW = -.8;
-const blocoC = document.createElement('canvas'); blocoC.width = 256; blocoC.height = 256; { const x = blocoC.getContext('2d'); x.fillStyle = '#c9c2b4'; x.fillRect(0, 0, 256, 256);
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { x.fillStyle = r % 2 ? '#ece6da' : '#e6dfd2'; x.fillRect(c * 128 + (r % 2) * 64 - 64 + 3, r * 64 + 3, 122, 58); x.fillRect(c * 128 + (r % 2) * 64 + 64 + 3, r * 64 + 3, 122, 58); } }
+const blocoC = document.createElement('canvas'); blocoC.width = 256; blocoC.height = 256; { const x = blocoC.getContext('2d'); x.fillStyle = '#7d8388'; x.fillRect(0, 0, 256, 256);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) { x.fillStyle = r % 2 ? '#b4babf' : '#a9afb4'; x.fillRect(c * 128 + (r % 2) * 64 - 64 + 3, r * 64 + 3, 122, 58); x.fillRect(c * 128 + (r % 2) * 64 + 64 + 3, r * 64 + 3, 122, 58); } }
 { const p = new THREE.Mesh(new THREE.BoxGeometry(10, 3, .1), new THREE.MeshStandardMaterial({ map: telaTex(blocoC, 10 / .8, 3 / .8), roughness: .9 })); p.position.set(0, 1.5, ZW - .05); p.receiveShadow = true; add(p);
   const f = new THREE.Mesh(new THREE.BoxGeometry(10, .3, .02), M(0xc0392b)); f.position.set(0, .15, ZW + .01); add(f); }
-const pisoC = document.createElement('canvas'); pisoC.width = pisoC.height = 256; { const x = pisoC.getContext('2d'); x.fillStyle = '#a9a7a2'; x.fillRect(0, 0, 256, 256); for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(${hs(k) > .5 ? '255,255,255' : '0,0,0'},${.04 + hs(k + 1) * .06})`; x.fillRect(hs(k * 3) * 256, hs(k + 5) * 256, 2, 2); } }
+const pisoC = document.createElement('canvas'); pisoC.width = pisoC.height = 256; { const x = pisoC.getContext('2d'); x.fillStyle = '#8f9396'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#e8c21f'; x.fillRect(0, 120, 256, 10); for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(${hs(k) > .5 ? '255,255,255' : '0,0,0'},${.04 + hs(k + 1) * .06})`; x.fillRect(hs(k * 3) * 256, hs(k + 5) * 256, 2, 2); } }
 { const p = new THREE.Mesh(new THREE.PlaneGeometry(10, 4), new THREE.MeshStandardMaterial({ map: telaTex(pisoC, 6, 3), roughness: .85 })); p.rotation.x = -Math.PI / 2; p.position.set(0, 0, ZW + 2); p.receiveShadow = true; add(p); }
 // ---- extintor (meia volta) ----
 const MAT_CASCO = new THREE.MeshStandardMaterial({ color: 0xd2231e, roughness: .35, metalness: .2, side: THREE.DoubleSide }), MAT_CORTE = M(0x8a8f95, { metalness: .5 });
