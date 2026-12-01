@@ -9,7 +9,7 @@ import anthropic
 AQUI = pathlib.Path(__file__).resolve().parent
 NAT = AQUI.parent
 ID, SAIDA = sys.argv[1], pathlib.Path(sys.argv[2]).resolve()
-PAUTA = next(p for p in json.load(open(AQUI / 'pauta.json')) if p['id'] == ID)
+PAUTA = json.load(open(AQUI / 'manual' / ID / 'pauta.json')) if (AQUI / 'manual' / ID / 'pauta.json').exists() else next(p for p in json.load(open(AQUI / 'pauta.json')) if p['id'] == ID)   # 30/11: pauta na pasta da cena
 MOLDE = SAIDA / 'molde'; MOLDE.mkdir(parents=True, exist_ok=True)
 CLI = anthropic.Anthropic() if os.environ.get('ANTHROPIC_API_KEY') else None
 CUSTO = [0.0]

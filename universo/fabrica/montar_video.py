@@ -5,7 +5,7 @@ import shutil
 import json, re, sys, os, pathlib, subprocess, time, unicodedata, difflib, http.server, threading, functools, socket, datetime
 AQUI = pathlib.Path(__file__).resolve().parent; NAT = AQUI.parent; RK = pathlib.Path.home() / 'Development/render-kit'
 ID, P = sys.argv[1], pathlib.Path(sys.argv[2]).resolve()
-PAUTA = next(p for p in json.load(open(AQUI / 'pauta.json')) if p['id'] == ID)
+PAUTA = json.load(open(AQUI / 'manual' / ID / 'pauta.json')) if (AQUI / 'manual' / ID / 'pauta.json').exists() else next(p for p in json.load(open(AQUI / 'pauta.json')) if p['id'] == ID)   # 30/11: pauta na pasta da cena
 ENV = dict(os.environ, R2_BUCKET='fabrica-lowticket', R2_CRED_FILE=str(pathlib.Path.home() / '.r2_lowticket'))
 def sh(*a, cwd=None, check=True): return subprocess.run(a, cwd=cwd, env=ENV, check=check, capture_output=True, text=True).stdout
 def r2(op, a, b): return subprocess.run(['sh', str(RK / 'r2.sh'), op, str(a), str(b)], env=ENV, capture_output=True).returncode == 0
@@ -34,6 +34,27 @@ else:
     if os.environ.get('SEM_R2'):   # 29/11: Charon do prédio direto no runner (GEMINI_API_KEY do workflow), sem R2
         RAIZ = NAT.parent; ok = lambda c: (P / 'cenas' / f'{c}.wav').exists()
         cenas = [f'f{i:02d}' for i in range(len(F))]
+        falta_i = [i for i in range(len(F)) if not ok(f'f{i:02d}')]
+        if os.environ.get('TOMADA') == 'unica' and len(falta_i) > 2 and falta_i == list(range(falta_i[0], falta_i[-1] + 1)):
+            # 30/11: narração inteira num pedido só (1 da cota em vez de 15) e corte nas maiores pausas entre as frases
+            json.dump({'estilo': ' ', 'cenas': [{'cena': 'unica', 'texto': '\n\n'.join(F[i] for i in falta_i)}]}, open(P / 'molde/narracao-unica.json', 'w'), ensure_ascii=False)
+            for tent in range(3):
+                r = subprocess.run(['python3', str(RAIZ / 'vozes_gemini.py'), '--textos', str(P / 'molde/narracao-unica.json'), '--voz', 'Charon', '--saida', str(P / 'gem'), '--so', 'unica'], cwd=RAIZ, capture_output=True, text=True)
+                if (P / 'gem/unica.wav').exists(): break
+                print('tomada única falhou:', re.sub(r'AIza[A-Za-z0-9_-]+', '[chave]', (r.stdout + r.stderr))[-200:].replace(chr(10), ' '), flush=True); time.sleep(45)
+            U = P / 'gem/unica.wav'
+            if U.exists():
+                o = subprocess.run(['ffmpeg', '-i', str(U), '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
+                ini = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', o)]; fim = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', o)]
+                pausas = [(b - a, a, b) for a, b in zip(ini, fim) if a > .3]
+                if len(pausas) >= len(falta_i) - 1:
+                    cortes = sorted((a + b) / 2 for _, a, b in sorted(pausas, reverse=True)[:len(falta_i) - 1])
+                    bordas = [0] + cortes + [None]
+                    for k, i in enumerate(falta_i):
+                        a, b = bordas[k], bordas[k + 1]
+                        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(U), '-af', f'atrim=start={a:.3f}' + (f':end={b:.3f}' if b else ''), str(P / 'cenas' / f'f{i:02d}.wav')], check=True)
+                    print('tomada única:', len(falta_i), 'frases cortadas nas pausas', [round(c, 2) for c in cortes], flush=True)
+                else: print('tomada única: pausas de menos', len(pausas), '— volta para frase a frase', flush=True)
         for rodada in range(6):
             falta = [c for c in cenas if not ok(c)]
             if not falta: break

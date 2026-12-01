@@ -8,6 +8,7 @@ on:
       id: { description: 'id da pauta', required: true }
       escritor: { description: 'quem escreve a cena: claude ou gemini (cena em universo/fabrica/manual/<id> dispensa a API)', default: 'claude' }
       voz: { description: 'remy ou charon (voz do prédio, Gemini)', default: 'remy' }
+      tomada: { description: 'unica (a narração num pedido só, poupa a cota) ou frases (um pedido por frase)', default: 'unica' }
       reaproveitar: { description: 'id de um run anterior: reaproveita as frases de voz já geradas (poupa a cota do Gemini)', default: '' }
 permissions:
   contents: read
@@ -44,7 +45,7 @@ jobs:
         if: ${{ inputs.reaproveitar != '' }}
         run: mkdir -p "$RUNNER_TEMP/u/cenas" && cp "$RUNNER_TEMP"/velho/cenas/f[0-9][0-9].wav "$RUNNER_TEMP/u/cenas/" && ls "$RUNNER_TEMP/u/cenas" | wc -l
       - name: Voz e sons
-        env: { ID: "${{ inputs.id }}", SEM_R2: '1', VOZ: "${{ inputs.voz }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        env: { ID: "${{ inputs.id }}", SEM_R2: '1', VOZ: "${{ inputs.voz }}", TOMADA: "${{ inputs.tomada }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python3 universo/fabrica/montar_video.py "$ID" "$RUNNER_TEMP/u"
       - uses: actions/upload-artifact@v4
         if: always()
