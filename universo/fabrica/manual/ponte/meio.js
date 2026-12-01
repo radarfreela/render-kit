@@ -15,8 +15,8 @@ const uvMundo = (g, w, h, d, e = .25) => { const uv = g.attributes.uv, dims = [[
 const MAT_TERRA = new THREE.MeshStandardMaterial({ map: tela(256, 256, pontos('#8a5e3a', ['rgba(40,24,12,.35)', 'rgba(215,175,125,.35)'], 500, 4)), roughness: 1 });
 const MAT_ROCHA = new THREE.MeshStandardMaterial({ map: tela(256, 256, pontos('#6f6a63', ['rgba(30,26,22,.35)', 'rgba(200,190,175,.3)'], 600, 7)), roughness: 1 });
 const MAT_AREIA = new THREE.MeshStandardMaterial({ map: tela(256, 256, pontos('#b59a6a', ['rgba(90,70,40,.4)', 'rgba(230,210,170,.4)'], 600, 3)), roughness: 1 });
-const GRAMA = new THREE.MeshStandardMaterial({ color: 0x5fae3c, roughness: 1 });
-const MAT_AGUA = new THREE.MeshStandardMaterial({ color: 0x2f8fd8, transparent: true, opacity: .78, roughness: .08, metalness: .1 });
+const GRAMA = new THREE.MeshStandardMaterial({ color: 0x7f9a44, roughness: 1 });
+const MAT_AGUA = new THREE.MeshStandardMaterial({ color: 0x3a5f9a, emissive: 0x7a3418, emissiveIntensity: .3, transparent: true, opacity: .82, roughness: .06, metalness: .2 });
 const MAT_CONC = new THREE.MeshStandardMaterial({ map: tela(256, 256, pontos('#c9c6bf', ['rgba(0,0,0,.08)', 'rgba(255,255,255,.2)'], 400, 2)), roughness: .8 });
 const MAT_PISTA = M(0x3a3b3d, { roughness: .9 }), MAT_CABO = M(0xf4f4f0, { roughness: .3, metalness: .4, flatShading: false });
 const caixa = (x0, x1, y0, y1, z0, z1, topo, frente, lado) => { const m = new THREE.Mesh(uvMundo(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), x1 - x0, y1 - y0, z1 - z0), [lado, lado, topo || lado, lado, frente || lado, lado]);
@@ -91,18 +91,29 @@ const carro = cor => { const g = new THREE.Group(); const b = sombra(new THREE.M
   [[1.3, .85], [1.3, -.85], [-1.3, .85], [-1.3, -.85]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .26, 14), M(0x222326)); w.rotation.x = Math.PI / 2; w.position.set(x, .34, z); g.add(w); }); g.visible = false; add(g); return g; };
 const CARROS = [0xd8342c, 0x2f7fd6, 0xf0f0ec, 0xf2b51c].map(carro);
 // ---- árvores, montanhas, nuvens ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, YB, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.2, .3, 2, 7), M(0x7a5532))); tr.position.y = 1; g.add(tr);
-  [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(1.1 + hs(k + q) * .5, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .7, 2.8 + (q === 1 ? .7 : 0), hs(k * 3 + q) * .4); g.add(co); });
-  g.scale.setScalar(e * (1.2 + hs(k + 5) * .7)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 18; k++) arvore(RIO0 - 6 - hs(k) * 40, -14 - hs(k + 3) * 40, k);
-for (let k = 0; k < 18; k++) arvore(RIO1 + 6 + hs(k + 7) * 40, -14 - hs(k + 9) * 40, k + 30);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.4, r = 170 + hs(k + 2) * 20; const m = new THREE.Mesh(new THREE.ConeGeometry(25 + hs(k) * 12, 30 + hs(k + 1) * 18, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 14, Math.cos(a) * r - 40); add(m); }
-const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(3 + hs(k * 7 + q) * 2, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 3.6 - 7, hs(k + q) * 1.5, hs(q * 3 + k) * 2); g.add(b); }
+// ---- mundo da ponte: rio largo ao pôr do sol, cidade grande ao fundo ----
+R.toneMappingExposure = 1.12; sol.color.setHex(0xffb47a); sol.intensity = 2.5; sol.position.set(35, 22, 18); hemi.color.setHex(0xffc8b0); hemi.groundColor.setHex(0x5a4a6a); hemi.intensity = 1.05;
+const ceuTex = (() => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const x = cv.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, '#23285e'); g.addColorStop(.3, '#6a3f82'); g.addColorStop(.44, '#e0604a'); g.addColorStop(.5, '#ffa45a'); g.addColorStop(.53, '#ffd690'); g.addColorStop(1, '#f2b880'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+S.add(new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), new THREE.MeshBasicMaterial({ map: ceuTex, side: THREE.BackSide, fog: false, depthWrite: false })));
+S.background.setHex(0xf2a070); S.fog.color.setHex(0xe89a74); C.far = 900; C.updateProjectionMatrix();
+const SOL_HORIZ = new THREE.Mesh(new THREE.CircleGeometry(22, 40), new THREE.MeshBasicMaterial({ color: 0xffe0a0, fog: false })); SOL_HORIZ.position.set(10, 18, -470); S.add(SOL_HORIZ);
+const janelas = (cor, k) => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256; const x = cv.getContext('2d'); x.fillStyle = cor; x.fillRect(0, 0, 64, 256);
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 4; c++) { x.fillStyle = hs(r * 5 + c + k * 17) > .55 ? '#ffd98a' : 'rgba(20,24,40,.55)'; x.fillRect(5 + c * 15, 6 + r * 15.6, 9, 9); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; };
+for (let k = 0; k < 46; k++) { const lado = k % 3 === 0 ? -1 : 1, h = 18 + hs(k) * 55, w = 8 + hs(k + 3) * 8;
+  const x = lado > 0 ? RIO1 + 12 + hs(k + 5) * 90 : RIO0 - 16 - hs(k + 5) * 70, z = -70 - hs(k + 7) * 170;
+  const cor = ['#3b3f63', '#4a3f5e', '#2f4a66', '#5a4a6a'][k % 4]; const mt = new THREE.MeshStandardMaterial({ map: janelas(cor, k), emissive: 0xffd98a, emissiveMap: janelas('#000000', k), emissiveIntensity: .9, roughness: .6 });
+  const p = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), [mt, mt, M(0x2a2d40), M(0x2a2d40), mt, mt]); p.position.set(x, YB + h / 2, z); add(p);
+  if (k % 7 === 0) { const an = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, 10, 6), M(0x9aa0a6)); an.position.set(x, YB + h + 5, z); add(an); } }
+// palmeiras na beira do rio
+const palmeira = (x, z, k) => { const g = new THREE.Group(); g.position.set(x, YB, z); const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.25, .4, 8, 7), M(0x8a6a48))); tr.position.y = 4; tr.rotation.z = (hs(k) - .5) * .2; g.add(tr);
+  for (let q = 0; q < 7; q++) { const f = sombra(new THREE.Mesh(new THREE.BoxGeometry(4, .1, .9), M(0x3f7a3a))); f.position.set(Math.cos(q * .9) * 1.6, 8, Math.sin(q * .9) * 1.6); f.rotation.set(0, -q * .9, -.4); g.add(f); } add(g); };
+for (let k = 0; k < 8; k++) { palmeira(RIO0 - 3 - hs(k) * 6, -12 - k * 7, k); palmeira(RIO1 + 3 + hs(k + 4) * 6, -12 - k * 7, k + 9); }
+const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(3 + hs(k * 7 + q) * 2, 1), M(0xffb8a0, { roughness: 1, emissive: 0xff7a5a, emissiveIntensity: .35 })); b.position.set(q * 3.6 - 7, hs(k + q) * 1.5, hs(q * 3 + k) * 2); g.add(b); }
   g.position.set(-25 + k * 8, 48 + hs(k) * 8, -80 - hs(k + 4) * 20); add(g); return g; });
 // ---- partículas ----
 const LASCAS = [...Array(26)].map((_, k) => { const m = sombra(new THREE.Mesh(new THREE.BoxGeometry(.25, .12, .12), MAT_TRONCO)); return add(m); });
 const VENTO = [...Array(30)].map(() => add(new THREE.Mesh(new THREE.BoxGeometry(4, .06, .06), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7 }))));
 const ONDAS_CALOR = [...Array(16)].map(() => add(new THREE.Mesh(new THREE.TorusGeometry(.6, .06, 6, 20, Math.PI), new THREE.MeshBasicMaterial({ color: 0xff8a1a, transparent: true, opacity: .6 }))));
 const BRILHOS = [...Array(14)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.5, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
-const SOL_DISCO = new THREE.Mesh(new THREE.SphereGeometry(4, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffd23a })); SOL_DISCO.position.set(45, 45, -60); add(SOL_DISCO);
+const SOL_DISCO = new THREE.Mesh(new THREE.SphereGeometry(4, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffb03a, fog: false })); SOL_DISCO.position.set(45, 30, -60); add(SOL_DISCO);
