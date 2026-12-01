@@ -1,0 +1,11 @@
+{"nomes": {"0": ["magma"], "2": ["camara", "magmatica"], "5": ["chamine"], "6": ["erupcao"], "7": ["lava"], "8": ["cratera"]},
+ "sons": [{"som": "range3.mp3", "fala": 0, "momento": 0.2, "vol": 0.35}, {"som": "pop.mp3", "fala": 1, "momento": 0.2, "vol": 0.35}, {"som": "pop.mp3", "fala": 1, "momento": 0.55, "vol": 0.35},
+  {"som": "baque.mp3", "fala": 2, "momento": 0.3, "vol": 0.4}, {"som": "pop.mp3", "fala": 3, "momento": 0.2, "vol": 0.35}, {"som": "pop.mp3", "fala": 3, "momento": 0.5, "vol": 0.3},
+  {"som": "range3.mp3", "fala": 4, "momento": 0.2, "vol": 0.5}, {"som": "telha.mp3", "fala": 4, "momento": 0.5, "vol": 0.55}, {"som": "telha2.mp3", "fala": 4, "momento": 0.7, "vol": 0.5},
+  {"som": "range1.mp3", "fala": 5, "momento": 0.15, "vol": 0.45}, {"som": "baque.mp3", "fala": 5, "momento": 0.55, "vol": 0.45},
+  {"som": "baque.mp3", "fala": 6, "momento": 0.36, "vol": 0.7}, {"som": "baque.mp3", "fala": 6, "momento": 0.42, "vol": 0.55},
+  {"som": "pingo.mp3", "fala": 7, "momento": 0.3, "vol": 0.35},
+  {"som": "baque.mp3", "fala": 9, "momento": 0.46, "vol": 0.75}, {"som": "telha.mp3", "fala": 9, "momento": 0.55, "vol": 0.5}, {"som": "telha2.mp3", "fala": 9, "momento": 0.7, "vol": 0.5},
+  {"som": "range1.mp3", "fala": 10, "momento": 0.5, "vol": 0.35},
+  {"som": "encaixe.mp3", "fala": 11, "momento": 0.4, "vol": 0.45}, {"som": "encaixe.mp3", "fala": 11, "momento": 0.65, "vol": 0.45}, {"som": "encaixe.mp3", "fala": 11, "momento": 0.9, "vol": 0.45},
+  {"som": "pop.mp3", "fala": 12, "momento": 0.25, "vol": 0.4}, {"som": "pop.mp3", "fala": 13, "momento": 0.1, "vol": 0.45}]}
