@@ -1,0 +1,23 @@
+{
+ "id": "foguete",
+ "titulo": "Como construir um foguete",
+ "legenda": "Por que o foguete solta pedaços no caminho? Cada parte explicada.",
+ "falas": [
+  "Se você quer ir pro espaço, pensa num avião. Mas lá em cima não tem ar, e sem ar a asa não segura e o motor apaga.",
+  "Então você leva o combustível e também o oxigênio pra queimar ele, em dois tanques gigantes. Esses são os tanques.",
+  "Os dois se misturam e queimam numa câmara, e o gás quente sai por um bocal embaixo, com força enorme. Esse é o motor.",
+  "O gás é empurrado pra baixo, e o foguete é empurrado pra cima. Igual o balão de festa que escapa da mão.",
+  "Mas o foguete leva tanto combustível que fica pesado demais.",
+  "Então você divide ele em partes, uma em cima da outra. Esses são os estágios.",
+  "Quando o primeiro estágio esvazia, ele se solta e cai, e o foguete fica bem mais leve.",
+  "Aí o segundo estágio liga o motor e continua subindo.",
+  "Mas subir reto não basta: o foguete cairia de volta.",
+  "Então ele vai deitando aos poucos e acelera de lado, até uns vinte e oito mil quilômetros por hora.",
+  "Nessa velocidade, ele cai em volta da Terra sem nunca chegar no chão. Essa é a órbita.",
+  "Mas como manter o foguete apontado pro lado certo?",
+  "Então o bocal do motor vira um pouco pros lados, e empurra o foguete na direção certa.",
+  "E lá no topo vai o que ele levou pro espaço: um satélite ou os astronautas. Essa é a carga.",
+  "E pronto! Você construiu um foguete.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}

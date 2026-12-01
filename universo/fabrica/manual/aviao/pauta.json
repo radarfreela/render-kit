@@ -1,0 +1,23 @@
+{
+ "id": "aviao",
+ "titulo": "Como construir um avião",
+ "legenda": "Como um avião de centenas de toneladas fica no ar? Cada peça explicada.",
+ "falas": [
+  "Se você quer voar, coloca um motor numa caixa comprida com rodas e acelera. Já tem um avião.",
+  "Mas ela corre, corre, e não sai do chão.",
+  "Então você coloca duas placas compridas dos lados, curvadas por cima e com a frente um pouco pra cima. Essa é a asa.",
+  "Com velocidade, a asa desvia o ar pra baixo, e o ar empurra a asa pra cima. Essa força é a sustentação.",
+  "Mas pra asa segurar o avião, ele precisa ir muito rápido.",
+  "Então você pendura na asa um motor que suga o ar pela frente e cospe pra trás com força. Essa é a turbina.",
+  "Mas no ar o avião balança e gira pra todo lado, sem seguir reto.",
+  "Então você coloca asas pequenas lá atrás, uma deitada e uma em pé, igual as penas de uma flecha. Essa é a cauda.",
+  "Mas o piloto precisa fazer curva.",
+  "Então você coloca pedaços que se mexem na ponta das asas. Esses são os ailerons: um sobe, o outro desce, e o avião inclina pra virar.",
+  "E na cauda, uma placa que sobe e desce. Esse é o profundor: ele levanta ou abaixa o nariz do avião.",
+  "Mas pra pousar, o avião tem que ir devagar, e devagar a asa não segura.",
+  "Então a asa estica placas pra trás e pra baixo, e fica maior e mais curva. Esses são os flaps.",
+  "Com os flaps, a asa segura o avião mesmo devagar, e ele pousa com segurança.",
+  "E pronto! Você construiu um avião.",
+  "Se você quer entender como tudo funciona, siga a nossa página. Todos os dias, vídeos como esse."
+ ]
+}
