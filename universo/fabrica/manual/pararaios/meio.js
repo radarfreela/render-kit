@@ -7,12 +7,12 @@ const BX = 3, BZ = 1.4, AND = 1.5, HB = 6, ZC = 2.1;           // meia largura, 
 const soloC = document.createElement('canvas'); soloC.width = 256; soloC.height = 512; { const x = soloC.getContext('2d');
   [[0, 120, '#8a5a36'], [120, 300, '#a86b3e'], [300, 400, '#7d5a3c'], [400, 512, '#6e6a64']].forEach(([a, b, c]) => { x.fillStyle = c; x.fillRect(0, a, 256, b - a); });
   for (let k = 0; k < 500; k++) { const y = hs(k) * 512; x.fillStyle = `rgba(0,0,0,${.06 + hs(k + 1) * .1})`; x.beginPath(); x.arc(hs(k * 3) * 256, y, 1.5 + hs(k + 7) * (y > 400 ? 7 : 3), 0, 6.3); x.fill(); }
-  x.fillStyle = '#5aa63c'; x.fillRect(0, 0, 256, 10); }
+  x.fillStyle = '#8c8a90'; x.fillRect(0, 0, 256, 12); }
 const soloT = new THREE.CanvasTexture(soloC); soloT.colorSpace = THREE.SRGBColorSpace; soloT.wrapS = THREE.RepeatWrapping; soloT.repeat.set(6, 1);
 const PROF = 4.5;
-{ const b = new THREE.Mesh(new THREE.BoxGeometry(60, PROF, 60), [M(0x8a5a36), M(0x8a5a36), M(0x6cbf45), M(0x8a5a36), new THREE.MeshStandardMaterial({ map: soloT, roughness: 1 }), M(0x8a5a36)]);
+{ const b = new THREE.Mesh(new THREE.BoxGeometry(60, PROF, 60), [M(0x8a5a36), M(0x8a5a36), M(0x8c8a90), M(0x8a5a36), new THREE.MeshStandardMaterial({ map: soloT, roughness: 1 }), M(0x8a5a36)]);
   b.position.set(0, -PROF / 2, ZC - 30); b.receiveShadow = true; add(b); }
-{ const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), M(0x6cbf45)); g.rotation.x = -Math.PI / 2; g.position.set(0, -.01, -80); g.receiveShadow = true; add(g); }
+{ const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), M(0x3a3a42)); g.rotation.x = -Math.PI / 2; g.position.set(0, -.01, -80); g.receiveShadow = true; add(g); }
 // ---- prédio ----
 const MAT_FACH = M(0xd9d4ca, { roughness: .9 }), MAT_LAJE = M(0xa9aaa6), MAT_PINT = M(0xf1ece0, { roughness: .9 }), MAT_CORTE = M(0x9a9b97);
 const caixa = (x0, x1, y0, y1, z0, z1, mat) => { const m = sombra(new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return add(m); };
@@ -75,14 +75,17 @@ const CORR = [...Array(60)].map(() => add(new THREE.Mesh(new THREE.SphereGeometr
 const MAT_ONDA = new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false });
 const ONDAS = [...Array(8)].map((_, k) => { const m = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 40), MAT_ONDA.clone()); add(m); return m; });
 const BOLA = add(new THREE.Mesh(new THREE.SphereGeometry(.25, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: .85 })));
-// ---- lá fora ----
-const arvore = (x, z, k, e = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z);
-  const tr = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.14, .2, 1.3, 7), M(0x7a5532))); tr.position.y = .65; g.add(tr);
-  [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); });
-  g.scale.setScalar(e * (1.3 + hs(k + 5) * .8)); g.rotation.y = hs(k) * 6; add(g); };
-for (let k = 0; k < 22; k++) arvore((hs(k) - .5) * 50, -10 - hs(k + 9) * 22, k);
-for (let k = 0; k < 4; k++) arvore(-8 - hs(k) * 6, -2 - hs(k + 3) * 5, k + 30, .9); for (let k = 0; k < 4; k++) arvore(8 + hs(k + 11) * 6, -2 - hs(k + 13) * 5, k + 40, .9);
-for (let k = 0; k < 14; k++) { const a = Math.PI + (k / 13 - .5) * 2.6, r = 70 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(9 + hs(k) * 7, 10 + hs(k + 1) * 9, 6), M(k % 2 ? 0x8aa0b2 : 0x7e95a8)); m.position.set(Math.sin(a) * r, 4, Math.cos(a) * r); add(m); }
-const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 + hs(k * 7 + q) * .9, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 1.5 - 3, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
+// ---- lá fora: cidade à noite (prédios altos com janelas acesas, rua molhada) ----
+{ const r = new THREE.Mesh(new THREE.PlaneGeometry(200, 7), new THREE.MeshStandardMaterial({ color: 0x24252c, roughness: .25, metalness: .4 })); r.rotation.x = -Math.PI / 2; r.position.set(0, .01, ZC - 6.5); add(r); }
+const CORES_P = [0x3b4660, 0x4a3f5e, 0x2f3a4f, 0x55506a, 0x3e4a5a];
+const torre = (x, z, w, h, d, k) => { caixa(x - w / 2, x + w / 2, 0, h, z - d / 2, z + d / 2, M(CORES_P[k % CORES_P.length], { roughness: .8 }));
+  const n = Math.floor(h / 1.4), m = Math.floor(w / 1.1); for (let a = 0; a < n; a++) for (let j = 0; j < m; j++) { if (hs(k * 31 + a * 7 + j) < .45) continue;
+    const jan = new THREE.Mesh(new THREE.PlaneGeometry(.55, .7), new THREE.MeshBasicMaterial({ color: hs(k + a + j * 3) > .5 ? 0xffd27a : 0xbfe0ff })); jan.position.set(x - w / 2 + .55 + j * 1.1, .9 + a * 1.4, z + d / 2 + .02); add(jan); }
+  const luz = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3030 })); luz.position.set(x, h + .1, z); add(luz); };
+[[-12, -10, 4.5, 9, 4], [-18, -16, 5, 14, 5], [12, -11, 4.4, 8, 4], [18, -17, 5.4, 15, 5], [-7, -30, 6, 11, 5], [7, -32, 6, 13, 5], [-24, -30, 6, 18, 6], [23, -32, 6, 12, 6], [0, -45, 8, 16, 6], [-14, -42, 6, 10, 6], [14, -44, 7, 17, 6], [-30, -18, 5, 9, 5], [30, -20, 5, 11, 5]].forEach((c, k) => torre(...c, k));
+const LUZES_AND = [1, 2, 3].map(a => { const l = new THREE.PointLight(0xffd59a, 6, 6, 1.5); l.position.set(0, a * AND - .35, -.4); add(l); return l; });
+const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 + hs(k * 7 + q) * .9, 1), M(0x6b5a8a, { roughness: 1 })); b.position.set(q * 1.5 - 3, hs(k + q) * .6, hs(q * 3 + k) * .8); g.add(b); }
   g.position.set(-25 + k * 7, 17 + hs(k) * 3, -10 - hs(k + 4) * 14); S.add(g); return g; });
 const BRILHOS = [...Array(10)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
+
+const LUZ_CORTE = new THREE.PointLight(0xffe2c0, 7, 9, 1.2); LUZ_CORTE.position.set(0, -1.2, ZC + 3.5); add(LUZ_CORTE);

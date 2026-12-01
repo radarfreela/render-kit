@@ -76,7 +76,7 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[17, 6, 4.2, .3], [7.5, 4.2, 3.6, .08], [9, 9.6, 6.6, .3], [24, 9.5, 7, 0], [14, 4.8, 3.4, .12], [16, 5.6, 3.3, .45], [8, 1.8, .9, .25], [7.5, -.2, -1, .04],
   [13, 1.6, .2, .05], [18, 9.5, 5.2, -.3], [13, 12.5, 6, .25], [18, 6.5, 2.6, .4], [20, 7, 3.5, .45], [21, 7.5, 3.5, .3]];
-const CEU0 = CEU.clone(), TORMENTA = new THREE.Color(0x4d5a6e), CLARAO = new THREE.Color(0xdfe6ff);
+const CEU0 = new THREE.Color(0x151a3a), TORMENTA = new THREE.Color(0x2c1a48), CLARAO = new THREE.Color(0xc9b8ff);
+sol.color.setHex(0xaab4ff); hemi.color.setHex(0x8a7ab8); hemi.groundColor.setHex(0x30303a);
 function fx(t, A) { const E = A.E; S.background.copy(CEU0).lerp(TORMENTA, E.tempestade).lerp(CLARAO, E.flash * .55); S.fog.color.copy(S.background);
-  sol.intensity = 2.6 - 1.4 * E.tempestade + 1.5 * E.flash + .5 * E.fim; hemi.intensity = 1.1 - .3 * E.tempestade + .8 * E.flash; chuva(t, .55 * E.tempestade);
-  NUVENS.forEach(g => g.children.forEach(b => b.material.color.setHex(E.tempestade > .5 ? 0x9aa3ad : 0xffffff))); }
+  sol.intensity = .7 + 2.4 * E.flash + .4 * E.fim; hemi.intensity = .55 + 1.1 * E.flash; chuva(t, .6 * E.tempestade); }
