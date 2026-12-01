@@ -28,7 +28,7 @@ function giroEm(p) { if (p.x > XE - 1e-4) { const a = Math.atan2(p.y - CT.y, p.x
 const NDEG = Math.round(LTOT / PASSO), DU = 1 / NDEG;
 const naCima = u => { const p = noLaco(u); return Math.abs(giroEm(p)) < 1e-3; };
 // ---- shopping: piso de baixo (com o fosso), piso de cima, parede de lojas ----
-const PISO = M(0xe8e1d3), PISO2 = M(0xd9d2c4), TERRA = M(0x8c8f92), ZF = 1.0, ZFU = -6;
+const PISO = new THREE.MeshStandardMaterial({ color: 0xf2efe9, roughness: .12, metalness: .25 }), PISO2 = new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: .12, metalness: .25 }), TERRA = M(0x8c8f92), ZF = 1.0, ZFU = -6;
 bx(-14, -5.3, -2.4, .07, ZFU, ZF, mats(TERRA, PISO)); bx(.6, 14, -2.4, .07, ZFU, ZF, mats(TERRA, PISO)); bx(-5.3, .6, -2.4, -2.1, ZFU, ZF, mats(TERRA, M(0x6d7074)));
 bx(-5.3, .6, -2.1, .07, ZFU, -.9, mats(TERRA, PISO));
 bx(5.3, 14, 2.7, 3.07, ZFU, ZF, mats(M(0xc9c3b8), PISO2)); bx(-14, -6, 2.7, 3.07, ZFU, -3, mats(M(0xc9c3b8), PISO2));
@@ -122,4 +122,16 @@ const TENIS = new THREE.Group(); add(TENIS);
   const perna = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .7, 10), M(0x3a5a8a))); perna.position.set(-.06, .43, 0); TENIS.add(perna); }
 const PERIGO = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), new THREE.MeshBasicMaterial({ color: 0xff2020, transparent: true, opacity: 0, depthWrite: false })); PERIGO.position.set(XE - .3, HS + .05, .5); add(PERIGO);
 const BRILHOS = [...Array(10)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
+// ---- MUNDO DESTE VÍDEO: shopping por dentro, piso de mármore brilhante, luzes no teto, claraboia, plantas ----
+S.background = new THREE.Color(0xfbe9cf); S.fog = new THREE.Fog(0xfbe9cf, 22, 60);
+sol.color.setHex(0xfff0dc); sol.intensity = 2.0; sol.position.set(4, 14, 9); hemi.color.setHex(0xfff2e0); hemi.groundColor.setHex(0xc9b9a0); hemi.intensity = 1.2;
+bx(-14, 14, 8, 8.3, ZFU, ZF, mats(M(0xf4efe6)));                                                                  // teto
+for (let k = 0; k < 7; k++) bx(-12 + k * 4, -11 + k * 4, 7.6, 8.0, -4.5, 0, new THREE.MeshStandardMaterial({ color: 0xcfeaff, emissive: 0xbfe2ff, emissiveIntensity: .9 }));   // claraboias
+for (let k = 0; k < 18; k++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .05, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d6, emissiveIntensity: 1.6 }));
+  l.position.set(-13 + (k % 9) * 3.2, k < 9 ? 7.97 : 2.68, -1.5 - (k % 2) * 2.5); add(l); }
+const vaso = (x, z) => { const g = new THREE.Group(); g.position.set(x, .07, z); add(g); const v = sombra(new THREE.Mesh(new THREE.CylinderGeometry(.4, .3, .7, 14), M(0xf4f4f0, { roughness: .3 }))); v.position.y = .35; g.add(v);
+  for (let q = 0; q < 7; q++) { const f = sombra(new THREE.Mesh(new THREE.ConeGeometry(.12, 1.4, 5), M(0x2f8a4a))); f.position.set(Math.cos(q) * .15, 1.2, Math.sin(q) * .15); f.rotation.set(Math.sin(q * 2) * .5, 0, Math.cos(q * 3) * .5); g.add(f); } };
+vaso(-7, -.2); vaso(1.6, -2.6); vaso(7.5, -.4);
+bx(-14, -6, 3.07, 4.1, -3.05, -2.95, new THREE.MeshStandardMaterial({ color: 0xbfe6f5, transparent: true, opacity: .3 }));   // guarda-corpo de vidro do piso de cima
+bx(5.3, 14, 3.07, 4.1, -.05, .05, new THREE.MeshStandardMaterial({ color: 0xbfe6f5, transparent: true, opacity: .3 }));
 const NUVENS = [];
