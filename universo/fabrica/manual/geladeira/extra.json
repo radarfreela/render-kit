@@ -1,0 +1,8 @@
+{"nomes": {"2": ["gas", "refrigerante"], "3": ["evaporador"], "5": ["compressor"], "7": ["condensador"], "9": ["tubo", "capilar"], "12": ["termostato"]},
+ "sons": [{"som": "telha.mp3", "fala": 0, "momento": 0.3, "vol": 0.35}, {"som": "pingo.mp3", "fala": 1, "momento": 0.3, "vol": 0.4}, {"som": "baque.mp3", "fala": 1, "momento": 0.79, "vol": 0.4},
+  {"som": "pop.mp3", "fala": 2, "momento": 0.2, "vol": 0.45}, {"som": "baque.mp3", "fala": 3, "momento": 0.15, "vol": 0.45}, {"som": "pop.mp3", "fala": 3, "momento": 0.4, "vol": 0.35},
+  {"som": "encaixe.mp3", "fala": 4, "momento": 0.3, "vol": 0.4}, {"som": "baque.mp3", "fala": 5, "momento": 0.28, "vol": 0.5}, {"som": "range1.mp3", "fala": 5, "momento": 0.6, "vol": 0.35},
+  {"som": "range3.mp3", "fala": 6, "momento": 0.3, "vol": 0.3}, {"som": "encaixe.mp3", "fala": 7, "momento": 0.3, "vol": 0.45}, {"som": "range1.mp3", "fala": 8, "momento": 0.4, "vol": 0.3},
+  {"som": "encaixe.mp3", "fala": 9, "momento": 0.3, "vol": 0.45}, {"som": "pop.mp3", "fala": 10, "momento": 0.2, "vol": 0.35},
+  {"som": "range3.mp3", "fala": 11, "momento": 0.2, "vol": 0.45}, {"som": "pop.mp3", "fala": 11, "momento": 0.6, "vol": 0.5},
+  {"som": "encaixe.mp3", "fala": 12, "momento": 0.28, "vol": 0.45}, {"som": "telha.mp3", "fala": 12, "momento": 0.6, "vol": 0.35}, {"som": "pop.mp3", "fala": 13, "momento": 0.2, "vol": 0.4}]}
