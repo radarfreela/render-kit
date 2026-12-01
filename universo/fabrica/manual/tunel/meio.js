@@ -1,6 +1,11 @@
 // ---------- TÚNEL (cena escrita à mão, 30/11) · montanha cortada na frente (z = 0); o túnel entra em -z ----------
 chao.visible = false;
-R.toneMappingExposure = 1.1; hemi.groundColor.setHex(0x9a9488); hemi.intensity = 1.35;
+R.toneMappingExposure = 1.08; hemi.color.setHex(0xd8d2c8); hemi.groundColor.setHex(0x6a5a4a); hemi.intensity = 1.0;
+// mundo do túnel: serra de rocha nua num dia nublado e poeirento; dentro, escuro com luz de obra amarela
+const ceuTex = (() => { const cv = document.createElement('canvas'); cv.width = 4; cv.height = 256; const x = cv.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, '#6f7a86'); g.addColorStop(.45, '#a9aaa6'); g.addColorStop(.55, '#d4c3a3'); g.addColorStop(1, '#c9b38f'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+S.add(new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: ceuTex, side: THREE.BackSide, fog: false, depthWrite: false })));
+S.fog.color.setHex(0xc9b896); S.fog.near = 90; S.fog.far = 260; sol.color.setHex(0xfff0dc); sol.intensity = 2.1;
 const MUNDO = new THREE.Group(); S.add(MUNDO);
 const add = m => { MUNDO.add(m); return m; };
 const P2 = (x, y) => new THREE.Vector2(x, y);
@@ -35,9 +40,9 @@ const formaMont = new THREE.Shape(CONTORNO); formaMont.holes.push(new THREE.Path
 const MONT = new THREE.Mesh(new THREE.ExtrudeGeometry(formaMont, { depth: LT, bevelEnabled: false, curveSegments: 24 }), [MAT_FACE, MAT_ROCHA]); MONT.position.z = -LT; MONT.receiveShadow = true; add(MONT);
 // pele verde por cima da montanha (fatia fina acima do contorno de cima)
 { const topo = CONTORNO.slice(2, 13); const sh = new THREE.Shape([...topo.map(p => P2(p.x, p.y + .35)), ...topo.slice().reverse().map(p => P2(p.x, p.y - .05))]);
-  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: LT, bevelEnabled: false }), [M(0x4f9a32), GRAMA]); m.position.z = -LT; add(m); }
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: LT, bevelEnabled: false }), [M(0x6e5a46), M(0x7a6650)]); m.position.z = -LT; add(m); }
 // chão em frente à montanha
-{ const g = new THREE.Mesh(new THREE.BoxGeometry(120, 6, 60), [M(0x6f4c30), M(0x6f4c30), GRAMA, M(0x6f4c30), M(0x6f4c30), M(0x6f4c30)]); g.position.set(0, -3, 30); g.receiveShadow = true; add(g); }
+{ const g = new THREE.Mesh(new THREE.BoxGeometry(120, 6, 60), [M(0x6f4c30), M(0x6f4c30), M(0x9a8466), M(0x6f4c30), M(0x6f4c30), M(0x6f4c30)]); g.position.set(0, -3, 30); g.receiveShadow = true; add(g); }
 const ESTRADA = new THREE.Mesh(new THREE.PlaneGeometry(10, 60), M(0x3a3b3d, { roughness: .9 })); ESTRADA.rotation.x = -Math.PI / 2; ESTRADA.position.set(0, .01, 30); add(ESTRADA);
 // rocha ainda não cavada: tampão com a frente de escavação
 const TAMPAO = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(perfil(RT - .02)), { depth: 1, bevelEnabled: false, curveSegments: 24 }), [new THREE.MeshStandardMaterial({ map: (() => { const t = TEX_ROCHA.clone(); t.repeat.set(.18, .18); return t; })(), color: 0xe6d8c4, roughness: .9 }), MAT_ROCHA]); add(TAMPAO);
@@ -106,10 +111,14 @@ const arvore = (x, y, z, k, e = 1) => { const g = new THREE.Group(); g.position.
   else [0, 1, 2].forEach(q => { const co = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(.75 + hs(k + q) * .35, 1), M([0x58a83c, 0x6cbb44, 0x4c9a38][(k + q) % 3]))); co.position.set((q - 1) * .45, 1.9 + (q === 1 ? .45 : 0), hs(k * 3 + q) * .3); g.add(co); });
   g.scale.setScalar(e * (1.6 + hs(k + 5) * .9)); g.rotation.y = hs(k) * 6; add(g); };
 // árvores na encosta (sobre o contorno, um pouco para trás da face)
-for (let k = 0; k < 26; k++) { const x = -40 + hs(k + 3) * 80; let y = 0; for (let q = 2; q < 12; q++) { const a = CONTORNO[q], b = CONTORNO[q + 1]; if ((x - a.x) * (x - b.x) <= 0) y = lerp(a.y, b.y, (x - a.x) / (b.x - a.x)); } arvore(x, y - .2, -2 - hs(k + 8) * 30, k); }
-for (let k = 0; k < 10; k++) { const s = k % 2 ? 1 : -1; arvore(s * (9 + hs(k) * 25), 0, 4 + hs(k + 4) * 22, k + 40); }
-for (let k = 0; k < 12; k++) { const a = Math.PI + (k / 11 - .5) * 2.4, r = 95 + hs(k + 2) * 10; const m = new THREE.Mesh(new THREE.ConeGeometry(16 + hs(k) * 8, 22 + hs(k + 1) * 12, 6), M(k % 2 ? 0x9fb8c9 : 0x8faabd)); m.position.set(Math.sin(a) * r, 8, Math.cos(a) * r - 40); add(m); }
-const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2 + hs(k * 7 + q) * 1.4, 1), M(0xffffff, { roughness: 1 })); b.position.set(q * 2.4 - 4.8, hs(k + q) * 1, hs(q * 3 + k) * 1.4); g.add(b); }
+// matacões e pedras soltas na encosta; canteiro de obra em frente; serras de rocha ao fundo
+const matacao = (x, y, z, r, k) => { const m = sombra(new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), M([0x7d7064, 0x8f8173, 0x6a5e54][k % 3]))); m.position.set(x, y, z); m.rotation.set(hs(k) * 3, hs(k + 1) * 3, 0); m.scale.y = .7; add(m); };
+for (let k = 0; k < 34; k++) { const x = -42 + hs(k + 3) * 84; let y = 0; for (let q = 2; q < 12; q++) { const a = CONTORNO[q], b = CONTORNO[q + 1]; if ((x - a.x) * (x - b.x) <= 0) y = lerp(a.y, b.y, (x - a.x) / (b.x - a.x)); } matacao(x, y + .2, -2 - hs(k + 8) * 40, .8 + hs(k + 2) * 1.8, k); }
+for (let k = 0; k < 14; k++) { const s = k % 2 ? 1 : -1; matacao(s * (8 + hs(k) * 26), .3, 3 + hs(k + 4) * 24, .5 + hs(k + 6) * 1.2, k + 50); }
+const CONES = []; for (let k = 0; k < 10; k++) { const c = sombra(new THREE.Mesh(new THREE.ConeGeometry(.25, .7, 10), M(0xff6a1a, { emissive: 0x401000 }))); c.position.set((k % 2 ? 1 : -1) * 5.6, .35, 2 + k * 1.6); add(c); CONES.push(c); }
+[[-12, 7, 0xe07a1f], [-12, 10.2, 0x2f7fd6], [13, 8, 0xe07a1f]].forEach(([x, z, c]) => { const ct = sombra(new THREE.Mesh(new THREE.BoxGeometry(6, 2.6, 2.4), M(c, { roughness: .6 }))); ct.position.set(x, 1.3, z); add(ct); });
+for (let k = 0; k < 12; k++) { const a = Math.PI + (k / 11 - .5) * 2.4, r = 110 + hs(k + 2) * 20; const m = new THREE.Mesh(new THREE.ConeGeometry(22 + hs(k) * 10, 30 + hs(k + 1) * 18, 5), M([0x8a7a68, 0x6e6256, 0x9a8a76][k % 3])); m.position.set(Math.sin(a) * r, 12, Math.cos(a) * r - 40); m.rotation.y = hs(k) * 3; add(m); }
+const NUVENS = [...Array(8)].map((_, k) => { const g = new THREE.Group(); for (let q = 0; q < 5; q++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2 + hs(k * 7 + q) * 1.4, 1), M(0xb9b6b0, { roughness: 1 })); b.position.set(q * 2.4 - 4.8, hs(k + q) * 1, hs(q * 3 + k) * 1.4); g.add(b); }
   g.position.set(-25 + k * 8, 30 + hs(k) * 6, -40 - hs(k + 4) * 15); add(g); return g; });
 // ---- partículas ----
 const pedra = (k, r) => { const m = sombra(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M([0x7d766d, 0x958c80, 0x6b645c][k % 3]))); return add(m); };
@@ -120,4 +129,8 @@ const GOTAS = [...Array(60)].map(() => add(new THREE.Mesh(new THREE.SphereGeomet
 const AGUA_PISO = new THREE.Mesh(new THREE.BoxGeometry(2 * RT - .1, 1, 48), MAT_AGUA); AGUA_PISO.position.z = -24; add(AGUA_PISO);
 const FUMACA = [...Array(46)].map(() => add(new THREE.Mesh(new THREE.SphereGeometry(.7, 8, 6), new THREE.MeshBasicMaterial({ color: 0x6c6c6c, transparent: true, opacity: .5, depthWrite: false }))));
 const BRILHOS = [...Array(12)].map(() => add(new THREE.Mesh(new THREE.OctahedronGeometry(.3, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }))));
-const LUZ_OBRA = new THREE.PointLight(0xfff0d0, 0, 30, 1.2); add(LUZ_OBRA);
+const LUZ_OBRA = new THREE.PointLight(0xffb43a, 0, 34, 1.2); add(LUZ_OBRA);
+// refletores de obra amarelos presos nas cambotas (acendem durante a obra)
+const MAT_REFL = new THREE.MeshStandardMaterial({ color: 0xffe08a, emissive: 0xffb43a, emissiveIntensity: 2 });
+const REFL = [...Array(12)].map((_, k) => { const g = new THREE.Group(); const cx = new THREE.Mesh(new THREE.BoxGeometry(.5, .35, .25), M(0xf2b51c)); g.add(cx); const l = new THREE.Mesh(new THREE.BoxGeometry(.4, .25, .05), MAT_REFL); l.position.z = .14; g.add(l);
+  g.position.set((k % 2 ? 1 : -1) * (RT - .6), 4.6, -2.5 - Math.floor(k / 2) * 3.4); g.rotation.y = (k % 2 ? -1 : 1) * .9; g.visible = false; return add(g); });

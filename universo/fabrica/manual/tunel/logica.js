@@ -82,7 +82,7 @@ function aplica(t) {
   FUMACA.forEach((m, k) => { m.visible = E.fumaca > .01; if (!m.visible) return; const sai = i === 13 ? seg(t, 13, .3, .95) : 0; const z0 = -2 - hs(k) * 30, z = z0 + sai * (40 + hs(k + 3) * 10);
     m.position.set((hs(k + 5) - .5) * 7, 4.8 + hs(k + 7) * 2 + Math.sin(t + k) * .2, z); m.scale.setScalar(.9 + hs(k + 1) * 1.2); m.material.opacity = .55 * cl(E.fumaca * 1.5 - hs(k) * .5) * (1 - sai * .8); });
   BRILHOS.forEach((m, k) => { m.visible = E.fim > .01; if (!m.visible) return; const f = (t * .6 + hs(k)) % 1; m.position.set((hs(k + 2) - .5) * 16, 2 + hs(k + 5) * 12, 1); m.scale.setScalar(Math.sin(f * Math.PI) * 1.6 * E.fim); m.rotation.set(t, t * 1.3, 0); });
-  LUZ_OBRA.intensity = i >= 1 && i <= 13 ? 60 : 0; LUZ_OBRA.position.set(0, 6, i === 12 || i === 13 ? -8 : Math.max(zF + 6, -10));
+  LUZ_OBRA.intensity = i >= 1 && i <= 13 ? 70 : 0; REFL.forEach((g, k) => { g.visible = i >= 2 && i <= 10 && -2.5 - Math.floor(k / 2) * 3.4 > zF + 1; }); LUZ_OBRA.position.set(0, 6, i === 12 || i === 13 ? -8 : Math.max(zF + 6, -10));
   // setas de força
   SETAS_F.forEach(g => g.visible = false);
   if (i === 1 && L < .6) [0, 1, 2].forEach(k => { const g = SETAS_F[k]; g.visible = true; g.scale.setScalar(2); g.rotation.set(0, 0, 0); g.position.set((k - 1) * 3, 13.5 + Math.abs(Math.sin(t * 5 + k)) * .4, .4); });
