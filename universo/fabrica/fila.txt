@@ -18,3 +18,4 @@ navio
 sal
 videira
 mostarda
+candeia

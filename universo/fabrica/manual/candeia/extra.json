@@ -1,0 +1,13 @@
+{"nomes": {"2": ["azeite"], "3": ["pavio"], "4": ["capilaridade"], "5": ["chama"], "6": ["oxigenio"], "7": ["candelabro"]},
+ "sons": [{"som": "range1.mp3", "fala": 0, "momento": 0.3, "vol": 0.3},
+  {"som": "pop.mp3", "fala": 1, "momento": 0.7, "vol": 0.35},
+  {"som": "pingo.mp3", "fala": 2, "momento": 0.35, "vol": 0.45}, {"som": "pingo.mp3", "fala": 2, "momento": 0.5, "vol": 0.4}, {"som": "pingo.mp3", "fala": 2, "momento": 0.62, "vol": 0.4},
+  {"som": "encaixe.mp3", "fala": 3, "momento": 0.25, "vol": 0.4}, {"som": "encaixe.mp3", "fala": 3, "momento": 0.4, "vol": 0.35},
+  {"som": "pingo.mp3", "fala": 4, "momento": 0.3, "vol": 0.3}, {"som": "pingo.mp3", "fala": 4, "momento": 0.5, "vol": 0.3},
+  {"som": "pop.mp3", "fala": 5, "momento": 0.55, "vol": 0.45},
+  {"som": "pop.mp3", "fala": 6, "momento": 0.3, "vol": 0.3},
+  {"som": "range3.mp3", "fala": 7, "momento": 0.15, "vol": 0.3}, {"som": "encaixe.mp3", "fala": 7, "momento": 0.5, "vol": 0.45},
+  {"som": "baque.mp3", "fala": 8, "momento": 0.42, "vol": 0.55}, {"som": "telha.mp3", "fala": 8, "momento": 0.44, "vol": 0.3},
+  {"som": "range1.mp3", "fala": 11, "momento": 0.1, "vol": 0.3},
+  {"som": "range3.mp3", "fala": 12, "momento": 0.55, "vol": 0.3}, {"som": "pop.mp3", "fala": 12, "momento": 0.72, "vol": 0.45},
+  {"som": "pop.mp3", "fala": 13, "momento": 0.15, "vol": 0.4}]}
