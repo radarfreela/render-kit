@@ -22,3 +22,5 @@ candeia
 casa-rocha
 aprisco
 semeador
+trigo
+jugo
