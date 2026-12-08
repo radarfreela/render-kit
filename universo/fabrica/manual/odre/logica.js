@@ -24,7 +24,7 @@ const FOCO = [[0, ODRE_Y], [0, ODRE_Y], [0, ODRE_Y - .2], [0, ODRE_Y], [.4, ODRE
 function poeOdre(o, x, esc, velho, tremor, t) {
   o.G.visible = esc > .01; o.G.position.set(x + tremor * Math.sin(t * 47) * .03, ODRE_Y, 0); o.G.scale.setScalar(Math.max(.01, esc));
   o.G.rotation.z = tremor * Math.sin(t * 39) * .025;
-  o.corpo.morphTargetInfluences[0] = velho; o.mat.color.copy(COR_NOVA).lerp(COR_VELHA, velho); o.mat.roughness = .75 + .2 * velho;
+  o.corpo.morphTargetInfluences[0] = velho; o.mat.color.copy(COR_NOVA).lerp(COR_VELHA, velho); o.mat.roughness = .75 + .2 * velho; if (AC) o.mat.bumpScale = 1.5 + 6 * velho;
 }
 function aplica(t) {
   const E = estado(t), i = E.i, L = E.L;
@@ -108,4 +108,4 @@ function aplica(t) {
 // [distância, altura, alvo y, giro]
 const CAMK = [[13.5, 2.2, .7, .25], [10, 1.5, 0, -.15], [9.5, 4, -.3, .1], [8.5, 1.2, 0, -.12], [9, 2, .6, .18], [5.2, .2, 0, 0], [7.5, .4, 0, .04], [8.5, 1.2, 0, .3],
   [8.5, 1, .2, -.2], [12, 2, 0, .1], [17, 2.2, 0, 0], [11, .8, .3, 0], [16, 1.8, 0, .15], [18, 4, 0, .3], [17, 3.5, 0, -.25]];
-function fx(t, A) { const fl = .85 + .15 * Math.sin(t * 13) * Math.sin(t * 7.3); LUZ_L.intensity = 14 * fl; CHAMA.scale.set(1, .9 + .2 * fl, 1); }
+function fx(t, A) { const fl = .85 + .15 * Math.sin(t * 13) * Math.sin(t * 7.3); LUZ_L.intensity = 14 * fl; CHAMA.scale.set(1, .9 + .2 * fl, 1);  if (PRAT) PRAT.tremula(t); }

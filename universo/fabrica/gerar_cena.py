@@ -50,7 +50,7 @@ CONTRATO TÉCNICO (os arquivos fixos abaixo já existem; o seu código é colado
 - _logica.js DEVE definir: function estado(t), function aplica(t) (aplica o estado nos objetos e retorna um objeto), const CAMK (uma chave por fala, inclusive a da chamada final),
   function fx(t, A) (céu, chuva, partículas). O _tail.js chama, a cada quadro: camera(t); const A = aplica(t); fx(t, A); e usa NUVENS (defina NUVENS no _meio.js, array de grupos de nuvem).
 - Use `await` só se precisar carregar algo (não precisa). Não use bibliotecas além do THREE já importado. Nada de Date.now/Math.random: o vídeo é gravado quadro a quadro (use hs()).
-- Não declare nomes que o _head.js já declara (NF, W, H, S, C, R, M, V, T0, FIM, PAL, INI, NOMES, REV, fala, loc, seg, tPal, sol, hemi, chao, CEU, CEU_CHUVA).
+- Não declare nomes que o _head.js já declara (NF, W, H, S, C, R, M, V, T0, FIM, PAL, INI, NOMES, REV, fala, loc, seg, tPal, sol, hemi, chao, CEU, CEU_CHUVA, ACAB).
 
 SONS (só estes arquivos; sons curtos de ação, nunca chiado): {'; '.join(SONS)}. O som "nome.mp3" da revelação do nome é posto automaticamente.
 
@@ -144,14 +144,14 @@ def separar(txt):
 def montar(meio, logica, extra, pal_falso=True):
     (MOLDE / '_meio.js').write_text(meio); (MOLDE / '_logica.js').write_text(logica)
     F = PAUTA['falas']
-    (MOLDE / 'falas.js').write_text('window.FALAS_TXT=' + json.dumps(F, ensure_ascii=False) + ';window.NOMES_FALA=' + json.dumps(extra.get('nomes', {}), ensure_ascii=False) + ';window.GANCHO=' + json.dumps(PAUTA.get('gancho', ''), ensure_ascii=False) + ';')
+    (MOLDE / 'falas.js').write_text('window.FALAS_TXT=' + json.dumps(F, ensure_ascii=False) + ';window.NOMES_FALA=' + json.dumps(extra.get('nomes', {}), ensure_ascii=False) + ';window.GANCHO=' + json.dumps(PAUTA.get('gancho', ''), ensure_ascii=False) + ';' + (';window.VISUAL_ALTO=1;' if extra.get('visual') == 'alto' else ''))
     if pal_falso:   # tempo provisório (2,9 palavras/s) só para conferir; o vídeo usa o tempo real da voz
         pal, t = [], .2
         for f in F:
             for w in f.split(): pal.append([w, round(t, 2), round(t + .32, 2)]); t += .34
             t += .3
         (MOLDE / 'palavras-tempo.js').write_text('window.PAL=' + json.dumps(pal, ensure_ascii=False) + ';')
-    html = '\n'.join([ler(AQUI / '_head.js'), meio, ler(AQUI / '_chuva.js'), logica, ler(AQUI / '_cam.js')]) + '\n\n' + ler(AQUI / '_tail.js')
+    html = '\n'.join([ler(AQUI / '_head.js'), ler(AQUI / '_acabamento.js'), meio, ler(AQUI / '_chuva.js'), logica, ler(AQUI / '_cam.js')]) + '\n\n' + ler(AQUI / '_tail.js')
     (MOLDE / 'video.html').write_text(html)
     fontes = MOLDE / 'fontes'; fontes.mkdir(exist_ok=True)
     if not (fontes / 'Inter.ttf').exists(): (fontes / 'Inter.ttf').write_bytes((NAT / 'predio/molde/fontes/Inter.ttf').read_bytes())

@@ -53,10 +53,10 @@ jobs:
   pedaco:
     needs: cena
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: true
-      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7] }
+      matrix: { i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -65,7 +65,7 @@ jobs:
         with: { name: projeto, path: proj }
       - name: Gravar pedaço
         env: { I: '${{ matrix.i }}' }
-        run: node gravar.mjs --molde proj/molde --arquivo video.html --pedaco "$I/8" --sem-audio --saida "p$(printf %03d "$I").mp4"
+        run: node gravar.mjs --molde proj/molde --arquivo video.html --pedaco "$I/16" --sem-audio --saida "p$(printf %03d "$I").mp4"
       - uses: actions/upload-artifact@v4
         with: { name: "p${{ matrix.i }}", path: "p*.mp4", retention-days: 1 }
   juntar:

@@ -17,7 +17,7 @@ function gancho(t) { const G = window.GANCHO; if (!G || t > 3.2) return;   // 01
 window.render = t => {
   camera(t); const A = aplica(t); fx(t, A);
   NUVENS.forEach((g, k) => g.position.x = -25 + k * 8 + t * .15);
-  R.render(S, C); O.clearRect(0, 0, W, H);
+  (typeof ACAB !== 'undefined' && ACAB) ? ACAB.render(t) : R.render(S, C); O.clearRect(0, 0, W, H);
   const rv = [...REV].some(j => t >= PAL[j][1] - .05 && t <= PAL[j][2] + .5); if (rv) { O.save(); const g = O.createRadialGradient(W / 2, 800, 50, W / 2, 800, 760); g.addColorStop(0, 'rgba(255,225,110,.22)'); g.addColorStop(1, 'rgba(255,225,110,0)'); O.fillStyle = g; O.fillRect(0, 0, W, H); O.restore(); }
   legenda(t); rotulo(t); gancho(t);
 };

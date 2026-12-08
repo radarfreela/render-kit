@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <!-- Universo Detalhado · molde gerado pela fábrica (API) a partir do roteiro aprovado. -->
 <style>@font-face{font-family:Int;src:url(fontes/Inter.ttf)}html,body{margin:0;background:#000}#w{position:relative;width:1080px;height:1920px}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="falas.js"></script><script src="palavras-tempo.js"></script>
 </head><body><div id="w"><canvas id="g" width="1080" height="1920"></canvas><canvas id="h" width="1080" height="1920"></canvas></div>
 <script type="module">
