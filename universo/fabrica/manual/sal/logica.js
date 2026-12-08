@@ -21,14 +21,14 @@ function aplica(t) {
   { const k0 = FOCO[Math.max(0, i - 1)], k1 = FOCO[i], f = i === 0 ? 1 : eio((t - T0[i]) / 2.2); MUNDO.position.set(-lerp(k0[0], k1[0], f), -lerp(k0[1], k1[1], f), -lerp(k0[2], k1[2], f)); }
   // ---- água: ondinhas e reflexos ----
   for (let k = 0; k < AGUA_P.count; k++) { const x = AGUA_Z0[k * 3], y = AGUA_Z0[k * 3 + 1]; AGUA_P.setZ(k, Math.sin(x * .35 + t * 1.4) * .06 + Math.cos(y * .5 + t * 1.1) * .05); }
-  AGUA_P.needsUpdate = true;
+  AGUA_P.needsUpdate = true; if (AC) AGUA.geometry.computeVertexNormals();
   BRILHO_AGUA.forEach((m, k) => { const f = (t * (.5 + hs(k) * .5) + hs(k + 9)) % 1; m.material.opacity = Math.sin(f * Math.PI) ** 3 * (i === 2 ? 1 : .7); m.visible = m.material.opacity > .02; });
   // ---- crostas de sal: finas no começo, crescem com a evaporação (fala 3) ----
   CROSTAS.forEach((g, k) => { const u = g.userData; const cr = i < 3 ? .3 : i === 3 ? lerp(.3, 1, seg(t, 3, .08 + u.f * .3, .3 + u.f * .3)) : 1;
     g.scale.set(u.s.x * cr, cr * (1 + .4 * (i === 3 ? seg(t, 3, .1, .6) : i > 3 ? 1 : 0)), u.s.z * cr); });
   // vapor subindo da água (fala 3)
   VAPOR.forEach((m, k) => { const on = i === 3 ? seg(t, 3, 0, .1) * (1 - seg(t, 3, .85, 1)) : i === 2 ? seg(t, 2, .8, 1) * .5 : 0; m.visible = on > .01; if (!m.visible) return;
-    const f = (t * .35 + hs(k + 30)) % 1; m.position.set(-6 + hs(k + 31) * 11 + Math.sin(f * 6 + k) * .3, f * 4.5, -3.8 - hs(k + 32) * 6); m.scale.setScalar(.5 + f * 1.3); m.material.opacity = on * .7 * Math.sin(f * Math.PI); });
+    const f = (t * .35 + hs(k + 30)) % 1; m.position.set(-6 + hs(k + 31) * 11 + Math.sin(f * 6 + k) * .3, f * 4.5, -3.8 - hs(k + 32) * 6); m.scale.setScalar(.5 + f * 1.3); m.material.opacity = on * (AC ? .4 : .7) * Math.sin(f * Math.PI); });
   // ---- torrão principal ----
   const G = TOR.G; let tv = true, tesc = 1, corte = false, lav = 0, apag = 0; const pos = TPOS.clone(), rot = V(0, 0, 0); let cub = () => 1, sx = 1, sy = 1;
   if (i === 0) { rot.y = .5 * Math.sin(t * .7) * (1 - seg(t, 0, .4, .52)); corte = L > .52; cub = () => 1 - seg(t, 0, .72, .95); lav = seg(t, 0, .72, .95); }
@@ -46,6 +46,7 @@ function aplica(t) {
   else tv = false;
   G.visible = tv && tesc > .01; G.position.copy(pos); G.rotation.set(rot.x, rot.y, rot.z); G.scale.set(Math.max(.01, tesc) * sx, Math.max(.01, tesc) * sy, Math.max(.01, tesc) * sx);
   CORTE.constant = corte ? G.position.z + MUNDO.position.z : 1000;
+  if (SOMBRA_TOR) { const no = G.visible && G.position.distanceTo(TPOS) < .05; SOMBRA_TOR.visible = no || (TOR2.G.visible && i >= 13); SOMBRA_TOR.material.opacity = .55 * (no ? Math.min(1, G.scale.x) : Math.min(1, TOR2.G.scale.x)); }
   TOR.cap.visible = corte; TOR.terra.forEach(m => m.visible = corte); TOR.graos.forEach(m => m.visible = corte);
   TOR.capM.color.copy(CAP_NORMAL).lerp(CAP_LAVADO, lav).multiplyScalar(1 - .35 * apag);
   TOR.graos.forEach(m => m.material.color.setHex(0x8d8a85).multiplyScalar(1 - .3 * apag));
@@ -86,7 +87,7 @@ function aplica(t) {
   GOTAS_U.forEach((m, k) => { const kk = k % 28, a = .3 + kk * .018 - .2, f = seg(t, 8, a, a + .2); m.visible = i === 8 && f > 0 && f < 1; if (!m.visible) return;
     const alvo = dentroTor(kk, G), de = alvo.clone().add(V((hs(k + 80) - .5) * 2.4, (hs(k + 81) - .2) * 2, 1.3 + hs(k + 82))); m.position.copy(de).lerp(alvo, f); m.scale.setScalar(1 - .5 * f); });
   NEVOA.forEach((m, k) => { const on = i === 8 ? seg(t, 8, 0, .25) : i === 9 ? 1 - seg(t, 9, .7, 1) : 0; m.visible = on > .01; if (!m.visible) return;
-    const f = (t * .12 + hs(k + 90)) % 1; m.position.set(TX + (hs(k + 91) - .5) * 5 + f * 1.5, BY + .2 + hs(k + 92) * 2.6, TZ + (hs(k + 93) - .5) * 3); m.scale.setScalar(1 + f); m.material.opacity = on * .28 * Math.sin(Math.PI * f); });
+    const f = (t * .12 + hs(k + 90)) % 1; m.position.set(TX + (hs(k + 91) - .5) * 5 + f * 1.5, BY + .2 + hs(k + 92) * 2.6, TZ + (hs(k + 93) - .5) * 3); m.scale.setScalar(1 + f); m.material.opacity = on * (AC ? .1 : .28) * Math.sin(Math.PI * f); });
   // água salgada escorrendo pelo corte e pingando (fala 9)
   const fundo = -TR * TSY * .78;
   ESCORRE.forEach((m, k) => { m.visible = i === 9 && L > .08; if (!m.visible) return; const c = TOR.cubos[(k * 5) % 28].userData.p, f = (t * .45 + hs(k + 100)) % 1;
@@ -136,4 +137,4 @@ function aplica(t) {
 const CAMK = [[7.2, 1.0, 0, .22], [6.8, 3.4, 0, -.3], [17, 5, 1.6, .12], [7, 2.6, .1, -.75], [9.5, 2.4, .2, .55], [5.6, .35, 0, 0], [3.8, 1.7, 0, -.35], [3.4, 1.0, 0, .3],
   [5.6, .7, 0, -.12], [6.4, -.15, -.2, .1], [7.5, 1.1, 0, .45], [10, 2.0, .4, .7], [13, 3.6, 0, .4], [17, 5.5, .3, .3], [16.5, 5, .3, -.3]];
 function fx(t, A) { const i = A.E.i; const hum = i === 8 ? seg(t, 8, 0, .3) : i === 9 ? 1 : i === 10 ? 1 - seg(t, 10, 0, .3) : 0;
-  S.background.copy(CEU_SAL).lerp(CEU_UMIDO, hum); sol.intensity = 3.1 - .9 * hum; hemi.intensity = 1.3 - .15 * hum; }
+  S.background.copy(CEU_SAL).lerp(CEU_UMIDO, hum); sol.intensity = AC ? SOL_A * (1 - .35 * hum) : 3.1 - .9 * hum; hemi.intensity = AC ? HEMI_A * (1 - .1 * hum) : 1.3 - .15 * hum; }

@@ -1,4 +1,4 @@
-{"nomes": {"2": ["raiz"], "3": ["videira"], "4": ["ramos"], "5": ["seiva"], "9": ["poda"]},
+{"visual": "alto", "nomes": {"2": ["raiz"], "3": ["videira"], "4": ["ramos"], "5": ["seiva"], "9": ["poda"]},
  "sons": [{"som": "pingo.mp3", "fala": 0, "momento": 0.3, "vol": 0.35}, {"som": "telha.mp3", "fala": 0, "momento": 0.73, "vol": 0.35},
   {"som": "pingo.mp3", "fala": 1, "momento": 0.3, "vol": 0.35}, {"som": "pop.mp3", "fala": 1, "momento": 0.45, "vol": 0.35},
   {"som": "range1.mp3", "fala": 2, "momento": 0.1, "vol": 0.3}, {"som": "pingo.mp3", "fala": 2, "momento": 0.45, "vol": 0.4}, {"som": "pingo.mp3", "fala": 2, "momento": 0.55, "vol": 0.35},

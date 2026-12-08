@@ -1,4 +1,4 @@
-{"nomes": {"2": ["mar", "morto"], "5": ["cloreto", "de", "sodio"]},
+{"visual": "alto", "nomes": {"2": ["mar", "morto"], "5": ["cloreto", "de", "sodio"]},
  "sons": [{"som": "pop.mp3", "fala": 0, "momento": 0.15, "vol": 0.35}, {"som": "telha.mp3", "fala": 0, "momento": 0.52, "vol": 0.45},
   {"som": "telha2.mp3", "fala": 1, "momento": 0.2, "vol": 0.35}, {"som": "telha2.mp3", "fala": 1, "momento": 0.62, "vol": 0.35},
   {"som": "pop.mp3", "fala": 2, "momento": 0.74, "vol": 0.4},
