@@ -1,4 +1,4 @@
-{"nomes": {"2": ["azeite"], "3": ["pavio"], "4": ["capilaridade"], "5": ["chama"], "6": ["oxigenio"], "7": ["candelabro"]},
+{"visual": "alto", "nomes": {"2": ["azeite"], "3": ["pavio"], "4": ["capilaridade"], "5": ["chama"], "6": ["oxigenio"], "7": ["candelabro"]},
  "sons": [{"som": "range1.mp3", "fala": 0, "momento": 0.3, "vol": 0.3},
   {"som": "pop.mp3", "fala": 1, "momento": 0.7, "vol": 0.35},
   {"som": "pingo.mp3", "fala": 2, "momento": 0.35, "vol": 0.45}, {"som": "pingo.mp3", "fala": 2, "momento": 0.5, "vol": 0.4}, {"som": "pingo.mp3", "fala": 2, "momento": 0.62, "vol": 0.4},

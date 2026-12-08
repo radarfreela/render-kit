@@ -80,8 +80,8 @@ function aplica(t) {
     const x0 = (hs(k + 61) - .5) * 1.6; m.position.set(lerp(x0, 0, f * f), lerp(-.02, SY + .05, f), .06); m.scale.setScalar(.7 * (1 - f * .5)); });
   // ---- planta ----
   PLANTA.visible = E.v > .001;
-  RAIZ.geometry.setDrawRange(0, Math.floor(P.root * 48) * 36);
-  LATS.forEach((m, k) => m.geometry.setDrawRange(0, Math.floor(cl(P.lat * 1.5 - k * .05) * 48) * 36));
+  RAIZ.geometry.setDrawRange(0, Math.floor(P.root * 48) * TUBO_RAD * 6);
+  LATS.forEach((m, k) => m.geometry.setDrawRange(0, Math.floor(cl(P.lat * 1.5 - k * .05) * 48) * TUBO_RAD * 6));
   const rTip = RAIZ.userData.curve.getPoint(Math.max(.001, P.root));
   PELOS.forEach((m, k) => { const f = .05 + k / 30 * .9, p = RAIZ.userData.curve.getPoint(f); m.visible = P.root > f + .03 && E.v < .3; m.position.set(p.x + (k % 2 ? .05 : -.05), p.y, .04); m.scale.setScalar(.6 + .4 * Math.sin(t * 3 + k)); });
   CAULE.visible = P.caule; CAULE.position.set(0, SY + .05, .02); CAULE.scale.set(P.r, Math.max(.01, P.ht - SY - .05), P.r); CAULE.rotation.z = .02 * Math.sin(t * 1.1);
@@ -151,5 +151,5 @@ const CAMK = [[10.5, 1.0, 0, .3], [2.6, 2.3, -.05, -.12], [7.4, .5, 0, .14], [6.
   [10.5, 1.1, 0, .32], [10, 2.0, 0, -.3], [5.6, .4, 0, .1], [8.5, 1.0, 0, .22], [12, 2.0, 0, -.1], [16.5, 3.4, 0, .32], [15.5, 2.8, 0, -.1]];
 function fx(t, A) { const i = A.E.i;
   chuva(t, i === 4 ? seg(t, 4, .12, .3) * (1 - seg(t, 4, .5, .65)) : 0);
-  const ph = i === 8 ? Math.sin(seg(t, 8, .05, .95) * Math.PI * 4) : 0; sol.position.set(6 + 7 * ph, 11, 8 - 3 * Math.abs(ph));
+  const ph = i === 8 ? Math.sin(seg(t, 8, .05, .95) * Math.PI * 4) : 0; sol.position.set(6 + 7 * ph, AC ? 8.5 : 11, 8 - 3 * Math.abs(ph));   // visual alto: sol mais baixo (sombra comprida de manhã)
   S.background.copy(CEU); }

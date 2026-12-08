@@ -62,8 +62,9 @@ function aplica(t) {
   const alto = cl(LAMP.position.y / TOPO_Y);
   LUZ.intensity = 30 * ch * fl * (.8 + .7 * alto) * (1 - .92 * E.cob); LUZ_IN.intensity = 5 * ch * E.cob;
   const semLuz = (i >= 2 && i <= 4) || (i === 5 && ch < .5);
-  hemi.intensity = semLuz ? 1.45 : (ch < .1 && E.cob > .5) ? .92 : 1.0;
-  sol.intensity = semLuz ? 2.3 : (ch < .1 && E.cob > .5) ? 1.45 : 1.5;
+  const hI = semLuz ? 1.45 : (ch < .1 && E.cob > .5) ? .92 : 1.0, sI = semLuz ? 2.3 : (ch < .1 && E.cob > .5) ? 1.45 : 1.5;
+  if (AC) { hemi.intensity = .62 * hI; FILL.intensity = .62 * sI; POEIRA.material.opacity = .08 + .6 * ch * (1 - E.cob); }   // visual alto: ambiente frio baixo, a chama manda
+  else { hemi.intensity = hI; sol.intensity = sI; }
   // vapor (fala 5)
   VAP.forEach((m, k) => { const f = (t * .7 + hs(k + 40)) % 1; const on = i === 5 ? seg(t, 5, .06, .2) * (1 - cl((t - E.tFogo - .4) / .8)) : 0;
     m.visible = on > .01; if (!m.visible) return; m.position.set(1.54 + (hs(k + 41) - .5) * .15 + Math.sin(f * 6 + k) * .05, .48 + f * .7, .05 + (hs(k + 42) - .5) * .1);
@@ -100,7 +101,7 @@ function aplica(t) {
   HALO_CID.scale.setScalar(16 * (i === 11 ? 1 + .35 * seg(t, 11, .3, .7) : 1) * (1 + .04 * Math.sin(t * 2)));
   // poeira quente em volta da luz
   PO.forEach((m, k) => { const f = (t * .08 + hs(k)) % 1, a = ch * (1 - E.cob) * Math.sin(f * Math.PI) * .8; m.visible = a > .02; if (!m.visible) return;
-    m.material.opacity = a; m.position.set(LAMP.position.x + 1 + (hs(k + 1) - .5) * 6, LAMP.position.y - 1 + f * 4, (hs(k + 2) - .5) * 4); m.rotation.set(t + k, t * 1.3, 0); });
+    if (AC) { m.visible = false; return; } m.material.opacity = a; m.position.set(LAMP.position.x + 1 + (hs(k + 1) - .5) * 6, LAMP.position.y - 1 + f * 4, (hs(k + 2) - .5) * 4); m.rotation.set(t + k, t * 1.3, 0); });
   // ---- seta da peça apresentada ----
   const LP = LAMP.position, LQ = (x, y, z) => V(x, y * SY, z).add(LP); let alvo = null, dir = V(0, -1, 0), sc = .38;
   if (i === 2 && aS(2)) { alvo = LQ(-.25, nv + .01, .12); sc = .4; }
