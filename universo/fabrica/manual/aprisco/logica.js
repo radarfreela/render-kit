@@ -153,10 +153,10 @@ const NOITE_SOL = new THREE.Color(0xbcd0ff), DIA_SOL = new THREE.Color(0xffe2bc)
 const FW = new THREE.Vector3(), RT = new THREE.Vector3(), UP = V(0, 1, 0);
 function fx(t, A) { const d = A.E.dia;
   S.background.copy(NOITE).lerp(MANHA, d); S.fog.color.copy(S.background);
-  sol.color.copy(NOITE_SOL).lerp(DIA_SOL, d); sol.intensity = 2.3 + .6 * d; hemi.color.copy(NOITE_HEMI).lerp(DIA_HEMI, d); hemi.intensity = 1.75 - .2 * d; R.toneMappingExposure = 1.3 - .15 * d;
+  sol.color.copy(NOITE_SOL).lerp(DIA_SOL, d); sol.intensity = 2.3 + .6 * d; hemi.color.copy(NOITE_HEMI).lerp(DIA_HEMI, d); hemi.intensity = (1.75 - .2 * d) * (AC ? .68 : 1); if (AC) sol.intensity *= 1.2; R.toneMappingExposure = 1.3 - .15 * d;
   sol.position.set(lerp(-6, 8, d), lerp(12, 9, d), 7);
   // fogo
-  const fl = .85 + .15 * Math.sin(t * 13) * Math.sin(t * 7.3); LUZ_F.intensity = 16 * fl * (1 - .6 * d);
+  const fl = .85 + .15 * Math.sin(t * 13) * Math.sin(t * 7.3); LUZ_F.intensity = 16 * fl * (1 - .6 * d); if (PRAT) { PRAT.tremula(t); PRAT.p.intensity *= 1 - .6 * d; PRAT.s.intensity *= 1 - .6 * d; }
   CHAMAS.forEach((m, k) => { m.scale.set(1 + .1 * Math.sin(t * 11 + k), .85 + .3 * fl + .1 * Math.sin(t * 17 + k * 2), 1); m.rotation.y = t * (1 + k); });
   FAISCAS.forEach((m, k) => { const f = (t * .7 + hs(k + 60)) % 1; m.position.set(Math.sin(f * 9 + k) * .12, .3 + f * 1.4, Math.cos(f * 7 + k) * .12); m.scale.setScalar(1 - f); });
   // céu acompanha a câmera: lua grande no alto à esquerda, desce e some com o dia

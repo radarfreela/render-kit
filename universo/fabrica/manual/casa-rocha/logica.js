@@ -140,7 +140,8 @@ function fx(t, A) {
   NUV_M.color.copy(COR_NUV).lerp(COR_NUV_T, st);
   SOL_D.visible = SOL_H.visible = st < .5;
   const raio = (i === 6 && seg(t, 6, .08, .1) > 0 && seg(t, 6, .14, .17) < 1) || (i === 7 && loc(t, 7) > .55 && loc(t, 7) < .58) ? 1 : 0;
-  sol.intensity = 2.6 - 1.5 * st; hemi.intensity = 1.4 + .2 * st - .25 * A.foco + 1.6 * raio;
+  const KS = AC ? 1.2 : 1, KH = AC ? .72 : 1;   // VISUAL_ALTO: mais sol direto, menos luz chapada do céu (contraste)
+  sol.intensity = (2.6 - 1.5 * st) * KS; hemi.intensity = (1.4 + .2 * st - .25 * A.foco) * KH + 1.6 * raio;
   chuva(t, i >= 6 && i <= 10 ? st : i === 11 ? .9 * (1 - seg(t, 11, .2, .8)) : i === 12 ? .6 : i === 13 ? .6 * (1 - seg(t, 13, 0, .3)) : 0);
   FOLHAS.forEach((p, k) => { p.rotation.x = 1.15 + Math.sin(t * 1.6 + k * .7) * (.04 + .1 * st); });
 }

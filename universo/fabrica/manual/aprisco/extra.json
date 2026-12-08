@@ -1,4 +1,4 @@
-{"nomes": {"2": ["aprisco"], "5": ["porta"], "7": ["cajado"]},
+{"visual": "alto", "nomes": {"2": ["aprisco"], "5": ["porta"], "7": ["cajado"]},
  "sons": [{"som": "range1.mp3", "fala": 0, "momento": 0.3, "vol": 0.25},
   {"som": "pop.mp3", "fala": 1, "momento": 0.35, "vol": 0.3},
   {"som": "baque.mp3", "fala": 2, "momento": 0.2, "vol": 0.4}, {"som": "telha.mp3", "fala": 2, "momento": 0.3, "vol": 0.35}, {"som": "baque.mp3", "fala": 2, "momento": 0.4, "vol": 0.4}, {"som": "telha2.mp3", "fala": 2, "momento": 0.5, "vol": 0.35}, {"som": "baque.mp3", "fala": 2, "momento": 0.6, "vol": 0.45},
