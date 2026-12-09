@@ -31,7 +31,7 @@ jobs:
         run: |
           printf '%s' "$PACOTE" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }
           printf '%s|%s' "$NQ" "$AMOSTRAS" | grep -Eq '^[0-9]+\|[0-9]+$' || { echo "entrada inválida"; exit 1; }
-          printf '%s' "$EXTRA" | grep -Eq '^[A-Za-z0-9 ,._-]*$' || { echo "entrada inválida"; exit 1; }
+          [ -z "$EXTRA" ] || printf '%s' "$EXTRA" | grep -Eq '^[A-Za-z0-9 ,._-]*$' || { echo "entrada inválida"; exit 1; }
       - uses: actions/cache@v4
         id: cb
         with: { path: ~/blender, key: blender-4.5-linux-v1 }
