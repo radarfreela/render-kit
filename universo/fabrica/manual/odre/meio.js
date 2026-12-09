@@ -46,7 +46,16 @@ const JATO = new THREE.Mesh(new THREE.CylinderGeometry(.07, .05, 1, 8), AC ? AC.
 // ---- pele aberta do cabrito (fala 2) ----
 const PELE = (() => { const s = new THREE.Shape(); s.moveTo(-1.4, -.5); s.lineTo(-2.1, -1.2); s.lineTo(-1.7, -1.35); s.lineTo(-1.0, -.8); s.lineTo(.9, -.85); s.lineTo(1.7, -1.4); s.lineTo(2.1, -1.2); s.lineTo(1.4, -.5);
   s.lineTo(1.5, .3); s.lineTo(2.2, .7); s.lineTo(2.6, .55); s.lineTo(2.3, .95); s.lineTo(1.6, .95); s.lineTo(1.3, .6); s.lineTo(-1.2, .7); s.lineTo(-2.0, 1.25); s.lineTo(-2.3, 1.05); s.lineTo(-1.5, .4); s.closePath();
-  const m = sombra(new THREE.Mesh(new THREE.ShapeGeometry(s, 4), AC ? AC.mat.couro(0xb98552, { side: THREE.DoubleSide }) : M(0xb98552, { side: THREE.DoubleSide }))); m.rotation.x = -Math.PI / 2; m.position.y = MESA_Y + .02; add(m); return m; })();
+  const m = sombra(new THREE.Mesh(new THREE.ShapeGeometry(s, 4), AC ? AC.mat.couro(0xb98552, { side: THREE.DoubleSide }) : M(0xb98552, { side: THREE.DoubleSide }))); m.rotation.x = -Math.PI / 2; m.position.y = MESA_Y + .02; add(m);
+  if (AC) {   // VISUAL_ALTO (08/12): pele de cabrito de verdade (contorno arredondado, borda macia, caimento, pelo castanho), não uma tábua em X
+    const pts = s.getPoints().map(q => V(q.x, q.y, 0)); const cv = new THREE.CatmullRomCurve3(pts, true, 'centripetal', .5);
+    const sh = new THREE.Shape(cv.getPoints(220).map(q => new THREE.Vector2(q.x, q.y)));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: .02, bevelEnabled: true, bevelThickness: .025, bevelSize: .05, bevelSegments: 3, curveSegments: 1, steps: 1 });
+    const pp = g.attributes.position; for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), r = Math.hypot(x / 2, y);
+      pp.setZ(k, pp.getZ(k) + .05 * Math.sin(x * 2.3 + y * 1.7) * Math.cos(y * 2.9 - x) + .1 * cl(r - .9) + .03 * Math.sin(x * 7 + y * 5)); }
+    g.computeVertexNormals(); m.geometry.dispose(); m.geometry = g; m.position.y = MESA_Y - .005;
+    m.material = AC.mat.couro(0x7a4e2c, { side: THREE.DoubleSide, roughness: .95, bumpScale: 4 }); }
+  return m; })();
 // ---- odre: fábrica de odres (principal em corte; o segundo inteiro) ----
 const RX = 1.3, RY = .9, RZ = 1.0, ODRE_Y = MESA_Y + RY + .02;
 const enrugada = (() => { const g = new THREE.SphereGeometry(1, 56, 36), p = g.attributes.position, m = [];

@@ -164,7 +164,7 @@ function aplica(t) {
   if (PERG.visible) { desenhaPerg(); const dir = C.getWorldDirection(V(0, 0, 0)); PERG.position.copy(C.position).addScaledVector(dir, 5.4).add(V(0, .35 + Math.sin(t) * .04, 0)); PERG.scale.setScalar(.42); PERG.lookAt(C.position);
     const u = Math.max(.02, eio(pg)); PERG_F.scale.set(u, 1, 1); ROLOS.forEach(r => r.position.set(r.userData.s * 2 * u, 0, .05)); }
   // destaque: o resto escurece um pouco quando uma peça acende
-  hemi.intensity = 1.35 - .25 * Math.max(N.brilho, N.bp > .3 ? .6 : 0);
+  hemi.intensity = (AC ? HEMI0 : 1.35) - .25 * Math.max(N.brilho, N.bp > .3 ? .6 : 0);
   return { E };
 }
 // [distância, altura, alvo y, giro]

@@ -1,4 +1,4 @@
-{"nomes": {"2": ["tarrafa"], "6": ["chumbos"]},
+{"visual": "alto", "nomes": {"2": ["tarrafa"], "6": ["chumbos"]},
  "sons": [{"som": "range1.mp3", "fala": 0, "momento": 0.3, "vol": 0.3}, {"som": "pingo.mp3", "fala": 0, "momento": 0.77, "vol": 0.5},
   {"som": "pingo.mp3", "fala": 1, "momento": 0.3, "vol": 0.25},
   {"som": "pop.mp3", "fala": 2, "momento": 0.15, "vol": 0.4}, {"som": "pop.mp3", "fala": 2, "momento": 0.55, "vol": 0.35},

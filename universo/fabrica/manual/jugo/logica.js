@@ -112,4 +112,4 @@ const CAMK0 = [[9.5, 2.4, 0, .95], [10.5, 1.6, 0, .55], [9.5, 3.6, 0, 1.2], [9, 
   [4.4, .5, 0, Math.PI / 2 - .12], [6.8, 2.6, .1, .12], [10, 2.0, 0, .9], [12, 3, 0, .2], [11.5, 2.2, .4, .7], [10.5, 2.4, 0, .6], [17, 5, 0, .75], [17, 4.2, 0, .75]];
 const CAMK = CAMK0.map((k, i) => [k[0], k[1], k[2], k[3] - .006 * ((T0[i] || 0) + 2)]);
 function fx(t, A) { ARV.forEach((c, k) => { c.rotation.z = Math.sin(t * .9 + k) * .025; c.rotation.x = Math.sin(t * .7 + k * 2) * .02; });
-  const i = A.E.i; sol.intensity = 2.5 + (i >= 13 ? .35 * seg(t, 13, 0, .4) : 0); }
+  const i = A.E.i; sol.intensity = (AC ? SOL0 : 2.5) + (i >= 13 ? .35 * seg(t, 13, 0, .4) : 0); }
