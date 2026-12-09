@@ -1,0 +1,49 @@
+name: gravar-pacote
+run-name: gravar-pacote ${{ inputs.nome }}
+# Grava um molde que chega cifrado (anexo de release), sem R2. A chave fica só no segredo PACOTE_CHAVE.
+# Entrada e saída vão cifradas; o log não mostra conteúdo. O som é posto depois, fora daqui.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote: { description: 'nome do anexo .bin na release pacotes', required: true }
+      nome: { description: 'nome da saída', default: 'v' }
+      pedacos: { description: 'índices dos pedaços (JSON); o total é o tamanho da lista', default: '[0,1,2,3,4,5,6,7]' }
+permissions:
+  contents: read
+env:
+  PACOTE: ${{ inputs.pacote }}
+  NOME: ${{ inputs.nome }}
+jobs:
+  pedaco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: true
+      matrix:
+        i: ${{ fromJSON(inputs.pedacos) }}
+    steps:
+      - name: Conferir entradas
+        run: |
+          for v in "$PACOTE" "$NOME"; do printf '%s' "$v" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }; done
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/preparar
+        with: { emoji: 'false' }
+      - name: Baixar e abrir o pacote
+        env: { CHAVE: '${{ secrets.PACOTE_CHAVE }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download pacotes -R "$GITHUB_REPOSITORY" -p "$PACOTE" -O m.bin > /dev/null 2>&1 || { echo "falha ao baixar"; exit 1; }
+          printf '%s' "$CHAVE" > k.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
+          mkdir -p molde && tar -xzf m.tgz -C molde && rm -f m.bin m.tgz
+      - name: Gravar pedaço
+        env: { I: '${{ matrix.i }}', N: '${{ strategy.job-total }}' }
+        run: node gravar.mjs --molde molde --arquivo video.html --pedaco "$I/$N" --sem-audio --saida p.mp4 --saida-leve pl.mp4 > /dev/null 2>&1 || { echo "falha ao gravar"; exit 1; }
+      - name: Cifrar
+        env: { I: '${{ matrix.i }}' }
+        run: |
+          n=$(printf %03d "$I"); mkdir -p out
+          tar -cf - p.mp4 pl.mp4 | openssl enc -aes-256-cbc -pbkdf2 -salt -out "out/p$n.bin" -pass file:k.txt
+          rm -f k.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "p${{ matrix.i }}", path: "out/*.bin", retention-days: 1 }
