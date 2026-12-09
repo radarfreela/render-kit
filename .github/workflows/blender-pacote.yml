@@ -1,0 +1,71 @@
+name: blender-pacote
+run-name: blender-pacote ${{ inputs.nome }}
+# Cena Blender (script bpy) que chega cifrada (anexo da release pacotes; chave no segredo PACOTE_CHAVE).
+# Cada job grava um intervalo de quadros em CPU (Cycles) e devolve um mp4 cifrado + tempos. Sem R2, sem conteúdo no log.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote: { description: 'anexo .bin (tgz com cena.py)', required: true }
+      nome: { description: 'nome da saída', default: 'b' }
+      nq: { description: 'total de quadros', required: true }
+      amostras: { description: 'amostras Cycles', default: '128' }
+      extra: { description: 'argumentos extras da cena (só letras, números, - , .)', default: '' }
+      pedacos: { description: 'índices (JSON); total = tamanho da lista', default: '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]' }
+permissions:
+  contents: read
+env:
+  PACOTE: ${{ inputs.pacote }}
+  NQ: ${{ inputs.nq }}
+  AMOSTRAS: ${{ inputs.amostras }}
+  EXTRA: ${{ inputs.extra }}
+jobs:
+  pedaco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(inputs.pedacos) }}
+    steps:
+      - name: Conferir entradas
+        run: |
+          printf '%s' "$PACOTE" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }
+          printf '%s|%s' "$NQ" "$AMOSTRAS" | grep -Eq '^[0-9]+\|[0-9]+$' || { echo "entrada inválida"; exit 1; }
+          printf '%s' "$EXTRA" | grep -Eq '^[A-Za-z0-9 ,._-]*$' || { echo "entrada inválida"; exit 1; }
+      - uses: actions/cache@v4
+        id: cb
+        with: { path: ~/blender, key: blender-4.5-linux-v1 }
+      - name: Blender
+        if: steps.cb.outputs.cache-hit != 'true'
+        run: |
+          v=$(curl -fsSL https://download.blender.org/release/Blender4.5/ | grep -oE 'blender-4\.5\.[0-9]+-linux-x64\.tar\.xz' | sort -t. -k3 -n | tail -1)
+          curl -fsSL -o /tmp/b.tar.xz "https://download.blender.org/release/Blender4.5/$v" && tar -xJf /tmp/b.tar.xz -C /tmp && mv /tmp/blender-*-linux-x64 ~/blender
+          echo "$v"
+      - name: Dependências
+        run: sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libice6 libegl1 ffmpeg > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libice6 libegl1 ffmpeg > /dev/null)
+      - name: Abrir pacote
+        env: { CHAVE: '${{ secrets.PACOTE_CHAVE }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download pacotes -R "$GITHUB_REPOSITORY" -p "$PACOTE" -O m.bin > /dev/null 2>&1 || { echo "falha ao baixar"; exit 1; }
+          printf '%s' "$CHAVE" > k.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
+          mkdir -p cena && tar -xzf m.tgz -C cena && rm -f m.bin m.tgz
+      - name: Gravar quadros
+        env: { I: '${{ matrix.i }}', N: '${{ strategy.job-total }}' }
+        run: |
+          a=$(( I * NQ / N + 1 )); b=$(( (I + 1) * NQ / N ))
+          L=$(seq -s, $a $b); echo "quadros $a-$b; núcleos $(nproc)"
+          t=$(date +%s)
+          ~/blender/blender -b --factory-startup -noaudio -P cena/cena.py -- --quadros "$L" --saida "$PWD/q" --amostras "$AMOSTRAS" $EXTRA > bl.log 2>&1 || { echo "falha no blender"; tail -c 1500 bl.log | grep -iE "error|traceback|line" | head -20; exit 1; }
+          echo "tempo: $(( $(date +%s) - t )) s para $(( b - a + 1 )) quadros"
+          echo "$a" > inicio.txt
+      - name: Cifrar
+        env: { I: '${{ matrix.i }}' }
+        run: |
+          n=$(printf %03d "$I"); mkdir -p out
+          ffmpeg -nostdin -y -v error -framerate 30 -start_number "$(cat inicio.txt)" -i q/q%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 -preset slow p.mp4
+          cp q/tempos.json t.json 2>/dev/null || echo '{}' > t.json
+          tar -cf - p.mp4 t.json | openssl enc -aes-256-cbc -pbkdf2 -salt -out "out/b$n.bin" -pass file:k.txt
+          rm -f k.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "b${{ matrix.i }}", path: "out/*.bin", retention-days: 1 }
