@@ -7,7 +7,8 @@ on:
     inputs:
       pacote: { description: 'nome do anexo .bin na release pacotes', required: true }
       nome: { description: 'nome da saída', default: 'v' }
-      pedacos: { description: 'índices dos pedaços (JSON); o total é o tamanho da lista', default: '[0,1,2,3,4,5,6,7]' }
+      pedacos: { description: 'índices dos pedaços (JSON)', default: '[0,1,2,3,4,5,6,7]' }
+      total: { description: 'total de pedaços (vazio = tamanho da lista)', default: '' }
 permissions:
   contents: read
 env:
@@ -16,7 +17,7 @@ env:
 jobs:
   pedaco:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     strategy:
       fail-fast: true
       matrix:
@@ -37,7 +38,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
           mkdir -p molde && tar -xzf m.tgz -C molde && rm -f m.bin m.tgz
       - name: Gravar pedaço
-        env: { I: '${{ matrix.i }}', N: '${{ strategy.job-total }}' }
+        env: { I: '${{ matrix.i }}', N: '${{ inputs.total || strategy.job-total }}' }
         run: node gravar.mjs --molde molde --arquivo video.html --pedaco "$I/$N" --sem-audio --saida p.mp4 --saida-leve pl.mp4 > /dev/null 2>&1 || { echo "falha ao gravar"; exit 1; }
       - name: Cifrar
         env: { I: '${{ matrix.i }}' }
