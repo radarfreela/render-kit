@@ -120,5 +120,5 @@ const CAMK = [[9.5, 1.4, 0, .22], [7.8, 1.6, 0, -.15], [4.2, .4, 0, .12], [7.0, 
   [6.2, .9, 0, -.18], [5.4, 1.6, 0, .22], [5.6, .9, 0, -.15], [9.2, 1.3, 0, .0], [9.5, 1.4, 0, -.1], [14.5, 3, 0, .05], [14, 2.6, 0, -.3]];
 function fx(t, A) { const i = A.E.i;
   chuva(t, i === 5 ? seg(t, 5, .12, .25) * (1 - seg(t, 5, .5, .65)) : 0);
-  const dia = i === 4 ? Math.sin(seg(t, 4, .05, .95) * 6.283 * 3) : 0; sol.intensity = 2.9 - .9 * Math.max(0, -dia); hemi.intensity = 1.55 - .35 * Math.max(0, -dia);
+  const dia = i === 4 ? Math.sin(seg(t, 4, .05, .95) * 6.283 * 3) : 0; sol.intensity = SOL_BASE - .9 * Math.max(0, -dia) * SOL_BASE / 2.9; hemi.intensity = HEMI_BASE - .35 * Math.max(0, -dia) * HEMI_BASE / 1.55;
   sol.position.set(-7 + 6 * dia, 8, 9); }

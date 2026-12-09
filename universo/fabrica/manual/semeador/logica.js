@@ -139,4 +139,4 @@ const CAMK = [[16, 3.4, .3, .85], [12, 2.6, .6, .3], [10, 3.2, 0, .2], [7, 1.7, 
 function fx(t, A) { const z = A.z;
   NEVOA.forEach((m, k) => { m.position.x = Math.sin(t * .08 + k * 1.7) * 4; m.material.opacity = m.userData.o * (.85 + .15 * Math.sin(t * .5 + k)); });
   SOL_H.material.opacity = .3 + .06 * Math.sin(t * 1.3);
-  sol.intensity = 2.7 + 1.1 * z.sol + .3 * (z.i >= 13 ? 1 : 0); sol.color.setHex(z.sol > .3 ? 0xffd090 : 0xffe0c4); }
+  sol.intensity = SOL_BASE + 1.1 * z.sol + .3 * (z.i >= 13 ? 1 : 0); sol.color.setHex(z.sol > .3 ? 0xffd090 : 0xffe0c4); }

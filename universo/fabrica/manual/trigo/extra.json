@@ -1,4 +1,4 @@
-{"nomes": {"2": ["embriao"], "3": ["endosperma"], "9": ["perfilhos"], "10": ["espiga"]},
+{"visual": "alto", "nomes": {"2": ["embriao"], "3": ["endosperma"], "9": ["perfilhos"], "10": ["espiga"]},
  "sons": [{"som": "baque.mp3", "fala": 0, "momento": 0.42, "vol": 0.4}, {"som": "telha.mp3", "fala": 0, "momento": 0.5, "vol": 0.35}, {"som": "range1.mp3", "fala": 0, "momento": 0.7, "vol": 0.25}, {"som": "pop.mp3", "fala": 0, "momento": 0.88, "vol": 0.35},
   {"som": "pop.mp3", "fala": 1, "momento": 0.05, "vol": 0.4}, {"som": "telha2.mp3", "fala": 1, "momento": 0.55, "vol": 0.4},
   {"som": "pop.mp3", "fala": 2, "momento": 0.75, "vol": 0.4},
