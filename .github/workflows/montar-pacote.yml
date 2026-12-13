@@ -1,0 +1,57 @@
+name: montar-pacote
+run-name: montar-pacote ${{ inputs.nome }}
+# Monta vídeos (montar.py <lado>) e roda o portão (conferir-criativo-local.py) com o pacote cifrado (anexo da release pacotes;
+# chave no segredo PACOTE_CHAVE). Sem R2. Entrada e saída cifradas; o log não mostra conteúdo, só APROVADO/REPROVADO.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote: { description: 'anexo .bin (tgz com montar.py, roteiros, voz, clipes, motion, fonte)', required: true }
+      nome: { description: 'nome da execução', default: 'm' }
+      lados: { description: 'lados (JSON)', default: '["G1"]' }
+permissions:
+  contents: read
+env:
+  PACOTE: ${{ inputs.pacote }}
+jobs:
+  lado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lado: ${{ fromJSON(inputs.lados) }}
+    steps:
+      - name: Conferir entradas
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          for v in "$PACOTE" "$LADO"; do printf '%s' "$v" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }; done
+      - name: Dependências
+        run: |
+          (sudo apt-get install -y -qq ffmpeg fontconfig > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig > /dev/null))
+          python3 -m pip install --quiet faster-whisper numpy > /dev/null 2>&1
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-medium-v1 }
+      - name: Abrir pacote
+        env: { CHAVE: '${{ secrets.PACOTE_CHAVE }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download pacotes -R "$GITHUB_REPOSITORY" -p "$PACOTE" -O m.bin > /dev/null 2>&1 || { echo "falha ao baixar"; exit 1; }
+          printf '%s' "$CHAVE" > k.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
+          mkdir -p w && tar -xzf m.tgz -C w && rm -f m.bin m.tgz
+          mkdir -p ~/.fonts && cp w/fonts/*.ttf ~/.fonts/ && fc-cache -f > /dev/null
+      - name: Montar
+        env: { LADO: '${{ matrix.lado }}' }
+        run: cd w && (python3 montar.py "$LADO" > montar.log 2>&1 || echo "falha na montagem")
+      - name: Portão
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          cd w; [ -f "corpo-$LADO.mp4" ] || { echo "sem vídeo" > portao.txt; exit 0; }
+          if python3 conferir-criativo-local.py "roteiro-$LADO.json" "corpo-$LADO.mp4" > portao.txt 2>&1; then echo "APROVADO"; else echo "REPROVADO"; fi
+      - name: Cifrar
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          mkdir -p out
+          cd w; tar -cf - $(ls "corpo-$LADO.mp4" portao.txt montar.log 2>/dev/null) | openssl enc -aes-256-cbc -pbkdf2 -salt -out "../out/$LADO.bin" -pass file:../k.txt; cd ..
+          rm -f k.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.lado }}", path: "out/*.bin", retention-days: 1 }
