@@ -20,9 +20,9 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || exit 1
           mkdir -p w o && tar -xzf m.tgz -C w
           for f in w/*.mp4; do n=$(basename "$f" .mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
-            ffmpeg -v error -y -ss $(echo "$d*0.15"|bc) -i "$f" -frames:v 1 -vf scale=180:320 a.png
-            ffmpeg -v error -y -ss $(echo "$d*0.5"|bc) -i "$f" -frames:v 1 -vf scale=180:320 b.png
-            ffmpeg -v error -y -ss $(echo "$d*0.85"|bc) -i "$f" -frames:v 1 -vf scale=180:320 c.png
+            ffmpeg -v error -y -ss $(awk "BEGIN{printf \"%.2f\", $d*0.15}") -i "$f" -frames:v 1 -vf scale=180:320 a.png
+            ffmpeg -v error -y -ss $(awk "BEGIN{printf \"%.2f\", $d*0.5}") -i "$f" -frames:v 1 -vf scale=180:320 b.png
+            ffmpeg -v error -y -ss $(awk "BEGIN{printf \"%.2f\", $d*0.85}") -i "$f" -frames:v 1 -vf scale=180:320 c.png
             ffmpeg -v error -y -i a.png -i b.png -i c.png -filter_complex hstack=3 "o/$n.jpg"; done
           mkdir -p cif && tar -cf - o | openssl enc -aes-256-cbc -pbkdf2 -salt -out cif/tiras.bin -pass file:k.txt; rm -f k.txt
       - uses: actions/upload-artifact@v4
