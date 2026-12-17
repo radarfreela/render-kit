@@ -1,0 +1,67 @@
+name: transcrever-anuncios
+run-name: transcrever-anuncios ${{ inputs.nome }}
+# Mineração: baixa vídeos de anúncio PÚBLICOS da Biblioteca do Meta (só video*.fbcdn.net), tira 1 quadro a cada 3 s numa
+# folha de contato e transcreve a fala (faster-whisper small, pt). Substitui o analisar_concorrente.py do Modal.
+# O log não mostra conteúdo, só contagens. Saída = artefato do run (baixar com gh run download), apagado em 3 dias.
+on:
+  workflow_dispatch:
+    inputs:
+      nome: { description: 'nome da execução', default: 'mineracao' }
+      lista: { description: 'base64 de JSON [{"id":"<só dígitos>","src":"https://video...fbcdn.net/..."}]', required: true }
+permissions:
+  contents: read
+jobs:
+  transcrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Conferir entrada
+        env: { NOME: '${{ inputs.nome }}' }
+        run: printf '%s' "$NOME" | grep -Eq '^[A-Za-z0-9._-]{1,40}$' || { echo "nome inválido"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1 && sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          pip install -q faster-whisper > /dev/null 2>&1
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-small-v1 }
+      - name: Transcrever
+        env: { LISTA: '${{ inputs.lista }}' }
+        run: |
+          mkdir -p saida
+          cat > t.py <<'PY'
+          import base64, json, os, re, subprocess, tempfile, urllib.request, urllib.parse
+          from faster_whisper import WhisperModel
+          itens = json.loads(base64.b64decode(os.environ["LISTA"]))
+          ok = []
+          for it in itens:
+              host = urllib.parse.urlparse(it["src"]).hostname or ""
+              if not re.fullmatch(r"\d{5,25}", it["id"]) or not re.fullmatch(r"video[.\-a-z0-9]*\.fbcdn\.net", host):
+                  raise SystemExit("entrada inválida")
+              ok.append(it)
+          stt = WhisperModel("small", device="cpu", compute_type="int8")
+          res = []
+          for it in ok:
+              try:
+                  with tempfile.TemporaryDirectory() as d:
+                      mp4 = os.path.join(d, "v.mp4")
+                      req = urllib.request.Request(it["src"], headers={"User-Agent": "Mozilla/5.0"})
+                      open(mp4, "wb").write(urllib.request.urlopen(req, timeout=120).read())
+                      dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
+                                                 capture_output=True, text=True).stdout.strip() or 0)
+                      n = max(1, int(dur // 3) + 1); cols = 6; rows = (n + cols - 1) // cols
+                      subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf",
+                                      f"fps=1/3,scale=240:-2,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black@0.6,tile={cols}x{rows}",
+                                      "-frames:v", "1", "-q:v", "4", f"saida/folha-{it['id']}.jpg"], check=True)
+                      seg, _ = stt.transcribe(mp4, language="pt", vad_filter=True)
+                      fala = [{"ini": round(s.start, 1), "fim": round(s.end, 1), "txt": s.text.strip()} for s in seg]
+                      res.append({"id": it["id"], "duracao_s": round(dur, 1), "fala": fala})
+              except Exception as e:
+                  res.append({"id": it["id"], "erro": type(e).__name__})
+          json.dump(res, open("saida/analise.json", "w"), ensure_ascii=False, indent=1)
+          print("feito:", sum(1 for r in res if "erro" not in r), "de", len(res))
+          PY
+          python t.py
+      - uses: actions/upload-artifact@v4
+        with: { name: transcricao, path: saida/, retention-days: 3 }
