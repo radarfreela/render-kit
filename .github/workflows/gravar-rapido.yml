@@ -1,0 +1,47 @@
+name: gravar-rapido
+run-name: gravar-rapido ${{ inputs.nome }}
+# Grava pedaços de vídeo 3D (montar.py <lado>). Instalação curta e com limite: máquina que trava cai em 2 min e não segura o vídeo.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote: { description: 'anexo .bin', required: true }
+      nome: { description: 'nome da execução', default: 'm' }
+      lados: { description: 'lados (JSON)', default: '["0"]' }
+permissions:
+  contents: read
+env:
+  PACOTE: ${{ inputs.pacote }}
+jobs:
+  lado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      matrix:
+        lado: ${{ fromJSON(inputs.lados) }}
+    steps:
+      - name: Conferir entradas
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          for v in "$PACOTE" "$LADO"; do printf '%s' "$v" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }; done
+      - name: Dependências
+        timeout-minutes: 2
+        run: |
+          mkdir -p "$HOME/bin" n; (cd n && npm i --silent --no-audit --no-fund ffmpeg-static@5 ffprobe-static@3 > /dev/null 2>&1; ln -sf "$PWD/node_modules/ffmpeg-static/ffmpeg" "$HOME/bin/ffmpeg"; ln -sf "$PWD/node_modules/ffprobe-static/bin/linux/x64/ffprobe" "$HOME/bin/ffprobe"); echo "$HOME/bin" >> "$GITHUB_PATH"; "$HOME/bin/ffmpeg" -version | head -1
+      - name: Abrir pacote
+        timeout-minutes: 3
+        env: { CHAVE: '${{ secrets.PACOTE_CHAVE }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download pacotes -R "$GITHUB_REPOSITORY" -p "$PACOTE" -O m.bin > /dev/null 2>&1 || { echo "falha ao baixar"; exit 1; }
+          printf '%s' "$CHAVE" > k.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
+          mkdir -p w && tar -xzf m.tgz -C w && rm -f m.bin m.tgz
+      - name: Montar
+        env: { LADO: '${{ matrix.lado }}' }
+        run: cd w && (python3 montar.py "$LADO" > montar.log 2>&1 || echo "falha na montagem")
+      - name: Cifrar
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          mkdir -p out; cd w; tar -cf - $(ls "corpo-$LADO.mp4" montar.log 2>/dev/null) | openssl enc -aes-256-cbc -pbkdf2 -salt -out "../out/$LADO.bin" -pass file:../k.txt; cd ..; rm -f k.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.lado }}", path: "out/*.bin", retention-days: 1 }
