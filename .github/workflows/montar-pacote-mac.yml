@@ -1,0 +1,41 @@
+name: montar-pacote-mac
+run-name: montar-pacote-mac ${{ inputs.nome }}
+# Igual ao montar-pacote, em máquina Mac com placa de vídeo (Metal). Sem R2. Entrada e saída cifradas; o log não mostra conteúdo.
+on:
+  workflow_dispatch:
+    inputs:
+      pacote: { description: 'anexo .bin (tgz com montar.py e pastas)', required: true }
+      nome: { description: 'nome da execução', default: 'm' }
+      lados: { description: 'lados (JSON)', default: '["0"]' }
+permissions:
+  contents: read
+env:
+  PACOTE: ${{ inputs.pacote }}
+jobs:
+  lado:
+    runs-on: macos-15
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lado: ${{ fromJSON(inputs.lados) }}
+    steps:
+      - name: Conferir entradas
+        env: { LADO: '${{ matrix.lado }}' }
+        run: |
+          for v in "$PACOTE" "$LADO"; do printf '%s' "$v" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "entrada inválida"; exit 1; }; done
+      - name: Abrir pacote
+        env: { CHAVE: '${{ secrets.PACOTE_CHAVE }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download pacotes -R "$GITHUB_REPOSITORY" -p "$PACOTE" -O m.bin > /dev/null 2>&1 || { echo "falha ao baixar"; exit 1; }
+          printf '%s' "$CHAVE" > k.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -in m.bin -out m.tgz -pass file:k.txt 2> /dev/null || { echo "falha ao abrir"; exit 1; }
+          mkdir -p w && tar -xzf m.tgz -C w && rm -f m.bin m.tgz
+      - name: Montar
+        env: { LADO: '${{ matrix.lado }}' }
+        run: cd w && (python3 montar.py "$LADO" > montar.log 2>&1 || echo "falha na montagem")
+      - name: Cifrar
+        run: |
+          mkdir -p out; cd w; mkdir -p sai; cp montar.log sai/; tar -cf - sai | openssl enc -aes-256-cbc -pbkdf2 -salt -out "../out/${{ matrix.lado }}.bin" -pass file:../k.txt; cd ..; rm -f k.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.lado }}", path: "out/*.bin", retention-days: 1 }
